@@ -1,0 +1,8 @@
+# Normalise text files; never touch line endings in binary assets.
+* text=auto
+*.pdf binary
+*.ttf binary
+*.otf binary
+*.png binary
+*.jpg binary
+*.jar binary
