@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "17987361293",
+    "project_id": "tendra-c950f",
+    "storage_bucket": "tendra-c950f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:17987361293:android:279bf0b1a73653cb925344",
+        "android_client_info": {
+          "package_name": "com.kenneth.tendra"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "17987361293-gtqbkcmsh03d90bjqme9ipab1b7u4bpo.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB3n6lkDDtRzqZhRvmOKDCXGLndwv7X-JE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "17987361293-gtqbkcmsh03d90bjqme9ipab1b7u4bpo.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

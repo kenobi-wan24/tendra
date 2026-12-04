@@ -1,12 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:firebase_core/firebase_core.dart';
 
 import 'package:tendra/app.dart';
 
-/// App entry point.
-///
-/// [ProviderScope] holds every Riverpod provider (ViewModels, repositories,
-/// services). Firebase initialisation is added here on Day 2.
-void main() {
-  runApp(const ProviderScope(child: TendraApp()));
+import 'package:tendra/firebase_options.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  var firebaseUnavailable = false;
+  try {
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
+  } on FirebaseException {
+    firebaseUnavailable = true;
+  } catch (_) {
+    firebaseUnavailable = true;
+  }
+
+  runApp(
+    ProviderScope(child: TendraApp(firebaseUnavailable: firebaseUnavailable)),
+  );
 }
