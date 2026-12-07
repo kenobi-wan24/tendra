@@ -1,0 +1,5 @@
+# Installed packages and emulator logs stay on this computer only.
+node_modules/
+firestore-debug.log
+firebase-debug.log
+ui-debug.log

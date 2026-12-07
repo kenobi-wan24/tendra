@@ -1,0 +1,13 @@
+{
+  "name": "tendra-firestore-rules-test",
+  "private": true,
+  "description": "Security-rules tests for firestore.rules. Runs only against the local Firestore emulator, never the real project.",
+  "type": "module",
+  "scripts": {
+    "test": "firebase emulators:exec --only firestore --project demo-tendra \"node --test\""
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^4.0.1",
+    "firebase": "^11.0.0"
+  }
+}
