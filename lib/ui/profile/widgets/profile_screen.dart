@@ -1,29 +1,73 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:tendra/ui/core/ui/empty_state.dart';
+import 'package:tendra/ui/core/themes/tendra_colors.dart';
+import 'package:tendra/ui/core/themes/tendra_theme.dart';
 import 'package:tendra/ui/core/ui/screen_header.dart';
+import 'package:tendra/ui/core/ui/tendra_button.dart';
+import 'package:tendra/ui/core/ui/tendra_card.dart';
+import 'package:tendra/ui/profile/view_models/profile_view_model.dart';
 
-/// Profile tab (Figma: "Profile").
-///
-/// Foundation version: header and placeholder. Account details, appearance,
-/// study character, availability, settings, and sign-out are added on
-/// Days 2 and 12.
-class ProfileScreen extends StatelessWidget {
+/// Profile tab (Figma S28), minimal version: the signed-in student and a
+/// Sign out button. Statistics, appearance, study character, availability
+/// and settings are added later.
+class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final user = ref.watch(profileViewModelProvider);
+    final name = user?.displayName?.trim();
+
     return SafeArea(
       bottom: false,
       child: ListView(
-        children: const [
-          ScreenHeader(eyebrow: 'Your space', title: 'Profile'),
-          EmptyState(
-            icon: Icons.person_outline,
-            title: 'Your profile lives here',
-            message:
-                'Account details, appearance, and your study character will '
-                'appear here once sign-in is connected.',
+        padding: const EdgeInsets.only(bottom: 120),
+        children: [
+          const ScreenHeader(eyebrow: 'Your space', title: 'Profile'),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: TendraCard(
+              child: Row(
+                children: [
+                  CircleAvatar(
+                    radius: 28,
+                    backgroundColor: TendraColors.mint,
+                    child: Text(
+                      (name == null || name.isEmpty) ? '?' : name[0],
+                      style: TendraText.title.copyWith(fontSize: 22),
+                    ),
+                  ),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          (name == null || name.isEmpty) ? 'Student' : name,
+                          style: TendraText.title.copyWith(fontSize: 20),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          user?.email ?? '',
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 24),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: TendraSecondaryButton(
+              label: 'Sign out',
+              foregroundColor: TendraColors.error,
+              onPressed: () =>
+                  ref.read(profileViewModelProvider.notifier).signOut(),
+            ),
           ),
         ],
       ),

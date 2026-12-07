@@ -1,1 +1,25 @@
-{"flutter":{"platforms":{"android":{"default":{"projectId":"tendra-c950f","appId":"1:17987361293:android:279bf0b1a73653cb925344","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"tendra-c950f","configurations":{"android":"1:17987361293:android:279bf0b1a73653cb925344"}}}}}}
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "tendra-c950f",
+          "appId": "1:17987361293:android:279bf0b1a73653cb925344",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "tendra-c950f",
+          "configurations": {
+            "android": "1:17987361293:android:279bf0b1a73653cb925344"
+          }
+        }
+      }
+    }
+  },
+  "firestore": {
+    "database": "(default)",
+    "rules": "firestore.rules"
+  }
+}

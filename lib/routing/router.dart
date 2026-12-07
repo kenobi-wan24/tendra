@@ -1,52 +1,153 @@
+import 'dart:async';
+
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:tendra/data/repositories/auth_repository.dart';
 import 'package:tendra/routing/routes.dart';
+import 'package:tendra/ui/auth/widgets/sign_in_screen.dart';
+import 'package:tendra/ui/auth/widgets/sign_up_screen.dart';
+import 'package:tendra/ui/auth/widgets/welcome_screen.dart';
+import 'package:tendra/ui/exams/widgets/exam_form_screen.dart';
+import 'package:tendra/ui/exams/widgets/exams_screen.dart';
 import 'package:tendra/ui/home/widgets/home_screen.dart';
-import 'package:tendra/ui/plan/widgets/plan_screen.dart';
 import 'package:tendra/ui/profile/widgets/profile_screen.dart';
 import 'package:tendra/ui/progress/widgets/progress_screen.dart';
 import 'package:tendra/ui/shell/widgets/app_shell.dart';
+import 'package:tendra/ui/topics/widgets/topic_form_screen.dart';
+import 'package:tendra/ui/topics/widgets/topics_screen.dart';
+
+/// Navigator for full-screen pages that cover the bottom navigation bar.
+final _rootNavigatorKey = GlobalKey<NavigatorState>();
 
 /// Provides the app's router.
 ///
-/// It is a Riverpod provider so that on Day 2 it can watch the sign-in state
-/// and redirect signed-out students to the Welcome / Login flow.
+/// Sign-in guard: a signed-out student can only see Welcome, Sign In and
+/// Sign Up; a signed-in student is sent away from those pages to Home.
+/// The router re-checks this every time the sign-in state changes.
 final routerProvider = Provider<GoRouter>((ref) {
-  return GoRouter(
+  final auth = ref.watch(authRepositoryProvider);
+  final authChanges = _StreamListenable(auth.userChanges());
+
+  final router = GoRouter(
+    navigatorKey: _rootNavigatorKey,
     initialLocation: Routes.home,
+    refreshListenable: authChanges,
+    redirect: (context, state) {
+      final signedIn = auth.currentUser != null;
+      final onSignedOutPage = Routes.signedOutPages.contains(
+        state.matchedLocation,
+      );
+      if (!signedIn && !onSignedOutPage) return Routes.welcome;
+      if (signedIn && onSignedOutPage) return Routes.home;
+      return null; // stay where you are
+    },
     routes: [
+      GoRoute(
+        path: Routes.welcome,
+        builder: (context, state) => const WelcomeScreen(),
+      ),
+      GoRoute(
+        path: Routes.signIn,
+        builder: (context, state) => const SignInScreen(),
+      ),
+      GoRoute(
+        path: Routes.signUp,
+        builder: (context, state) => const SignUpScreen(),
+      ),
+
       // One branch per bottom-nav tab. The order must match AppShell's tabs.
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>
             AppShell(navigationShell: navigationShell),
         branches: [
-          StatefulShellBranch(routes: [
-            GoRoute(
-              path: Routes.home,
-              builder: (context, state) => const HomeScreen(),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: Routes.home,
+                builder: (context, state) => const HomeScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              // For now the Plan tab shows the exam list (S12). The
+              // "Your plan" hub (S10, PlanScreen) replaces it later.
+              GoRoute(
+                path: Routes.plan,
+                builder: (context, state) => const ExamsScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: Routes.progress,
+                builder: (context, state) => const ProgressScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: Routes.profile,
+                builder: (context, state) => const ProfileScreen(),
+              ),
+            ],
+          ),
+        ],
+      ),
+
+      // Full-screen pages (no bottom navigation), as in Figma S14–S16.
+      GoRoute(
+        path: Routes.newExam,
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) => const ExamFormScreen(),
+      ),
+      GoRoute(
+        path: '/exams/:examId/topics',
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) =>
+            TopicsScreen(examId: state.pathParameters['examId']!),
+        routes: [
+          GoRoute(
+            path: 'new',
+            parentNavigatorKey: _rootNavigatorKey,
+            builder: (context, state) =>
+                TopicFormScreen(examId: state.pathParameters['examId']!),
+          ),
+          GoRoute(
+            path: ':topicId/edit',
+            parentNavigatorKey: _rootNavigatorKey,
+            builder: (context, state) => TopicFormScreen(
+              examId: state.pathParameters['examId']!,
+              topicId: state.pathParameters['topicId'],
             ),
-          ]),
-          StatefulShellBranch(routes: [
-            GoRoute(
-              path: Routes.plan,
-              builder: (context, state) => const PlanScreen(),
-            ),
-          ]),
-          StatefulShellBranch(routes: [
-            GoRoute(
-              path: Routes.progress,
-              builder: (context, state) => const ProgressScreen(),
-            ),
-          ]),
-          StatefulShellBranch(routes: [
-            GoRoute(
-              path: Routes.profile,
-              builder: (context, state) => const ProfileScreen(),
-            ),
-          ]),
+          ),
         ],
       ),
     ],
   );
+
+  ref.onDispose(() {
+    router.dispose();
+    authChanges.dispose();
+  });
+  return router;
 });
+
+/// Lets GoRouter listen to a Stream (here: sign-in changes).
+class _StreamListenable extends ChangeNotifier {
+  _StreamListenable(Stream<Object?> stream) {
+    _subscription = stream.listen((_) => notifyListeners());
+  }
+
+  late final StreamSubscription<Object?> _subscription;
+
+  @override
+  void dispose() {
+    unawaited(_subscription.cancel());
+    super.dispose();
+  }
+}

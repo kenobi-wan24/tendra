@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
+import 'package:tendra/routing/routes.dart';
 import 'package:tendra/ui/core/themes/tendra_colors.dart';
 import 'package:tendra/ui/core/themes/tendra_theme.dart';
 import 'package:tendra/utils/not_ready.dart';
@@ -7,13 +9,13 @@ import 'package:tendra/utils/not_ready.dart';
 /// Opens the "Quick create" bottom sheet (Figma: "( + )").
 ///
 /// Options: Add an exam, Add study topics, Generate study plan.
-/// For now each option shows a "coming later" message; they will be
-/// connected to real screens on Days 3–6.
+/// "Add an exam" opens the exam form. "Add study topics" opens the Plan tab,
+/// where the student picks the exam. Plan generation is still a placeholder.
 Future<void> showQuickCreateSheet(BuildContext context) {
   return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
-    builder: (sheetContext) => const _QuickCreateSheet(),
+    builder: (_) => const _QuickCreateSheet(),
   );
 }
 
@@ -22,6 +24,7 @@ class _QuickCreateSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final router = GoRouter.of(context);
     // Close the sheet first, then show the message on the screen behind it.
     void choose(String feature) {
       final messenger = ScaffoldMessenger.of(context);
@@ -66,7 +69,10 @@ class _QuickCreateSheet extends StatelessWidget {
               iconBackground: TendraColors.mint,
               title: 'Add an exam',
               subtitle: 'Set a subject, date, and goal',
-              onTap: () => choose('Adding exams'),
+              onTap: () {
+                Navigator.of(context).pop();
+                router.push(Routes.newExam);
+              },
             ),
             const Divider(),
             _CreateOption(
@@ -74,7 +80,10 @@ class _QuickCreateSheet extends StatelessWidget {
               iconBackground: TendraColors.sunlightSoft,
               title: 'Add study topics',
               subtitle: 'Grow branches for what you need to learn',
-              onTap: () => choose('Adding topics'),
+              onTap: () {
+                Navigator.of(context).pop();
+                router.go(Routes.plan);
+              },
             ),
             const Divider(),
             _CreateOption(

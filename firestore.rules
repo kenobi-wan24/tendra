@@ -1,0 +1,112 @@
+rules_version = '2';
+
+// Tendra security rules.
+//
+// 1. Every document lives under users/{uid}. Only the signed-in student whose
+//    Firebase Auth uid matches {uid} can read or write it.
+// 2. Writes are checked for the right fields, types and limits, so broken
+//    or oversized data can't be saved. The limits match
+//    lib/domain/validation/validators.dart.
+// 3. Anything not matched below is denied.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function isText(value, minLength, maxLength) {
+      return value is string && value.size() >= minLength
+        && value.size() <= maxLength;
+    }
+
+    // ---------- users/{uid} : the student's profile ----------
+    match /users/{uid} {
+      allow read: if isOwner(uid);
+      allow create: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(['fullName', 'email', 'createdAt'])
+        && isText(request.resource.data.fullName, 1, 80)
+        && request.resource.data.email is string
+        && request.resource.data.createdAt == request.time;
+      allow update: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(['fullName', 'email', 'createdAt'])
+        && isText(request.resource.data.fullName, 1, 80)
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if false;
+
+      // ---------- users/{uid}/exams/{examId} ----------
+      match /exams/{examId} {
+        function validExam(data) {
+          return data.keys().hasAll(['title', 'subject', 'examDate', 'status',
+                                     'createdAt', 'updatedAt'])
+            && data.keys().hasOnly(['title', 'subject', 'examDate', 'notes',
+                                    'status', 'createdAt', 'updatedAt'])
+            && isText(data.title, 1, 80)
+            && isText(data.subject, 1, 60)
+            // Calendar date stored as yyyy-MM-dd.
+            && data.examDate is string
+            && data.examDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+            && (!('notes' in data) || isText(data.notes, 0, 500))
+            && data.status in ['active', 'archived']
+            && data.updatedAt == request.time;
+        }
+
+        allow read: if isOwner(uid);
+        allow create: if isOwner(uid)
+          && validExam(request.resource.data)
+          && request.resource.data.createdAt == request.time;
+        allow update: if isOwner(uid)
+          && validExam(request.resource.data)
+          && request.resource.data.createdAt == resource.data.createdAt;
+        // Not used by the app yet. Archiving keeps history (PD-008); a
+        // proper delete flow comes with full exam management.
+        allow delete: if false;
+
+        // ---------- users/{uid}/exams/{examId}/topics/{topicId} ----------
+        // Study Topic Management (the CRUD feature).
+        match /topics/{topicId} {
+          function validTopic(data) {
+            // `confidence` is optional (DEC-001 M12, D1): it may be left
+            // out ("Not rated"), but when present it must be a valid rating.
+            return data.keys().hasAll(['name', 'note',
+                                       'estimatedMinutes', 'examId',
+                                       'completionConfirmed', 'createdAt',
+                                       'updatedAt'])
+              && data.keys().hasOnly(['name', 'note', 'confidence',
+                                      'estimatedMinutes', 'examId',
+                                      'completionConfirmed', 'createdAt',
+                                      'updatedAt'])
+              && isText(data.name, 1, 80)
+              && isText(data.note, 0, 300)
+              && (!('confidence' in data)
+                  || data.confidence in ['low', 'medium', 'high'])
+              && data.estimatedMinutes is int
+              && data.estimatedMinutes >= 1
+              && data.estimatedMinutes <= 6000
+              // A topic always belongs to the exam it is stored under.
+              && data.examId == examId
+              && data.completionConfirmed is bool
+              && data.updatedAt == request.time;
+          }
+
+          allow read: if isOwner(uid);
+
+          // CREATE: only under an existing exam, never already complete.
+          allow create: if isOwner(uid)
+            && validTopic(request.resource.data)
+            && request.resource.data.completionConfirmed == false
+            && request.resource.data.createdAt == request.time
+            && exists(/databases/$(database)/documents/users/$(uid)/exams/$(examId));
+
+          // UPDATE: creation time never changes.
+          allow update: if isOwner(uid)
+            && validTopic(request.resource.data)
+            && request.resource.data.createdAt == resource.data.createdAt;
+
+          // DELETE: the owner may delete their own topic.
+          allow delete: if isOwner(uid);
+        }
+      }
+    }
+  }
+}

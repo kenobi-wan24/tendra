@@ -1,46 +1,70 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:tendra/app.dart';
-import 'package:tendra/utils/clock.dart';
 
-/// Foundation smoke tests: the app starts, tabs switch, and Create opens.
+import 'fakes/fake_repositories.dart';
+import 'helpers/pump_app.dart';
+
+/// Smoke tests: sign-in guard, tabs, and the Create sheet.
 void main() {
-  Future<void> pumpApp(WidgetTester tester) async {
-    // A phone-sized screen, close to the Figma frames (402 x 874).
-    tester.view.physicalSize = const Size(402 * 3, 874 * 3);
-    tester.view.devicePixelRatio = 3;
-    addTearDown(tester.view.reset);
+  testWidgets('a signed-out student sees Welcome', (tester) async {
+    await pumpTendraApp(tester, auth: FakeAuthRepository());
 
-    await tester.pumpWidget(
-      ProviderScope(
-        // A fixed time keeps the greeting predictable.
-        overrides: [
-          clockProvider.overrideWithValue(() => DateTime(2026, 11, 24, 9)),
-        ],
-        child: const TendraApp(),
-      ),
-    );
-    await tester.pumpAndSettle();
-  }
-
-  testWidgets('app opens on Home with greeting and empty state',
-      (tester) async {
-    await pumpApp(tester);
-
-    expect(find.text('TENDRA'), findsOneWidget);
-    expect(find.text('Good morning.'), findsOneWidget);
-    expect(find.text('No exams yet'), findsOneWidget);
-    expect(find.text('Create'), findsOneWidget);
+    expect(find.text('ADAPTIVE STUDY PLANNING'), findsOneWidget);
+    expect(find.text('Get started'), findsOneWidget);
+    expect(find.text('I already have an account'), findsOneWidget);
+    expect(find.text('Home'), findsNothing); // no bottom navigation
   });
 
-  testWidgets('bottom navigation switches between the four tabs',
-      (tester) async {
-    await pumpApp(tester);
+  testWidgets('signing in opens Home with the student\'s name', (tester) async {
+    final auth = FakeAuthRepository();
+    await pumpTendraApp(tester, auth: auth);
+
+    await tester.tap(find.text('I already have an account'));
+    await tester.pumpAndSettle();
+    expect(find.text('Welcome back'), findsOneWidget);
+
+    // Validation runs before anything is sent.
+    await tester.tap(find.text('Sign in'));
+    await tester.pumpAndSettle();
+    expect(find.text('Enter your email address.'), findsOneWidget);
+    expect(find.text('Enter your password.'), findsOneWidget);
+
+    await tester.enterText(
+      find.byType(TextFormField).at(0),
+      'maya@example.com',
+    );
+    await tester.enterText(find.byType(TextFormField).at(1), 'secret123');
+    await tester.tap(find.text('Sign in'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Good morning.'), findsOneWidget);
+    expect(find.text('No exams yet'), findsOneWidget);
+  });
+
+  testWidgets('signed-in Home greets by first name and shows the next exam', (
+    tester,
+  ) async {
+    await pumpTendraApp(
+      tester,
+      auth: FakeAuthRepository(user: testUser),
+      exams: FakeExamRepository([biologyExam]),
+    );
+
+    expect(find.text('TENDRA'), findsOneWidget);
+    expect(find.text('Good morning, Maya.'), findsOneWidget);
+    expect(find.text('NEXT EXAM'), findsOneWidget);
+    expect(find.text('Biology Unit Test'), findsOneWidget);
+    expect(find.text('Dec 12, 2026 · 8 days'), findsOneWidget);
+  });
+
+  testWidgets('bottom navigation switches between the four tabs', (
+    tester,
+  ) async {
+    await pumpTendraApp(tester, auth: FakeAuthRepository(user: testUser));
 
     await tester.tap(find.text('Plan'));
     await tester.pumpAndSettle();
-    expect(find.text('Your plan'), findsOneWidget);
+    expect(find.text('Exams'), findsOneWidget);
 
     await tester.tap(find.text('Progress'));
     await tester.pumpAndSettle();
@@ -48,15 +72,27 @@ void main() {
 
     await tester.tap(find.text('Profile'));
     await tester.pumpAndSettle();
-    expect(find.text('Profile'), findsWidgets); // tab label + screen title
+    expect(find.text('Maya Chen'), findsOneWidget);
+    expect(find.text('Sign out'), findsOneWidget);
 
     await tester.tap(find.text('Home'));
     await tester.pumpAndSettle();
     expect(find.text('No exams yet'), findsOneWidget);
   });
 
+  testWidgets('signing out returns to Welcome', (tester) async {
+    await pumpTendraApp(tester, auth: FakeAuthRepository(user: testUser));
+
+    await tester.tap(find.text('Profile'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Sign out'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Get started'), findsOneWidget);
+  });
+
   testWidgets('Create opens the quick-create sheet', (tester) async {
-    await pumpApp(tester);
+    await pumpTendraApp(tester, auth: FakeAuthRepository(user: testUser));
 
     await tester.tap(find.text('Create'));
     await tester.pumpAndSettle();
@@ -65,10 +101,11 @@ void main() {
     expect(find.text('Add study topics'), findsOneWidget);
     expect(find.text('Generate study plan'), findsOneWidget);
 
-    // Choosing an option closes the sheet and says it isn't built yet.
-    await tester.tap(find.text('Add study topics'));
+    // "Add an exam" opens the exam form.
+    // (Home shows its own "Add an exam" button behind the sheet.)
+    await tester.tap(find.text('Add an exam').last);
     await tester.pumpAndSettle();
-    expect(find.text('What would you like to add?'), findsNothing);
-    expect(find.textContaining('coming in a later build step'), findsOneWidget);
+    expect(find.text('Exam details'), findsOneWidget);
+    expect(find.text('Save exam'), findsOneWidget);
   });
 }

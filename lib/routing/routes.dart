@@ -1,7 +1,23 @@
 /// Every route path in one place, so Views never hard-code strings.
 abstract final class Routes {
+  // Signed-out screens.
+  static const welcome = '/welcome';
+  static const signIn = '/sign-in';
+  static const signUp = '/sign-up';
+
+  /// Screens a signed-out student is allowed to see.
+  static const signedOutPages = {welcome, signIn, signUp};
+
+  // Bottom-navigation tabs.
   static const home = '/home';
   static const plan = '/plan';
   static const progress = '/progress';
   static const profile = '/profile';
+
+  // Full-screen pages opened above the tabs.
+  static const newExam = '/exams/new';
+  static String examTopics(String examId) => '/exams/$examId/topics';
+  static String newTopic(String examId) => '/exams/$examId/topics/new';
+  static String editTopic(String examId, String topicId) =>
+      '/exams/$examId/topics/$topicId/edit';
 }

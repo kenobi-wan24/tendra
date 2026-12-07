@@ -1,13 +1,21 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:tendra/data/repositories/auth_repository.dart';
+import 'package:tendra/data/repositories/exam_repository.dart';
 import 'package:tendra/ui/home/view_models/home_view_model.dart';
 import 'package:tendra/utils/clock.dart';
+
+import '../../fakes/fake_repositories.dart';
 
 /// ViewModel unit tests: no widgets, just "given this time, expect this state".
 void main() {
   HomeUiState stateAt(DateTime time) {
     final container = ProviderContainer(
-      overrides: [clockProvider.overrideWithValue(() => time)],
+      overrides: [
+        clockProvider.overrideWithValue(() => time),
+        authRepositoryProvider.overrideWithValue(FakeAuthRepository()),
+        examRepositoryProvider.overrideWithValue(FakeExamRepository()),
+      ],
     );
     addTearDown(container.dispose);
     return container.read(homeViewModelProvider);
@@ -28,6 +36,9 @@ void main() {
   });
 
   test('date label is upper-case weekday, month and day', () {
-    expect(stateAt(DateTime(2026, 11, 24, 9)).dateLabel, 'TUESDAY, NOVEMBER 24');
+    expect(
+      stateAt(DateTime(2026, 11, 24, 9)).dateLabel,
+      'TUESDAY, NOVEMBER 24',
+    );
   });
 }

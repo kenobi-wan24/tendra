@@ -1,0 +1,186 @@
+import 'dart:async';
+
+import 'package:tendra/data/repositories/auth_repository.dart';
+import 'package:tendra/data/repositories/exam_repository.dart';
+import 'package:tendra/data/repositories/firestore_write.dart';
+import 'package:tendra/data/repositories/topic_repository.dart';
+import 'package:tendra/domain/models/app_user.dart';
+import 'package:tendra/domain/models/exam.dart';
+import 'package:tendra/domain/models/topic.dart';
+
+/// In-memory stand-ins for the Firebase repositories, used ONLY by tests so
+/// ViewModels and screens can be tested without a network. The real app
+/// always uses Firestore.
+
+const testUser = AppUser(
+  uid: 'user-1',
+  email: 'maya@example.com',
+  displayName: 'Maya Chen',
+);
+
+/// An exam 8 days after the tests' fixed "now" (4 Dec 2026).
+final biologyExam = Exam(
+  id: 'exam-bio',
+  title: 'Biology Unit Test',
+  subject: 'Biology',
+  examDate: DateTime(2026, 12, 12),
+);
+
+class FakeAuthRepository implements AuthRepository {
+  FakeAuthRepository({AppUser? user}) : _current = user;
+
+  AppUser? _current;
+  final _changes = StreamController<AppUser?>.broadcast();
+
+  /// When set, the next sign-in / sign-up throws it.
+  AuthException? nextError;
+
+  @override
+  Stream<AppUser?> userChanges() async* {
+    yield _current;
+    yield* _changes.stream;
+  }
+
+  @override
+  AppUser? get currentUser => _current;
+
+  void _setUser(AppUser? user) {
+    _current = user;
+    _changes.add(user);
+  }
+
+  @override
+  Future<void> signIn({required String email, required String password}) async {
+    final error = nextError;
+    nextError = null;
+    if (error != null) throw error;
+    _setUser(AppUser(uid: 'user-1', email: email));
+  }
+
+  @override
+  Future<void> signUp({
+    required String fullName,
+    required String email,
+    required String password,
+  }) async {
+    final error = nextError;
+    nextError = null;
+    if (error != null) throw error;
+    _setUser(AppUser(uid: 'user-1', email: email, displayName: fullName));
+  }
+
+  @override
+  Future<void> signOut() async => _setUser(null);
+}
+
+class FakeExamRepository implements ExamRepository {
+  FakeExamRepository([List<Exam> exams = const []]) : exams = [...exams];
+
+  final List<Exam> exams;
+  final _changes = StreamController<void>.broadcast();
+  int _nextId = 1;
+
+  @override
+  Stream<List<Exam>> watchExams() async* {
+    yield [...exams];
+    yield* _changes.stream.map((_) => [...exams]);
+  }
+
+  @override
+  Stream<Exam?> watchExam(String examId) =>
+      watchExams().map((list) => list.where((e) => e.id == examId).firstOrNull);
+
+  @override
+  Future<WriteOutcome> createExam(ExamInput input) async {
+    final id = 'exam-${_nextId++}';
+    exams.add(
+      Exam(
+        id: id,
+        title: input.title,
+        subject: input.subject,
+        examDate: input.examDate,
+        notes: input.notes,
+      ),
+    );
+    _changes.add(null);
+    return WriteOutcome(id: id);
+  }
+}
+
+class FakeTopicRepository implements TopicRepository {
+  FakeTopicRepository([List<Topic> topics = const []]) : topics = [...topics];
+
+  final List<Topic> topics;
+  final _changes = StreamController<void>.broadcast();
+  int _nextId = 1;
+
+  /// When set, the next write throws it (to test error handling).
+  DataException? nextError;
+
+  /// When true, writes report "saved on this phone" (offline).
+  bool offline = false;
+
+  List<Topic> _forExam(String examId) =>
+      topics.where((t) => t.examId == examId).toList();
+
+  void _throwIfFailing() {
+    final error = nextError;
+    nextError = null;
+    if (error != null) throw error;
+  }
+
+  @override
+  Stream<List<Topic>> watchTopics(String examId) async* {
+    yield _forExam(examId);
+    yield* _changes.stream.map((_) => _forExam(examId));
+  }
+
+  @override
+  Future<WriteOutcome> createTopic(String examId, TopicInput input) async {
+    _throwIfFailing();
+    final id = 'topic-${_nextId++}';
+    topics.add(
+      Topic(
+        id: id,
+        examId: examId,
+        name: input.name.trim(),
+        note: input.note.trim(),
+        confidence: input.confidence,
+        estimatedMinutes: input.estimatedMinutes,
+      ),
+    );
+    _changes.add(null);
+    return WriteOutcome(id: id, queuedOffline: offline);
+  }
+
+  @override
+  Future<WriteOutcome> updateTopic(
+    String examId,
+    String topicId,
+    TopicInput input,
+  ) async {
+    _throwIfFailing();
+    final index = topics.indexWhere((t) => t.id == topicId);
+    if (index < 0) throw const DataException('Could not update this topic.');
+    final old = topics[index];
+    topics[index] = Topic(
+      id: old.id,
+      examId: old.examId,
+      name: input.name.trim(),
+      note: input.note.trim(),
+      confidence: input.confidence,
+      estimatedMinutes: input.estimatedMinutes,
+      completionConfirmed: old.completionConfirmed,
+    );
+    _changes.add(null);
+    return WriteOutcome(id: topicId, queuedOffline: offline);
+  }
+
+  @override
+  Future<WriteOutcome> deleteTopic(String examId, String topicId) async {
+    _throwIfFailing();
+    topics.removeWhere((t) => t.id == topicId);
+    _changes.add(null);
+    return WriteOutcome(id: topicId, queuedOffline: offline);
+  }
+}
