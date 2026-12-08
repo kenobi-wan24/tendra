@@ -66,7 +66,8 @@ void main() {
 
     await tester.tap(find.text('Plan'));
     await tester.pumpAndSettle();
-    expect(find.text('Exams'), findsOneWidget);
+    expect(find.text('No study plan yet'), findsOneWidget);
+    expect(find.text('Your exams'), findsOneWidget);
 
     await tester.tap(find.text('Progress'));
     await tester.pumpAndSettle();

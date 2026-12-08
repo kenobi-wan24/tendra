@@ -1,11 +1,16 @@
 import 'dart:async';
 
 import 'package:tendra/data/repositories/auth_repository.dart';
+import 'package:tendra/data/repositories/availability_repository.dart';
 import 'package:tendra/data/repositories/exam_repository.dart';
 import 'package:tendra/data/repositories/firestore_write.dart';
+import 'package:tendra/data/repositories/session_repository.dart';
 import 'package:tendra/data/repositories/topic_repository.dart';
 import 'package:tendra/domain/models/app_user.dart';
+import 'package:tendra/domain/models/availability.dart';
 import 'package:tendra/domain/models/exam.dart';
+import 'package:tendra/domain/models/study_session.dart';
+import 'package:tendra/domain/scheduling/plan_generator.dart';
 import 'package:tendra/domain/models/topic.dart';
 
 /// In-memory stand-ins for the Firebase repositories, used ONLY by tests so
@@ -210,5 +215,127 @@ class FakeTopicRepository implements TopicRepository {
     topics.removeWhere((t) => t.id == topicId);
     _changes.add(null);
     return WriteOutcome(id: topicId, queuedOffline: offline);
+  }
+}
+
+class FakeAvailabilityRepository implements AvailabilityRepository {
+  FakeAvailabilityRepository({
+    WeeklyAvailability? weekly,
+    List<AvailabilityException> exceptions = const [],
+  }) : weekly = weekly ?? WeeklyAvailability.empty,
+       exceptions = [...exceptions];
+
+  WeeklyAvailability weekly;
+  final List<AvailabilityException> exceptions;
+  final _changes = StreamController<void>.broadcast();
+
+  /// How many times [save] ran (to check one batch per save).
+  int saves = 0;
+
+  /// When set, the next save throws it (to test error handling).
+  DataException? nextError;
+
+  @override
+  Stream<WeeklyAvailability> watchWeekly() async* {
+    yield weekly;
+    yield* _changes.stream.map((_) => weekly);
+  }
+
+  @override
+  Stream<List<AvailabilityException>> watchExceptions() async* {
+    yield _sorted();
+    yield* _changes.stream.map((_) => _sorted());
+  }
+
+  List<AvailabilityException> _sorted() =>
+      [...exceptions]..sort((a, b) => a.date.compareTo(b.date));
+
+  @override
+  Future<WriteOutcome> save({
+    required WeeklyAvailability weekly,
+    required List<AvailabilityException> exceptions,
+    required List<String> removedExceptionKeys,
+  }) async {
+    final error = nextError;
+    nextError = null;
+    if (error != null) throw error;
+    saves++;
+    this.weekly = weekly;
+    this.exceptions
+      ..removeWhere(
+        (e) =>
+            removedExceptionKeys.contains(e.key) ||
+            exceptions.any((n) => n.key == e.key),
+      )
+      ..addAll(exceptions);
+    _changes.add(null);
+    return const WriteOutcome(id: 'weekly');
+  }
+}
+
+class FakeSessionRepository implements SessionRepository {
+  FakeSessionRepository([List<StudySession> sessions = const []])
+    : sessions = [...sessions];
+
+  final List<StudySession> sessions;
+  final _changes = StreamController<void>.broadcast();
+  int _nextId = 1;
+
+  /// Each saved plan's scope, in order (to check one batch per save).
+  final savedScopes = <String>[];
+
+  /// When set, the next save throws it (to test error handling).
+  DataException? nextError;
+
+  @override
+  Stream<List<StudySession>> watchSessions() async* {
+    yield _sorted();
+    yield* _changes.stream.map((_) => _sorted());
+  }
+
+  List<StudySession> _sorted() =>
+      [...sessions]..sort((a, b) => a.plannedStart.compareTo(b.plannedStart));
+
+  @override
+  Future<WriteOutcome> savePlan({
+    required String scope,
+    required List<PlannedSession> sessions,
+    required List<String> replacedSessionIds,
+  }) async {
+    final error = nextError;
+    nextError = null;
+    if (error != null) throw error;
+    final planId = 'plan-${savedScopes.length + 1}';
+    savedScopes.add(scope);
+    for (var i = 0; i < this.sessions.length; i++) {
+      final old = this.sessions[i];
+      if (replacedSessionIds.contains(old.id)) {
+        this.sessions[i] = StudySession(
+          id: old.id,
+          examId: old.examId,
+          topicId: old.topicId,
+          plannedStart: old.plannedStart,
+          plannedMinutes: old.plannedMinutes,
+          status: SessionStatus.superseded,
+          planId: old.planId,
+          supersededByPlanId: planId,
+        );
+      }
+    }
+    for (final s in sessions) {
+      this.sessions.add(
+        StudySession(
+          id: 'session-${_nextId++}',
+          examId: s.examId,
+          topicId: s.topicId,
+          plannedStart: s.start,
+          plannedMinutes: s.minutes,
+          status: SessionStatus.planned,
+          planId: planId,
+        ),
+      );
+    }
+    _changes.add(null);
+    return WriteOutcome(id: planId);
   }
 }

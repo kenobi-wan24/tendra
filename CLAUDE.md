@@ -158,7 +158,7 @@ All H1–H13 proposals below are adopted as working decisions. H3 app ID: `com.k
 | H4 | Riverpod + GoRouter | Yes — Riverpod Notifiers are the MVVM ViewModels |
 | H5 | Scheduling on device, no Cloud Functions | Yes |
 | H6 | Session duration (PD-003) | Default 30, min 15, max 90, step 5 minutes |
-| H7 | Availability | Time windows per weekday / Sat / Sun plus date exceptions; no separate daily cap |
+| H7 | Availability | **Superseded by DEC-001 M15 (6 Dec 2026):** several time windows for each of the seven days, daily minutes calculated from them, date exceptions supported, no separate daily cap |
 | H8 | Confidence, target grade, school level | Information only, no scheduling effect (or drop) |
 | H9 | Readiness label | "X% prepared" = focused min ÷ estimated min (capped), with a note that it is not a mastery score |
 | H10 | Missed-session rule | Planned end passed and never started → "needs confirmation" |
@@ -185,7 +185,25 @@ When the owner confirms or changes an item, update this table (Status: Approved)
 - Never commit secrets. Keep `.env` and any keystore files out of Git.
 - Follow docs/BRANCHING.md: never commit directly to `main` or `develop`. Work on `feature/<dd>-<name>` branched from `develop`; merge by pull request. Commit messages use `type(scope): summary`.
 
-## 8. 14-day plan (about 24 Nov – 7 Dec 2026)
+## 8. Roadmap
+
+**Updated module order (approved by the owner, 8 Dec 2026).** The 7 Dec target has passed. The daily study loop (MVP steps 6–12) comes first, because without it a saved plan leads nowhere. Each module is one `feature/NN-name` branch, created before any code is written.
+
+| Order | Module | MVP steps | Status |
+|---|---|---|---|
+| — | Foundation, auth and onboarding, first-time Home | 1 | Done |
+| — | Exams (create, list) and Study Topic CRUD | 2–3 | Done (basic) |
+| — | Study times (availability, M15) and plan generation (engine, review, save) | 4–5 | Done (`feature/08-availability-plan`) |
+| 1 | Schedule views: Today's focus on Home, Plan tab day and week, session details; exams move to "Your exams" | 6 | In progress (`feature/09-schedule-views`) |
+| 2 | Focus session: timer, pause/resume, end early, finish, interrupted, mark topic complete, leaves; credited minutes reduce re-planning | 7–8 | Next |
+| 3 | Missed sessions: "needs confirmation", then missed / partly done / done | 9 | |
+| 4 | Recovery: proposal, accept / choose another slot / reject | 10–11 | |
+| 5 | Progress and history | 12 | |
+| 6+ | Exam edit/archive/restore/delete and exam time; settings (M21); notifications (M5); offline and sync states; QA; APK and demo | — | |
+
+Working decisions for the schedule views (8 Dec 2026): the Plan tab is the schedule, with exams and topics behind "Your exams"; any of **today's** sessions may start early, sessions on future days may not.
+
+### Original 14-day plan (about 24 Nov – 7 Dec 2026, kept for history)
 
 | Day | Work |
 |---|---|
@@ -219,4 +237,9 @@ When the owner confirms or changes an item, update this table (Status: Approved)
   - Decisions: name limit stays 80; "School level" left out (O-5 open); offline banner deferred to Group 11; Welcome uses the large Pip niche; no `shared_preferences`.
   - Google Sign-In is coded but switched off by `FeatureFlags.googleSignIn` (`lib/utils/feature_flags.dart`). Turn it on only after the owner enables the Google provider in Firebase, adds the debug SHA-1 and replaces `android/app/google-services.json`. The "G" mark is a placeholder; Google's official asset is needed before a public release.
   - No Firestore field or security-rules change.
-- **Next task:** owner's OK on Feature Group 2, then the plan for Feature Group 3 (Home, including SYS-01 startup and HOME-02 first-time Home).
+- 8 Dec 2026 (`feature/07-home`): Welcome restored to the owner's earlier design (wordmark, sprout emblem, two-tone tagline; this replaces the large Pip niche on Welcome), new sign-in and onboarding look, motion tokens. Google Sign-In switched on: Google provider enabled, debug SHA-1 registered, `google-services.json` refreshed. First-time Home (HOME-02): next step panel, exam tree (`ExamTree`: brown branches per topic, green leaves, yellow for today's), empty week. D1 changed: Quick Create sits in the centre of the nav.
+- 8 Dec 2026 (`feature/08-availability-plan`): Study times (M15; screen proposed for O-7) and plan generation (pure-Dart engine in `lib/domain/scheduling/plan_generator.dart`, review before save, one batched write, superseded instead of deleted, M17). New Firestore paths `availability/weekly` (+ `exceptions/`), `sessions`, `plans` with security rules and emulator tests (passing). Settled here: at most 4 study times a day, 15 minutes minimum, date changes within a year; 30-minute sessions, a remainder under 15 minutes joins the previous session, topics take turns, at most 2 sessions of one topic a day, earliest exam first, today's remaining study time is used.
+  - The security rules for the new paths must be deployed (with the owner's OK) before saving works on a phone.
+  - Credited study time is 0 until the focus timer exists, so re-planning uses each topic's full estimate.
+- 8 Dec 2026 (`feature/09-schedule-views`): roadmap reordered around the daily loop (§8).
+- **Next task:** finish module 1 (schedule views), then module 2 (focus session).

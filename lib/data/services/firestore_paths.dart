@@ -29,4 +29,22 @@ class FirestorePaths {
 
   CollectionReference<Map<String, dynamic>> topics(String uid, String examId) =>
       exams(uid).doc(examId).collection('topics');
+
+  /// The usual week: one document, `users/{uid}/availability/weekly`.
+  DocumentReference<Map<String, dynamic>> weeklyAvailability(String uid) =>
+      user(uid).collection('availability').doc('weekly');
+
+  /// Date changes, one document per date (id = yyyy-MM-dd).
+  CollectionReference<Map<String, dynamic>> availabilityExceptions(
+    String uid,
+  ) => weeklyAvailability(uid).collection('exceptions');
+
+  /// Study sessions (M20). Never deleted: replaced ones become superseded.
+  CollectionReference<Map<String, dynamic>> sessions(String uid) =>
+      user(uid).collection('sessions');
+
+  /// One record per generated plan, so superseded sessions can point to
+  /// the plan that replaced them (M17, G4).
+  CollectionReference<Map<String, dynamic>> plans(String uid) =>
+      user(uid).collection('plans');
 }

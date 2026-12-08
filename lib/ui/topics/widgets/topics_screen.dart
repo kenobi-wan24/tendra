@@ -47,7 +47,7 @@ class TopicsScreen extends ConsumerWidget {
               eyebrow: exam?.title ?? 'Exam',
               title: exam == null ? 'Topics' : '${exam.subject} topics',
               onBack: () =>
-                  context.canPop() ? context.pop() : context.go(Routes.plan),
+                  context.canPop() ? context.pop() : context.go(Routes.exams),
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),

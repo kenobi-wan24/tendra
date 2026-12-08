@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
@@ -8,19 +9,29 @@ import 'package:tendra/ui/core/themes/tendra_theme.dart';
 import 'package:tendra/ui/core/themes/tendra_tokens.dart';
 import 'package:tendra/ui/core/ui/date_day.dart';
 import 'package:tendra/ui/home/view_models/home_view_model.dart';
+import 'package:tendra/ui/plan/view_models/schedule_view_model.dart';
 
 /// "THIS WEEK": Monday to Sunday with today outlined.
 ///
-/// No study plan exists yet, so no day shows planned or finished study, and
-/// a sentence says so. Nothing is filled in until real sessions exist.
-class HomeWeek extends StatelessWidget {
+/// Days with sessions get a small bar; tapping a day opens it on the Plan
+/// tab. Before a plan exists, a sentence says why the week is empty.
+class HomeWeek extends ConsumerWidget {
   const HomeWeek({super.key, required this.state});
 
   final HomeUiState state;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final today = state.today;
+    final schedule = ref.watch(scheduleProvider);
+    final weekSessions = [
+      for (final day in state.week) ...schedule.on(day),
+    ];
+
+    void openDay(DateTime day) {
+      ref.read(scheduleSelectionProvider.notifier).selectDay(day);
+      context.go(Routes.plan);
+    }
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -75,15 +86,23 @@ class HomeWeek extends StatelessWidget {
                     weekday: DateFormat('E').format(day),
                     date: '${day.day}',
                     isToday: day == today,
-                    hasStudy: false,
+                    hasStudy: schedule.on(day).isNotEmpty,
+                    onTap: () => openDay(day),
                   ),
                 ),
               ),
           ],
         ),
         const SizedBox(height: TendraSpace.s8),
-        const Text(
-          'Your week fills in once you generate a study plan.',
+        Text(
+          weekSessions.isEmpty
+              ? (schedule.hasAnySessions
+                    ? 'No sessions this week. Tap a day to see it.'
+                    : 'Your week fills in once you generate a study plan.')
+              : '${weekSessions.length} '
+                    '${weekSessions.length == 1 ? 'session' : 'sessions'} this '
+                    'week. Days with a bar have study planned; tap one to '
+                    'see it.',
           style: TendraText.caption,
         ),
       ],

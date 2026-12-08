@@ -3,7 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tendra/app.dart';
 import 'package:tendra/data/repositories/auth_repository.dart';
+import 'package:tendra/data/repositories/availability_repository.dart';
 import 'package:tendra/data/repositories/exam_repository.dart';
+import 'package:tendra/data/repositories/session_repository.dart';
 import 'package:tendra/data/repositories/topic_repository.dart';
 import 'package:tendra/utils/clock.dart';
 import 'package:tendra/utils/feature_flags.dart';
@@ -21,6 +23,8 @@ Future<void> pumpTendraApp(
   required FakeAuthRepository auth,
   FakeExamRepository? exams,
   FakeTopicRepository? topics,
+  FakeAvailabilityRepository? availability,
+  FakeSessionRepository? sessions,
   bool googleSignIn = false,
 }) async {
   // A phone-sized screen, close to the Figma frames (402 x 874).
@@ -37,6 +41,12 @@ Future<void> pumpTendraApp(
         examRepositoryProvider.overrideWithValue(exams ?? FakeExamRepository()),
         topicRepositoryProvider.overrideWithValue(
           topics ?? FakeTopicRepository(),
+        ),
+        availabilityRepositoryProvider.overrideWithValue(
+          availability ?? FakeAvailabilityRepository(),
+        ),
+        sessionRepositoryProvider.overrideWithValue(
+          sessions ?? FakeSessionRepository(),
         ),
       ],
       child: const TendraApp(),

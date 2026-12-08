@@ -1,8 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tendra/data/repositories/auth_repository.dart';
+import 'package:tendra/data/repositories/availability_repository.dart';
 import 'package:tendra/data/repositories/exam_repository.dart';
+import 'package:tendra/data/repositories/session_repository.dart';
 import 'package:tendra/data/repositories/topic_repository.dart';
+import 'package:tendra/domain/models/availability.dart';
 import 'package:tendra/domain/models/topic.dart';
 import 'package:tendra/ui/home/view_models/home_view_model.dart';
 import 'package:tendra/utils/clock.dart';
@@ -18,6 +21,10 @@ void main() {
         authRepositoryProvider.overrideWithValue(FakeAuthRepository()),
         examRepositoryProvider.overrideWithValue(FakeExamRepository()),
         topicRepositoryProvider.overrideWithValue(FakeTopicRepository()),
+        availabilityRepositoryProvider.overrideWithValue(
+          FakeAvailabilityRepository(),
+        ),
+        sessionRepositoryProvider.overrideWithValue(FakeSessionRepository()),
       ],
     );
     addTearDown(container.dispose);
@@ -52,6 +59,7 @@ void main() {
     Future<HomeUiState> settledState({
       List<Topic> topics = const [],
       bool withExam = true,
+      WeeklyAvailability? weekly,
     }) async {
       final container = ProviderContainer(
         overrides: [
@@ -63,6 +71,10 @@ void main() {
           topicRepositoryProvider.overrideWithValue(
             FakeTopicRepository(topics),
           ),
+          availabilityRepositoryProvider.overrideWithValue(
+            FakeAvailabilityRepository(weekly: weekly),
+          ),
+          sessionRepositoryProvider.overrideWithValue(FakeSessionRepository()),
         ],
       );
       addTearDown(container.dispose);
@@ -104,6 +116,18 @@ void main() {
       // No sessions exist yet, so nothing is studied and no leaf is grown.
       expect(state.preparedPercent, 0);
       expect(state.leaves, 0);
+    });
+
+    test('with topics and study times, the next step is the plan', () async {
+      final state = await settledState(
+        topics: [topic('cells', 90)],
+        weekly: WeeklyAvailability({
+          DateTime.monday: [const TimeWindow.hm(16, 0, 18, 0)],
+        }),
+      );
+      expect(state.hasStudyTimes, isTrue);
+      expect(state.weeklyStudyMinutes, 120);
+      expect(state.nextStep, HomeNextStep.generatePlan);
     });
 
     test('the week runs Monday to Sunday around today', () async {

@@ -8,7 +8,6 @@ import 'package:tendra/ui/core/themes/tendra_theme.dart';
 import 'package:tendra/ui/core/themes/tendra_tokens.dart';
 import 'package:tendra/ui/core/ui/tendra_button.dart';
 import 'package:tendra/ui/home/view_models/home_view_model.dart';
-import 'package:tendra/utils/not_ready.dart';
 
 /// "Your next step" (HOME-02): shown until the student has a study plan.
 ///
@@ -70,11 +69,25 @@ class HomeNextStepPanel extends StatelessWidget {
                 : '$topicCount ${topicCount == 1 ? 'topic' : 'topics'}, '
                       '${formatStudyTime(state.estimatedMinutes)} to study.',
           ),
-          const _ChecklistRow(
+          _ChecklistRow(
             label: 'Study times',
-            ready: false,
-            detail: 'Not set yet.',
+            ready: state.hasStudyTimes,
+            onTap: () => context.push(Routes.availability),
+            detail: state.hasStudyTimes
+                ? '${formatStudyTime(state.weeklyStudyMinutes)} a week, '
+                      'across ${state.studyDays} '
+                      '${state.studyDays == 1 ? 'day' : 'days'}.'
+                : 'Not set yet.',
           ),
+          if (state.hasPlan)
+            _ChecklistRow(
+              label: 'Study plan',
+              ready: true,
+              detail:
+                  '${state.upcomingSessions.length} '
+                  '${state.upcomingSessions.length == 1 ? 'session' : 'sessions'} '
+                  'coming up.',
+            ),
           const SizedBox(height: TendraSpace.s16),
           TendraPrimaryButton(
             label: step.button,
@@ -129,7 +142,27 @@ class _StepCopy {
               'Your plan will fit inside your weekly study times and never '
               'go past your exam date.',
           button: 'Set study times',
-          onPressed: (context) => showNotReadyYet(context, 'Study times'),
+          onPressed: (context) => context.push(Routes.availability),
+        );
+      case HomeNextStep.generatePlan:
+        return _StepCopy(
+          title: 'Ready to plan',
+          body:
+              'Your exam, topics and study times are in place. Tendra can '
+              'now shape a plan that fits them.',
+          button: 'Generate study plan',
+          onPressed: (context) => context.push(Routes.generatePlan),
+        );
+      case HomeNextStep.planReady:
+        final next = state.nextSession!;
+        final examTitle = state.examTitles[next.examId] ?? 'your exam';
+        final day = DateFormat('EEEE, d MMMM').format(next.plannedStart);
+        final time = DateFormat('h:mm a').format(next.plannedStart);
+        return _StepCopy(
+          title: 'Your plan is ready',
+          body: 'Your next session is for $examTitle, on $day at $time.',
+          button: 'Create a new plan',
+          onPressed: (context) => context.push(Routes.generatePlan),
         );
     }
   }
@@ -141,15 +174,21 @@ class _ChecklistRow extends StatelessWidget {
     required this.label,
     required this.ready,
     required this.detail,
+    this.onTap,
   });
 
   final String label;
   final bool ready;
   final String detail;
 
+  /// Opens the place to change this item (study times, for now).
+  final VoidCallback? onTap;
+
   @override
   Widget build(BuildContext context) {
-    return MergeSemantics(
+    return InkWell(
+      onTap: onTap,
+      child: MergeSemantics(
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: TendraSpace.s12),
         decoration: const BoxDecoration(
@@ -184,6 +223,7 @@ class _ChecklistRow extends StatelessWidget {
             ),
           ],
         ),
+      ),
       ),
     );
   }

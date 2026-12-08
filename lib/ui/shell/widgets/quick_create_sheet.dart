@@ -4,13 +4,13 @@ import 'package:go_router/go_router.dart';
 import 'package:tendra/routing/routes.dart';
 import 'package:tendra/ui/core/themes/tendra_colors.dart';
 import 'package:tendra/ui/core/themes/tendra_theme.dart';
-import 'package:tendra/utils/not_ready.dart';
 
 /// Opens the "Quick create" bottom sheet (Figma: "( + )").
 ///
 /// Options: Add an exam, Add study topics, Generate study plan.
-/// "Add an exam" opens the exam form. "Add study topics" opens the Plan tab,
-/// where the student picks the exam. Plan generation is still a placeholder.
+/// "Add an exam" opens the exam form. "Add study topics" opens Your exams,
+/// where the student picks the exam. "Generate study plan" opens Generate
+/// plan.
 Future<void> showQuickCreateSheet(BuildContext context) {
   return showModalBottomSheet<void>(
     context: context,
@@ -25,12 +25,6 @@ class _QuickCreateSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final router = GoRouter.of(context);
-    // Close the sheet first, then show the message on the screen behind it.
-    void choose(String feature) {
-      final messenger = ScaffoldMessenger.of(context);
-      Navigator.of(context).pop();
-      showNotReadyYetWith(messenger, feature);
-    }
 
     return SafeArea(
       child: Padding(
@@ -82,7 +76,7 @@ class _QuickCreateSheet extends StatelessWidget {
               subtitle: 'Grow branches for what you need to learn',
               onTap: () {
                 Navigator.of(context).pop();
-                router.go(Routes.plan);
+                router.push(Routes.exams);
               },
             ),
             const Divider(),
@@ -91,7 +85,10 @@ class _QuickCreateSheet extends StatelessWidget {
               iconBackground: const Color(0xFFEFE0D8),
               title: 'Generate study plan',
               subtitle: 'Build sessions around your exam and time',
-              onTap: () => choose('Plan generation'),
+              onTap: () {
+                Navigator.of(context).pop();
+                router.push(Routes.generatePlan);
+              },
             ),
           ],
         ),

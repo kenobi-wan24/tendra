@@ -1,12 +1,13 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:tendra/data/repositories/auth_repository.dart';
 import 'package:tendra/routing/routes.dart';
+import 'package:tendra/ui/availability/widgets/availability_screen.dart';
 import 'package:tendra/ui/core/themes/tendra_motion.dart';
 import 'package:tendra/ui/dev/widgets/component_gallery_screen.dart';
 import 'package:tendra/ui/auth/widgets/forgot_password_screen.dart';
@@ -17,6 +18,8 @@ import 'package:tendra/ui/exams/widgets/exam_form_screen.dart';
 import 'package:tendra/ui/exams/widgets/exams_screen.dart';
 import 'package:tendra/ui/home/widgets/home_screen.dart';
 import 'package:tendra/ui/onboarding/widgets/onboarding_screen.dart';
+import 'package:tendra/ui/plan/widgets/generate_plan_screen.dart';
+import 'package:tendra/ui/plan/widgets/plan_screen.dart';
 import 'package:tendra/ui/profile/widgets/profile_screen.dart';
 import 'package:tendra/ui/progress/widgets/progress_screen.dart';
 import 'package:tendra/ui/shell/widgets/app_shell.dart';
@@ -100,11 +103,11 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           StatefulShellBranch(
             routes: [
-              // For now the Plan tab shows the exam list (S12). The
-              // "Your plan" hub (S10, PlanScreen) replaces it later.
+              // "Your plan" (S10): the schedule by day or week. The exam
+              // list moved to Routes.exams (owner decision, 8 Dec 2026).
               GoRoute(
                 path: Routes.plan,
-                builder: (context, state) => const ExamsScreen(),
+                builder: (context, state) => const PlanScreen(),
               ),
             ],
           ),
@@ -127,7 +130,22 @@ final routerProvider = Provider<GoRouter>((ref) {
         ],
       ),
 
-      // Full-screen pages (no bottom navigation), as in Figma S14–S16.
+      // Full-screen pages (no bottom navigation), as in Figma S14–S17.
+      GoRoute(
+        path: Routes.availability,
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) => const AvailabilityScreen(),
+      ),
+      GoRoute(
+        path: Routes.generatePlan,
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) => const GeneratePlanScreen(),
+      ),
+      GoRoute(
+        path: Routes.exams,
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) => const Scaffold(body: ExamsScreen()),
+      ),
       GoRoute(
         path: Routes.newExam,
         parentNavigatorKey: _rootNavigatorKey,

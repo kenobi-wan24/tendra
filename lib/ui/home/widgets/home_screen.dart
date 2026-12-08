@@ -11,6 +11,7 @@ import 'package:tendra/ui/core/ui/tendra_wordmark.dart';
 import 'package:tendra/ui/home/view_models/home_view_model.dart';
 import 'package:tendra/ui/home/widgets/home_next_exam.dart';
 import 'package:tendra/ui/home/widgets/home_next_step.dart';
+import 'package:tendra/ui/home/widgets/home_today.dart';
 import 'package:tendra/ui/home/widgets/home_week.dart';
 import 'package:tendra/utils/not_ready.dart';
 
@@ -19,7 +20,8 @@ import 'package:tendra/utils/not_ready.dart';
 ///   TENDRA                              (bell)
 ///   TUESDAY, DECEMBER 8
 ///   Good morning, *Maya.*
-///   [ Your next step: mint panel, the one primary button ]
+///   [ Your next step ] before a plan exists, or
+///   TODAY'S FOCUS with the up-next session once one does
 ///   NEXT EXAM: tree · days to go · prep branch
 ///   THIS WEEK: seven days, filled in once a plan exists
 ///
@@ -115,7 +117,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                 begin: 0.15,
                 end: 0.55,
                 offset: const Offset(0, 20),
-                child: HomeNextStepPanel(state: state),
+                // Once a plan has sessions still to come, Today's focus
+                // takes this place (HOME-01); until then, the next step.
+                child: state.hasPlan
+                    ? const HomeToday()
+                    : HomeNextStepPanel(state: state),
               ),
               if (nextExam != null) ...[
                 const SizedBox(height: TendraSpace.s32),

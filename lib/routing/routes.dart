@@ -23,7 +23,16 @@ abstract final class Routes {
   static const profile = '/profile';
 
   // Full-screen pages opened above the tabs.
+
+  /// The exam list ("Your exams"), opened from the Plan tab.
+  static const exams = '/exams';
   static const newExam = '/exams/new';
+
+  /// Study times: the usual week plus date changes.
+  static const availability = '/availability';
+
+  /// Generate a study plan: choose exams, review, save.
+  static const generatePlan = '/study-plan/new';
   static String examTopics(String examId) => '/exams/$examId/topics';
   static String newTopic(String examId) => '/exams/$examId/topics/new';
   static String editTopic(String examId, String topicId) =>

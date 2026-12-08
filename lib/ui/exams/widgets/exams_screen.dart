@@ -14,10 +14,7 @@ import 'package:tendra/ui/core/ui/tendra_card.dart';
 import 'package:tendra/ui/exams/view_models/exams_view_model.dart';
 import 'package:tendra/ui/topics/view_models/topics_view_model.dart';
 
-/// Exams list (Figma S12), shown in the Plan tab for now.
-///
-/// The full "Your plan" hub (S10) will later sit in the Plan tab and open
-/// this list from its "Exams" tile.
+/// Exams list (Figma S12), opened from the Plan tab's "Your exams".
 class ExamsScreen extends ConsumerWidget {
   const ExamsScreen({super.key});
 
@@ -34,6 +31,7 @@ class ExamsScreen extends ConsumerWidget {
           ScreenHeader(
             eyebrow: 'Your plan',
             title: 'Exams',
+            onBack: context.canPop() ? () => context.pop() : null,
             trailing: CircleIconButton(
               icon: Icons.add,
               tooltip: 'Add exam',

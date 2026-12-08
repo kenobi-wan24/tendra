@@ -13,7 +13,9 @@ void main() {
     matching: find.byType(TextFormField),
   );
 
-  testWidgets('Plan tab lists exams with days left', (tester) async {
+  testWidgets('"Your exams" on the Plan tab lists exams with days left', (
+    tester,
+  ) async {
     await pumpTendraApp(
       tester,
       auth: FakeAuthRepository(user: testUser),
@@ -21,6 +23,7 @@ void main() {
     );
     await tester.tap(find.text('Plan'));
     await tester.pumpAndSettle();
+    await tapVisible(tester, find.text('Your exams'));
 
     expect(find.text('Exams'), findsOneWidget);
     expect(find.text('BIOLOGY · 8 DAYS'), findsOneWidget);

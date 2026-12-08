@@ -2,7 +2,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
 import 'package:tendra/data/repositories/auth_repository.dart';
+import 'package:tendra/data/repositories/availability_repository.dart';
+import 'package:tendra/data/repositories/session_repository.dart';
+import 'package:tendra/domain/models/availability.dart';
 import 'package:tendra/domain/models/date_key.dart';
+import 'package:tendra/domain/models/study_session.dart';
 import 'package:tendra/domain/models/topic.dart';
 import 'package:tendra/ui/exams/view_models/exams_view_model.dart';
 import 'package:tendra/ui/topics/view_models/topics_view_model.dart';
@@ -16,9 +20,13 @@ enum HomeNextStep {
   addExam,
   addTopics,
 
-  /// Availability is Feature Group 5. Until it is built, this is where
-  /// setup stops.
   setStudyTimes,
+
+  generatePlan,
+
+  /// A plan with upcoming sessions exists. Today's focus replaces this in
+  /// Feature Group 6b.
+  planReady,
 }
 
 /// Everything the Home View needs to draw itself.
@@ -39,10 +47,36 @@ class HomeUiState {
     this.nextExamTopics = const [],
     this.isLoadingExams = false,
     this.isLoadingTopics = false,
+    this.weekly,
+    this.upcomingSessions = const [],
+    this.examTitles = const {},
     this.studiedMinutes = 0,
     this.leaves = 0,
     this.leavesToday = 0,
   });
+
+  /// Planned sessions that have not ended yet, earliest first.
+  final List<StudySession> upcomingSessions;
+
+  /// Exam id → title, for naming a session's exam.
+  final Map<String, String> examTitles;
+
+  bool get hasPlan => upcomingSessions.isNotEmpty;
+
+  /// The next planned session, or null when there is no plan.
+  StudySession? get nextSession => upcomingSessions.firstOrNull;
+
+  /// The student's usual week, or null while it loads.
+  final WeeklyAvailability? weekly;
+
+  /// True once at least one day has a study time.
+  bool get hasStudyTimes => weekly?.hasAnyTime ?? false;
+
+  /// Calculated study minutes in a usual week (M15).
+  int get weeklyStudyMinutes => weekly?.weeklyMinutes ?? 0;
+
+  /// Days of the week with at least one study time.
+  int get studyDays => weekly?.studyDays ?? 0;
 
   /// "Good morning" / "Good afternoon" / "Good evening".
   final String greeting;
@@ -96,9 +130,11 @@ class HomeUiState {
 
   /// What Home suggests next. There is no plan yet, so this is always set.
   HomeNextStep get nextStep {
+    if (hasPlan) return HomeNextStep.planReady;
     if (nextExam == null) return HomeNextStep.addExam;
     if (nextExamTopics.isEmpty) return HomeNextStep.addTopics;
-    return HomeNextStep.setStudyTimes;
+    if (!hasStudyTimes) return HomeNextStep.setStudyTimes;
+    return HomeNextStep.generatePlan;
   }
 
   /// Monday to Sunday of the current week.
@@ -122,6 +158,8 @@ class HomeViewModel extends Notifier<HomeUiState> {
     final now = ref.watch(clockProvider)();
     final user = ref.watch(currentUserProvider).value;
     final exams = ref.watch(examsViewModelProvider);
+    final weekly = ref.watch(weeklyAvailabilityProvider);
+    final sessions = ref.watch(sessionsProvider).value ?? const [];
     final nextExam = exams.value
         ?.where((item) => item.daysLeft >= 0)
         .firstOrNull;
@@ -139,6 +177,15 @@ class HomeViewModel extends Notifier<HomeUiState> {
       nextExamTopics: topics?.value ?? const [],
       isLoadingExams: exams.isLoading && !exams.hasValue,
       isLoadingTopics: topics != null && topics.isLoading && !topics.hasValue,
+      weekly: weekly.value,
+      upcomingSessions: [
+        for (final session in sessions)
+          if (session.isUpcoming(now)) session,
+      ],
+      examTitles: {
+        for (final item in exams.value ?? const <ExamListItem>[])
+          item.exam.id: item.exam.title,
+      },
     );
   }
 
