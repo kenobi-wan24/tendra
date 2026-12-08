@@ -20,4 +20,18 @@ class UserFirestoreService {
       'createdAt': FieldValue.serverTimestamp(),
     });
   }
+
+  /// Creates `users/{uid}` only when it does not exist yet.
+  ///
+  /// Used after Google Sign-In, where the same button both creates an
+  /// account and signs in to an existing one.
+  Future<void> createProfileIfMissing({
+    required String uid,
+    required String fullName,
+    required String email,
+  }) async {
+    final snapshot = await _db.collection('users').doc(uid).get();
+    if (snapshot.exists) return;
+    await createProfile(uid: uid, fullName: fullName, email: email);
+  }
 }

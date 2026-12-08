@@ -19,7 +19,8 @@ final _buttonShape = RoundedRectangleBorder(
 /// The main action on a screen ("Save exam", "Start session").
 ///
 /// Pass `onPressed: null` to show the disabled state.
-/// Set `isLoading: true` while saving so the student can't tap twice.
+/// Set `isLoading: true` while saving so the student can't tap twice. Give
+/// `loadingLabel` ("Signing in") to keep words beside the spinner.
 /// Set `expand: false` to make the button only as wide as its label.
 class TendraPrimaryButton extends StatelessWidget {
   const TendraPrimaryButton({
@@ -28,6 +29,7 @@ class TendraPrimaryButton extends StatelessWidget {
     required this.onPressed,
     this.icon,
     this.isLoading = false,
+    this.loadingLabel,
     this.expand = true,
   });
 
@@ -35,6 +37,10 @@ class TendraPrimaryButton extends StatelessWidget {
   final VoidCallback? onPressed;
   final IconData? icon;
   final bool isLoading;
+
+  /// Words shown beside the spinner while loading, e.g. "Signing in".
+  /// When null, the spinner replaces the label.
+  final String? loadingLabel;
   final bool expand;
 
   @override
@@ -47,7 +53,11 @@ class TendraPrimaryButton extends StatelessWidget {
       style: FilledButton.styleFrom(
         backgroundColor: accent,
         foregroundColor: TendraColors.onDark,
-        disabledBackgroundColor: accent.withValues(alpha: 0.4),
+        // A loading button keeps its full colour (it is busy, not
+        // unavailable). A disabled button fades.
+        disabledBackgroundColor: isLoading
+            ? accent
+            : accent.withValues(alpha: 0.4),
         disabledForegroundColor: TendraColors.onDark,
         // A minimum, not a fixed height, so large system text still fits.
         minimumSize: const Size(0, TendraSize.buttonHeight),
@@ -57,13 +67,24 @@ class TendraPrimaryButton extends StatelessWidget {
         elevation: 0,
       ),
       child: isLoading
-          ? const SizedBox(
-              width: 22,
-              height: 22,
-              child: CircularProgressIndicator(
-                strokeWidth: 2.4,
-                color: TendraColors.onDark,
-              ),
+          ? Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const SizedBox(
+                  width: 22,
+                  height: 22,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2.4,
+                    color: TendraColors.onDark,
+                  ),
+                ),
+                if (loadingLabel != null) ...[
+                  const SizedBox(width: 10),
+                  Flexible(
+                    child: Text(loadingLabel!, textAlign: TextAlign.center),
+                  ),
+                ],
+              ],
             )
           : Row(
               mainAxisSize: MainAxisSize.min,

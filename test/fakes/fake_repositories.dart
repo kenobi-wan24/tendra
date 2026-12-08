@@ -32,8 +32,26 @@ class FakeAuthRepository implements AuthRepository {
   AppUser? _current;
   final _changes = StreamController<AppUser?>.broadcast();
 
-  /// When set, the next sign-in / sign-up throws it.
+  /// When set, the next sign-in / sign-up / reset / Google call throws it.
   AuthException? nextError;
+
+  /// When set, every call waits here until the test completes it. Used to
+  /// look at a screen while it says "Signing in".
+  Completer<void>? hold;
+
+  /// When true, "Continue with Google" behaves as if the student closed
+  /// Google's account chooser.
+  bool googleChooserClosed = false;
+
+  /// Every address a reset email was "sent" to.
+  final passwordResetEmails = <String>[];
+
+  Future<void> _waitThenThrowIfFailing() async {
+    await hold?.future;
+    final error = nextError;
+    nextError = null;
+    if (error != null) throw error;
+  }
 
   @override
   Stream<AppUser?> userChanges() async* {
@@ -51,10 +69,22 @@ class FakeAuthRepository implements AuthRepository {
 
   @override
   Future<void> signIn({required String email, required String password}) async {
-    final error = nextError;
-    nextError = null;
-    if (error != null) throw error;
+    await _waitThenThrowIfFailing();
     _setUser(AppUser(uid: 'user-1', email: email));
+  }
+
+  @override
+  Future<bool> signInWithGoogle() async {
+    await _waitThenThrowIfFailing();
+    if (googleChooserClosed) return false;
+    _setUser(testUser);
+    return true;
+  }
+
+  @override
+  Future<void> sendPasswordReset({required String email}) async {
+    await _waitThenThrowIfFailing();
+    passwordResetEmails.add(email);
   }
 
   @override
@@ -63,9 +93,7 @@ class FakeAuthRepository implements AuthRepository {
     required String email,
     required String password,
   }) async {
-    final error = nextError;
-    nextError = null;
-    if (error != null) throw error;
+    await _waitThenThrowIfFailing();
     _setUser(AppUser(uid: 'user-1', email: email, displayName: fullName));
   }
 

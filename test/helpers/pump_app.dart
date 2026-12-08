@@ -6,6 +6,7 @@ import 'package:tendra/data/repositories/auth_repository.dart';
 import 'package:tendra/data/repositories/exam_repository.dart';
 import 'package:tendra/data/repositories/topic_repository.dart';
 import 'package:tendra/utils/clock.dart';
+import 'package:tendra/utils/feature_flags.dart';
 
 import '../fakes/fake_repositories.dart';
 
@@ -13,11 +14,14 @@ import '../fakes/fake_repositories.dart';
 final testNow = DateTime(2026, 12, 4, 9);
 
 /// Starts the whole app on a phone-sized screen with in-memory repositories.
+///
+/// Pass `googleSignIn: true` to show the "Continue with Google" button.
 Future<void> pumpTendraApp(
   WidgetTester tester, {
   required FakeAuthRepository auth,
   FakeExamRepository? exams,
   FakeTopicRepository? topics,
+  bool googleSignIn = false,
 }) async {
   // A phone-sized screen, close to the Figma frames (402 x 874).
   tester.view.physicalSize = const Size(402 * 3, 874 * 3);
@@ -28,6 +32,7 @@ Future<void> pumpTendraApp(
     ProviderScope(
       overrides: [
         clockProvider.overrideWithValue(() => testNow),
+        googleSignInEnabledProvider.overrideWithValue(googleSignIn),
         authRepositoryProvider.overrideWithValue(auth),
         examRepositoryProvider.overrideWithValue(exams ?? FakeExamRepository()),
         topicRepositoryProvider.overrideWithValue(
@@ -38,4 +43,23 @@ Future<void> pumpTendraApp(
     ),
   );
   await tester.pumpAndSettle();
+}
+
+/// Scrolls a widget into view, taps it, and waits for the screen to settle.
+///
+/// The test font is wider than the real fonts, so a button near the bottom
+/// of a form can start below the edge of the test screen.
+Future<void> tapVisible(WidgetTester tester, Finder finder) async {
+  await tester.ensureVisible(finder);
+  await tester.pumpAndSettle();
+  await tester.tap(finder);
+  await tester.pumpAndSettle();
+}
+
+/// The text currently typed in the form field at [index] (0 is the first).
+String fieldText(WidgetTester tester, int index) {
+  final field = tester.widget<EditableText>(
+    find.byType(EditableText).at(index),
+  );
+  return field.controller.text;
 }

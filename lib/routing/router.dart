@@ -8,12 +8,14 @@ import 'package:go_router/go_router.dart';
 import 'package:tendra/data/repositories/auth_repository.dart';
 import 'package:tendra/routing/routes.dart';
 import 'package:tendra/ui/dev/widgets/component_gallery_screen.dart';
+import 'package:tendra/ui/auth/widgets/forgot_password_screen.dart';
 import 'package:tendra/ui/auth/widgets/sign_in_screen.dart';
 import 'package:tendra/ui/auth/widgets/sign_up_screen.dart';
 import 'package:tendra/ui/auth/widgets/welcome_screen.dart';
 import 'package:tendra/ui/exams/widgets/exam_form_screen.dart';
 import 'package:tendra/ui/exams/widgets/exams_screen.dart';
 import 'package:tendra/ui/home/widgets/home_screen.dart';
+import 'package:tendra/ui/onboarding/widgets/onboarding_screen.dart';
 import 'package:tendra/ui/profile/widgets/profile_screen.dart';
 import 'package:tendra/ui/progress/widgets/progress_screen.dart';
 import 'package:tendra/ui/shell/widgets/app_shell.dart';
@@ -25,8 +27,9 @@ final _rootNavigatorKey = GlobalKey<NavigatorState>();
 
 /// Provides the app's router.
 ///
-/// Sign-in guard: a signed-out student can only see Welcome, Sign In and
-/// Sign Up; a signed-in student is sent away from those pages to Home.
+/// Sign-in guard: a signed-out student can only see Welcome, onboarding,
+/// Sign in, Sign up and Forgot password; a signed-in student is sent away
+/// from those pages to Home.
 /// The router re-checks this every time the sign-in state changes.
 final routerProvider = Provider<GoRouter>((ref) {
   final auth = ref.watch(authRepositoryProvider);
@@ -51,12 +54,27 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => const WelcomeScreen(),
       ),
       GoRoute(
+        path: Routes.onboarding,
+        builder: (context, state) => const OnboardingScreen(),
+      ),
+      GoRoute(
         path: Routes.signIn,
         builder: (context, state) => const SignInScreen(),
       ),
       GoRoute(
         path: Routes.signUp,
         builder: (context, state) => const SignUpScreen(),
+      ),
+      GoRoute(
+        path: Routes.forgotPassword,
+        // The email typed on Sign in arrives in memory (`extra`), never in
+        // the address.
+        builder: (context, state) {
+          final extra = state.extra;
+          return ForgotPasswordScreen(
+            initialEmail: extra is String ? extra : null,
+          );
+        },
       ),
 
       // One branch per bottom-nav tab. The order must match AppShell's tabs.

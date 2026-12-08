@@ -2,11 +2,19 @@
 abstract final class Routes {
   // Signed-out screens.
   static const welcome = '/welcome';
+  static const onboarding = '/onboarding';
   static const signIn = '/sign-in';
   static const signUp = '/sign-up';
+  static const forgotPassword = '/forgot-password';
 
   /// Screens a signed-out student is allowed to see.
-  static const signedOutPages = {welcome, signIn, signUp};
+  static const signedOutPages = {
+    welcome,
+    onboarding,
+    signIn,
+    signUp,
+    forgotPassword,
+  };
 
   // Bottom-navigation tabs.
   static const home = '/home';

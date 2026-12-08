@@ -1,0 +1,29 @@
+<svg width="354" height="240" viewBox="0 0 354 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M36 214C110 196 180 150 226 96C252 66 286 46 322 38" stroke-width="6" stroke-linecap="round" stroke="#8B6250"/>
+<g clip-path="url(#clip1)">
+<path d="M96.1125 163.136C100.408 148.454 113.409 137.546 128.613 135.865C125.811 150.677 114.305 161.716 96.1125 163.136Z" stroke-width="2.4" stroke="#8B6250"/>
+</g>
+<g clip-path="url(#clip2)">
+<path d="M154.357 122.652C161.137 108.94 175.834 100.454 191.099 101.439C185.768 115.539 172.52 124.413 154.357 122.652Z" stroke-width="2.4" stroke="#8B6250"/>
+</g>
+<g clip-path="url(#clip3)">
+<path d="M225.865 76.613C227.546 61.4086 238.454 48.4084 253.136 44.1124C252.949 59.1861 243.535 72.0556 225.865 76.613Z" stroke-width="2.4" stroke="#8B6250"/>
+</g>
+<g clip-path="url(#clip4)">
+<path d="M295.439 39.0991C294.454 23.8338 302.94 9.13681 316.652 2.35675C319.085 17.2339 312.049 31.5426 295.439 39.0991Z" stroke-width="2.4" stroke="#8B6250"/>
+</g>
+<defs>
+<clipPath id="clip1">
+<rect width="36" height="36" fill="white" transform="translate(96 130) rotate(5)"/>
+</clipPath>
+<clipPath id="clip2">
+<rect width="36" height="36" fill="white" transform="translate(160 90) rotate(15)"/>
+</clipPath>
+<clipPath id="clip3">
+<rect width="36" height="36" fill="white" transform="translate(220 44) rotate(-5)"/>
+</clipPath>
+<clipPath id="clip4">
+<rect width="36" height="36" fill="white" transform="translate(284 8) rotate(-15)"/>
+</clipPath>
+</defs>
+</svg>

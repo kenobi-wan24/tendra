@@ -195,21 +195,41 @@ ThemeData buildTendraTheme({TendraAccent accent = TendraAccent.forest}) {
       thickness: 1,
       space: 1,
     ),
-    inputDecorationTheme: const InputDecorationTheme(
+    // Text fields (Figma "Text field"): a surface box with a hairline, 52
+    // high with one line of text. An error is a thicker red border plus a
+    // message under the field, so colour is never the only signal.
+    inputDecorationTheme: InputDecorationTheme(
       filled: true,
-      fillColor: TendraColors.mint,
-      contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-      border: OutlineInputBorder(
+      fillColor: TendraColors.surface,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      hintStyle: TendraText.body.copyWith(color: TendraColors.muted),
+      helperStyle: TendraText.caption,
+      helperMaxLines: 3,
+      errorStyle: TendraText.caption.copyWith(color: TendraColors.error),
+      errorMaxLines: 3,
+      border: const OutlineInputBorder(
         borderRadius: inputRadius,
         borderSide: BorderSide(color: TendraColors.line),
       ),
-      enabledBorder: OutlineInputBorder(
+      enabledBorder: const OutlineInputBorder(
         borderRadius: inputRadius,
         borderSide: BorderSide(color: TendraColors.line),
       ),
-      focusedBorder: OutlineInputBorder(
+      disabledBorder: const OutlineInputBorder(
+        borderRadius: inputRadius,
+        borderSide: BorderSide(color: TendraColors.line),
+      ),
+      focusedBorder: const OutlineInputBorder(
         borderRadius: inputRadius,
         borderSide: BorderSide(color: TendraColors.forest, width: 1.5),
+      ),
+      errorBorder: const OutlineInputBorder(
+        borderRadius: inputRadius,
+        borderSide: BorderSide(color: TendraColors.error, width: 2),
+      ),
+      focusedErrorBorder: const OutlineInputBorder(
+        borderRadius: inputRadius,
+        borderSide: BorderSide(color: TendraColors.error, width: 2),
       ),
     ),
     bottomSheetTheme: const BottomSheetThemeData(

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:tendra/ui/core/themes/tendra_colors.dart';
 import 'package:tendra/ui/core/themes/tendra_theme.dart';
+import 'package:tendra/ui/core/themes/tendra_tokens.dart';
 
 /// The header pattern used on most Tendra screens:
 ///
@@ -81,10 +82,11 @@ class CircleIconButton extends StatelessWidget {
         child: InkWell(
           customBorder: const CircleBorder(),
           onTap: onPressed,
+          // 44 is the smallest comfortable touch target.
           child: SizedBox(
-            width: 40,
-            height: 40,
-            child: Icon(icon, size: 20, color: TendraColors.forest),
+            width: TendraSize.minTouch,
+            height: TendraSize.minTouch,
+            child: Icon(icon, size: 24, color: TendraColors.forest),
           ),
         ),
       ),

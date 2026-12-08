@@ -90,6 +90,27 @@ void main() {
       expect(taps, 0);
     });
 
+    testWidgets('a loading label keeps words beside the spinner', (
+      tester,
+    ) async {
+      await pumpComponent(
+        tester,
+        onPage(
+          TendraPrimaryButton(
+            label: 'Sign in',
+            loadingLabel: 'Signing in',
+            isLoading: true,
+            onPressed: () {},
+          ),
+        ),
+        settle: false,
+      );
+
+      expect(find.byType(CircularProgressIndicator), findsOneWidget);
+      expect(find.text('Signing in'), findsOneWidget);
+      expect(find.text('Sign in'), findsNothing);
+    });
+
     testWidgets('expand: false makes the button only as wide as its label', (
       tester,
     ) async {

@@ -40,16 +40,15 @@ abstract final class Validators {
     return null;
   }
 
-  static String? fullName(String? value) => requiredText(
-    value,
-    fieldName: 'your full name',
-    maxLength: nameMaxLength,
-  );
+  static String? fullName(String? value) =>
+      requiredText(value, fieldName: 'your name', maxLength: nameMaxLength);
 
   static String? email(String? value) {
     final text = value?.trim() ?? '';
     if (text.isEmpty) return 'Enter your email address.';
-    if (!_emailPattern.hasMatch(text)) return 'Enter a valid email address.';
+    if (!_emailPattern.hasMatch(text)) {
+      return 'Enter a valid email address, like name@example.com.';
+    }
     return null;
   }
 

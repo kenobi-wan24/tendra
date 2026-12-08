@@ -8,13 +8,24 @@ class PasswordField extends StatefulWidget {
     super.key,
     required this.controller,
     required this.validator,
+    this.focusNode,
     this.helperText,
+    this.enabled = true,
+    this.isNewPassword = false,
+    this.onChanged,
     this.onSubmitted,
   });
 
   final TextEditingController controller;
   final FormFieldValidator<String> validator;
+  final FocusNode? focusNode;
   final String? helperText;
+  final bool enabled;
+
+  /// True on Sign up, so a password manager offers to save the new
+  /// password instead of filling in an old one.
+  final bool isNewPassword;
+  final ValueChanged<String>? onChanged;
   final ValueChanged<String>? onSubmitted;
 
   @override
@@ -28,15 +39,23 @@ class _PasswordFieldState extends State<PasswordField> {
   Widget build(BuildContext context) {
     return TextFormField(
       controller: widget.controller,
+      focusNode: widget.focusNode,
+      enabled: widget.enabled,
       obscureText: _hidden,
       autocorrect: false,
       enableSuggestions: false,
       textInputAction: TextInputAction.done,
-      autofillHints: const [AutofillHints.password],
+      autofillHints: [
+        widget.isNewPassword
+            ? AutofillHints.newPassword
+            : AutofillHints.password,
+      ],
+      onChanged: widget.onChanged,
       onFieldSubmitted: widget.onSubmitted,
       validator: widget.validator,
       decoration: InputDecoration(
         helperText: widget.helperText,
+        // IconButton is 48 px, above the 44 px touch-target minimum.
         suffixIcon: IconButton(
           tooltip: _hidden ? 'Show password' : 'Hide password',
           icon: Icon(

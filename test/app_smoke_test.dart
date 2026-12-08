@@ -9,8 +9,8 @@ void main() {
   testWidgets('a signed-out student sees Welcome', (tester) async {
     await pumpTendraApp(tester, auth: FakeAuthRepository());
 
-    expect(find.text('ADAPTIVE STUDY PLANNING'), findsOneWidget);
-    expect(find.text('Get started'), findsOneWidget);
+    expect(find.text('Grow at your\nown pace.'), findsOneWidget);
+    expect(find.text('Create account'), findsOneWidget);
     expect(find.text('I already have an account'), findsOneWidget);
     expect(find.text('Home'), findsNothing); // no bottom navigation
   });
@@ -88,7 +88,8 @@ void main() {
     await tester.tap(find.text('Sign out'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Get started'), findsOneWidget);
+    expect(find.text('Create account'), findsOneWidget);
+    expect(find.text('I already have an account'), findsOneWidget);
   });
 
   testWidgets('Create opens the quick-create sheet', (tester) async {

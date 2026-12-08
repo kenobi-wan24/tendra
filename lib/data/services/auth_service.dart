@@ -34,5 +34,18 @@ class AuthService {
   Future<void> signIn({required String email, required String password}) =>
       _auth.signInWithEmailAndPassword(email: email, password: password);
 
+  /// Signs in with the ID token Google returned for the chosen account.
+  /// Firebase creates the account the first time.
+  Future<User> signInWithGoogleIdToken(String idToken) async {
+    final credential = await _auth.signInWithCredential(
+      GoogleAuthProvider.credential(idToken: idToken),
+    );
+    return credential.user!;
+  }
+
+  /// Asks Firebase to email a password-reset link to [email].
+  Future<void> sendPasswordResetEmail(String email) =>
+      _auth.sendPasswordResetEmail(email: email);
+
   Future<void> signOut() => _auth.signOut();
 }

@@ -5,17 +5,18 @@ import 'package:go_router/go_router.dart';
 import 'package:tendra/domain/validation/validators.dart';
 import 'package:tendra/routing/routes.dart';
 import 'package:tendra/ui/auth/view_models/sign_up_view_model.dart';
+import 'package:tendra/ui/auth/widgets/auth_page.dart';
+import 'package:tendra/ui/auth/widgets/google_sign_in_button.dart';
 import 'package:tendra/ui/auth/widgets/password_field.dart';
-import 'package:tendra/ui/core/themes/tendra_colors.dart';
-import 'package:tendra/ui/core/themes/tendra_theme.dart';
+import 'package:tendra/ui/core/themes/tendra_tokens.dart';
 import 'package:tendra/ui/core/ui/form_widgets.dart';
-import 'package:tendra/ui/core/ui/screen_header.dart';
 import 'package:tendra/ui/core/ui/tendra_button.dart';
+import 'package:tendra/utils/feature_flags.dart';
 
-/// Sign Up screen (Figma S05).
+/// Sign up screen (Figma AUTH-08, with its validation state AUTH-09).
 ///
-/// The Figma "School level" field is left out for now: it is not in the
-/// approved requirements (CLAUDE.md, decision H8).
+/// The Figma "School level" field is left out: its values are still an open
+/// decision (O-5), and it is information only.
 class SignUpScreen extends ConsumerStatefulWidget {
   const SignUpScreen({super.key});
 
@@ -28,18 +29,32 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
   final _nameController = TextEditingController();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
+  final _nameFocus = FocusNode();
+  final _emailFocus = FocusNode();
+  final _passwordFocus = FocusNode();
+
+  /// Field errors first appear when "Create account" is pressed. After that
+  /// they update while the student types.
+  var _validateWhileTyping = false;
 
   @override
   void dispose() {
     _nameController.dispose();
     _emailController.dispose();
     _passwordController.dispose();
+    _nameFocus.dispose();
+    _emailFocus.dispose();
+    _passwordFocus.dispose();
     super.dispose();
   }
 
   Future<void> _submit() async {
+    if (!_formKey.currentState!.validate()) {
+      setState(() => _validateWhileTyping = true);
+      _focusFirstInvalidField();
+      return;
+    }
     FocusScope.of(context).unfocus();
-    if (!_formKey.currentState!.validate()) return;
     await ref
         .read(signUpViewModelProvider.notifier)
         .signUp(
@@ -50,102 +65,109 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
     // On success the router opens Home automatically.
   }
 
+  void _focusFirstInvalidField() {
+    if (Validators.fullName(_nameController.text) != null) {
+      _nameFocus.requestFocus();
+    } else if (Validators.email(_emailController.text) != null) {
+      _emailFocus.requestFocus();
+    } else {
+      _passwordFocus.requestFocus();
+    }
+  }
+
+  void _back() => context.canPop() ? context.pop() : context.go(Routes.welcome);
+
+  void _openSignIn() => context.pushReplacement(Routes.signIn);
+
   @override
   Widget build(BuildContext context) {
-    final status = ref.watch(signUpViewModelProvider);
+    final state = ref.watch(signUpViewModelProvider);
+    final viewModel = ref.read(signUpViewModelProvider.notifier);
+    final showGoogle = ref.watch(googleSignInEnabledProvider);
 
-    return Scaffold(
-      body: SafeArea(
-        child: Form(
-          key: _formKey,
-          child: ListView(
-            padding: const EdgeInsets.fromLTRB(24, 12, 24, 24),
-            children: [
-              Align(
-                alignment: Alignment.centerLeft,
-                child: CircleIconButton(
-                  icon: Icons.chevron_left,
-                  tooltip: 'Back',
-                  onPressed: () => context.canPop()
-                      ? context.pop()
-                      : context.go(Routes.welcome),
-                ),
-              ),
-              const SizedBox(height: 24),
-              const Text('Create your account', style: TendraText.display),
-              const SizedBox(height: 8),
-              Text(
-                'Start with a few details. You can adjust these later.',
-                style: Theme.of(context).textTheme.bodyMedium,
-              ),
-              const SizedBox(height: 28),
-              LabeledField(
-                label: 'Full name',
-                child: TextFormField(
-                  controller: _nameController,
-                  textCapitalization: TextCapitalization.words,
-                  textInputAction: TextInputAction.next,
-                  autofillHints: const [AutofillHints.name],
-                  decoration: const InputDecoration(hintText: 'Maya Chen'),
-                  validator: Validators.fullName,
-                ),
-              ),
-              LabeledField(
-                label: 'Email address',
-                child: TextFormField(
-                  controller: _emailController,
-                  keyboardType: TextInputType.emailAddress,
-                  textInputAction: TextInputAction.next,
-                  autofillHints: const [AutofillHints.email],
-                  decoration: const InputDecoration(
-                    hintText: 'maya@example.com',
-                  ),
-                  validator: Validators.email,
-                ),
-              ),
-              LabeledField(
-                label: 'Password',
-                child: PasswordField(
-                  controller: _passwordController,
-                  validator: Validators.newPassword,
-                  helperText: 'At least 6 characters.',
-                  onSubmitted: (_) => _submit(),
-                ),
-              ),
-              const SizedBox(height: 8),
-              if (status.errorMessage != null)
-                FormErrorMessage(message: status.errorMessage!),
-              TendraPrimaryButton(
-                label: 'Create account',
-                onPressed: _submit,
-                isLoading: status.isSubmitting,
-              ),
-              const SizedBox(height: 12),
-              Center(
-                child: TextButton(
-                  onPressed: status.isSubmitting
-                      ? null
-                      : () => context.pushReplacement(Routes.signIn),
-                  child: const Text.rich(
-                    TextSpan(
-                      text: 'Already have an account? ',
-                      style: TextStyle(color: TendraColors.muted),
-                      children: [
-                        TextSpan(
-                          text: 'Sign in',
-                          style: TextStyle(
-                            color: TendraColors.forest,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
+    return Form(
+      key: _formKey,
+      autovalidateMode: _validateWhileTyping
+          ? AutovalidateMode.onUserInteraction
+          : AutovalidateMode.disabled,
+      child: AuthPage(
+        title: 'Create your account',
+        subtitle: 'Start with a few details. You can change them later.',
+        onBack: _back,
+        footer: AuthFooterLink(
+          question: 'Already have an account?',
+          linkLabel: 'Sign in',
+          onPressed: state.isBusy ? null : _openSignIn,
         ),
+        children: [
+          LabeledField(
+            label: 'Full name',
+            child: TextFormField(
+              controller: _nameController,
+              focusNode: _nameFocus,
+              enabled: !state.isBusy,
+              textCapitalization: TextCapitalization.words,
+              textInputAction: TextInputAction.next,
+              autofillHints: const [AutofillHints.name],
+              decoration: const InputDecoration(hintText: 'Maya Chen'),
+              validator: Validators.fullName,
+              onChanged: (_) => viewModel.clearError(),
+            ),
+          ),
+          LabeledField(
+            label: 'Email address',
+            child: TextFormField(
+              controller: _emailController,
+              focusNode: _emailFocus,
+              enabled: !state.isBusy,
+              keyboardType: TextInputType.emailAddress,
+              textInputAction: TextInputAction.next,
+              autocorrect: false,
+              autofillHints: const [AutofillHints.email],
+              decoration: const InputDecoration(hintText: 'maya@example.com'),
+              validator: Validators.email,
+              onChanged: (_) => viewModel.clearError(),
+            ),
+          ),
+          LabeledField(
+            label: 'Password',
+            child: PasswordField(
+              controller: _passwordController,
+              focusNode: _passwordFocus,
+              enabled: !state.isBusy,
+              isNewPassword: true,
+              validator: Validators.newPassword,
+              helperText:
+                  'At least ${Validators.minPasswordLength} characters.',
+              onChanged: (_) => viewModel.clearError(),
+              onSubmitted: (_) => _submit(),
+            ),
+          ),
+          const SizedBox(height: TendraSpace.s8),
+          if (state.errorMessage != null)
+            FormErrorMessage(
+              message: state.errorMessage!,
+              // "This email already has an account" offers the way out.
+              actionLabel: state.emailAlreadyInUse ? 'Sign in' : null,
+              onAction: state.emailAlreadyInUse ? _openSignIn : null,
+            ),
+          TendraPrimaryButton(
+            label: 'Create account',
+            loadingLabel: 'Creating account',
+            isLoading: state.isSubmitting,
+            // Null while Google's chooser is open, which fades the button.
+            onPressed: state.isGoogleSubmitting ? null : _submit,
+          ),
+          if (showGoogle) ...[
+            const SizedBox(height: TendraSpace.s24),
+            const LabeledDivider(label: 'or'),
+            const SizedBox(height: TendraSpace.s24),
+            GoogleSignInButton(
+              isLoading: state.isGoogleSubmitting,
+              onPressed: state.isBusy ? null : viewModel.signUpWithGoogle,
+            ),
+          ],
+        ],
       ),
     );
   }

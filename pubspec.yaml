@@ -31,6 +31,7 @@ flutter:
     - assets/icons/
     - assets/status/
     - assets/pip/
+    - assets/onboarding/
 
   # Bundled fonts (SIL Open Font License) so text looks right offline.
   # Family names must match TendraFonts in lib/ui/core/themes/tendra_theme.dart.
