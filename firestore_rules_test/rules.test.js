@@ -16,7 +16,9 @@ import {
   initializeTestEnvironment,
 } from '@firebase/rules-unit-testing';
 import {
+  Timestamp,
   deleteDoc,
+  writeBatch,
   deleteField,
   doc,
   getDoc,
@@ -239,5 +241,210 @@ describe('Existing restrictions are not weakened', () => {
     await assertFails(
       setDoc(doc(db(MAYA), topicPath), newTopic({ estimatedMinutes: 6001 })),
     );
+  });
+});
+
+// ---------- Study times (availability, PD-008 and M15) ----------
+
+const weeklyPath = 'users/maya/availability/weekly';
+const exceptionPath = `${weeklyPath}/exceptions/2026-12-18`;
+
+/** The usual week exactly as AvailabilityFirestoreService.save writes it. */
+function newWeek(days = {}) {
+  return {
+    days: {
+      mon: ['16:00-18:00', '20:00-21:30'],
+      tue: [],
+      wed: ['16:00-18:00'],
+      thu: [],
+      fri: ['16:00-18:00'],
+      sat: ['09:00-12:00'],
+      sun: [],
+      ...days,
+    },
+    updatedAt: serverTimestamp(),
+  };
+}
+
+function newException(extra = {}) {
+  return {
+    date: '2026-12-18',
+    windows: [],
+    updatedAt: serverTimestamp(),
+    ...extra,
+  };
+}
+
+describe('Study times (availability)', () => {
+  test('Maya can save and read her week', async () => {
+    await assertSucceeds(setDoc(doc(db(MAYA), weeklyPath), newWeek()));
+    await assertSucceeds(getDoc(doc(db(MAYA), weeklyPath)));
+  });
+
+  test('the week and date changes save together in one batch', async () => {
+    // One connection for the batch and both documents: Firestore rejects
+    // references from a different instance.
+    const maya = db(MAYA);
+    const batch = writeBatch(maya);
+    batch.set(doc(maya, weeklyPath), newWeek());
+    batch.set(doc(maya, exceptionPath), newException());
+    await assertSucceeds(batch.commit());
+  });
+
+  test('another student cannot read or change Maya\'s study times', async () => {
+    await assertFails(getDoc(doc(db(OTHER), weeklyPath)));
+    await assertFails(setDoc(doc(db(OTHER), weeklyPath), newWeek()));
+    await assertFails(setDoc(doc(db(OTHER), exceptionPath), newException()));
+  });
+
+  test('only the document called "weekly" is allowed', async () => {
+    await assertFails(setDoc(doc(db(MAYA), 'users/maya/availability/other'), newWeek()));
+  });
+
+  test('a missing day, an extra field or a broken time is rejected', async () => {
+    const missingDay = newWeek();
+    delete missingDay.days.sun;
+    await assertFails(setDoc(doc(db(MAYA), weeklyPath), missingDay));
+    await assertFails(
+      setDoc(doc(db(MAYA), weeklyPath), { ...newWeek(), dailyCap: 60 }),
+    );
+    await assertFails(
+      setDoc(doc(db(MAYA), weeklyPath), newWeek({ mon: ['4pm-6pm'] })),
+    );
+    await assertFails(
+      setDoc(doc(db(MAYA), weeklyPath), newWeek({ mon: ['25:00-26:00'] })),
+    );
+  });
+
+  test('more than four study times in a day is rejected', async () => {
+    const five = ['06:00-07:00', '08:00-09:00', '10:00-11:00', '12:00-13:00', '14:00-15:00'];
+    await assertFails(setDoc(doc(db(MAYA), weeklyPath), newWeek({ mon: five })));
+  });
+
+  test('a date change must match its document id', async () => {
+    await assertSucceeds(setDoc(doc(db(MAYA), exceptionPath), newException()));
+    await assertFails(
+      setDoc(doc(db(MAYA), exceptionPath), newException({ date: '2026-12-19' })),
+    );
+  });
+
+  test('a date change with different hours is accepted, and can be removed', async () => {
+    await assertSucceeds(
+      setDoc(doc(db(MAYA), exceptionPath), newException({ windows: ['09:00-11:00'] })),
+    );
+    await assertSucceeds(deleteDoc(doc(db(MAYA), exceptionPath)));
+  });
+
+  test('the usual week cannot be deleted', async () => {
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      await setDoc(doc(ctx.firestore(), weeklyPath), { ...newWeek(), updatedAt: new Date() });
+    });
+    await assertFails(deleteDoc(doc(db(MAYA), weeklyPath)));
+  });
+});
+
+// ---------- Study sessions and plans (M17, M18, M20) ----------
+
+const sessionPath = 'users/maya/sessions/s1';
+
+/** A session exactly as SessionFirestoreService.savePlan writes it. */
+function newSession(extra = {}) {
+  return {
+    examId: 'bio',
+    topicId: 't1',
+    plannedStart: Timestamp.fromDate(new Date('2026-12-08T08:00:00Z')),
+    plannedMinutes: 30,
+    status: 'planned',
+    planId: 'p1',
+    createdAt: serverTimestamp(),
+    updatedAt: serverTimestamp(),
+    ...extra,
+  };
+}
+
+function newPlan(extra = {}) {
+  return {
+    scope: 'all',
+    sessionCount: 1,
+    plannedMinutes: 30,
+    createdAt: serverTimestamp(),
+    ...extra,
+  };
+}
+
+async function seedSession(data) {
+  await env.withSecurityRulesDisabled(async (ctx) => {
+    await setDoc(doc(ctx.firestore(), sessionPath), {
+      ...newSession(),
+      createdAt: new Date(),
+      updatedAt: new Date(),
+      ...data,
+    });
+  });
+}
+
+describe('Study sessions and plans', () => {
+  test('a plan, its sessions and a replaced session save in one batch', async () => {
+    await seedSession({});
+    const maya = db(MAYA);
+    const batch = writeBatch(maya);
+    batch.set(doc(maya, 'users/maya/plans/p2'), newPlan());
+    batch.set(doc(maya, 'users/maya/sessions/s2'), newSession({ planId: 'p2' }));
+    batch.update(doc(maya, sessionPath), {
+      status: 'superseded',
+      supersededByPlanId: 'p2',
+      updatedAt: serverTimestamp(),
+    });
+    await assertSucceeds(batch.commit());
+  });
+
+  test('another student cannot read or create Maya\'s sessions or plans', async () => {
+    await seedSession({});
+    await assertFails(getDoc(doc(db(OTHER), sessionPath)));
+    await assertFails(setDoc(doc(db(OTHER), 'users/maya/sessions/s2'), newSession()));
+    await assertFails(setDoc(doc(db(OTHER), 'users/maya/plans/p2'), newPlan()));
+  });
+
+  test('a new session must start as planned', async () => {
+    await assertFails(
+      setDoc(doc(db(MAYA), sessionPath), newSession({ status: 'completed' })),
+    );
+  });
+
+  test('session length must stay within 15-90 minutes (M18)', async () => {
+    await assertFails(setDoc(doc(db(MAYA), sessionPath), newSession({ plannedMinutes: 10 })));
+    await assertFails(setDoc(doc(db(MAYA), sessionPath), newSession({ plannedMinutes: 120 })));
+    await assertSucceeds(setDoc(doc(db(MAYA), sessionPath), newSession({ plannedMinutes: 15 })));
+  });
+
+  test('sessions are never deleted (M20)', async () => {
+    await seedSession({});
+    await assertFails(deleteDoc(doc(db(MAYA), sessionPath)));
+  });
+
+  test('only a planned session can be superseded, and nothing else changes', async () => {
+    await seedSession({ status: 'completed' });
+    await assertFails(
+      updateDoc(doc(db(MAYA), sessionPath), {
+        status: 'superseded',
+        supersededByPlanId: 'p2',
+        updatedAt: serverTimestamp(),
+      }),
+    );
+    await seedSession({ status: 'planned' });
+    await assertFails(
+      updateDoc(doc(db(MAYA), sessionPath), {
+        status: 'superseded',
+        supersededByPlanId: 'p2',
+        plannedMinutes: 60,
+        updatedAt: serverTimestamp(),
+      }),
+    );
+  });
+
+  test('a saved plan record cannot be changed or deleted', async () => {
+    await assertSucceeds(setDoc(doc(db(MAYA), 'users/maya/plans/p1'), newPlan()));
+    await assertFails(updateDoc(doc(db(MAYA), 'users/maya/plans/p1'), { sessionCount: 9 }));
+    await assertFails(deleteDoc(doc(db(MAYA), 'users/maya/plans/p1')));
   });
 });
