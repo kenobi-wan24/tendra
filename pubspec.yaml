@@ -13,6 +13,7 @@ dependencies:
   flutter:
     sdk: flutter
   flutter_riverpod: ^3.5.0 # state management; ViewModels are Riverpod Notifiers
+  flutter_svg: ^2.5.1
   go_router: ^18.1.4 # navigation, including the bottom-nav shell
   google_sign_in: ^7.2.0
   intl: ^0.20.2 # date formatting
@@ -24,6 +25,12 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+
+  # SVGs exported from Figma. Drawn with flutter_svg.
+  assets:
+    - assets/icons/
+    - assets/status/
+    - assets/pip/
 
   # Bundled fonts (SIL Open Font License) so text looks right offline.
   # Family names must match TendraFonts in lib/ui/core/themes/tendra_theme.dart.

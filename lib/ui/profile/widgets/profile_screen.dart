@@ -1,6 +1,9 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import 'package:tendra/routing/routes.dart';
 import 'package:tendra/ui/core/themes/tendra_colors.dart';
 import 'package:tendra/ui/core/themes/tendra_theme.dart';
 import 'package:tendra/ui/core/ui/screen_header.dart';
@@ -69,6 +72,16 @@ class ProfileScreen extends ConsumerWidget {
                   ref.read(profileViewModelProvider.notifier).signOut(),
             ),
           ),
+          // Debug builds only: a way in to the component gallery.
+          if (kDebugMode) ...[
+            const SizedBox(height: 12),
+            Center(
+              child: TendraQuietButton(
+                label: 'Component gallery (debug)',
+                onPressed: () => context.push(Routes.componentGallery),
+              ),
+            ),
+          ],
         ],
       ),
     );

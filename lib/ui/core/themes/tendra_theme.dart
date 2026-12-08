@@ -1,47 +1,158 @@
 import 'package:flutter/material.dart';
 
 import 'package:tendra/ui/core/themes/tendra_colors.dart';
+import 'package:tendra/ui/core/themes/tendra_tokens.dart';
 
 /// Font family names. They must match the `family:` entries in pubspec.yaml.
 abstract final class TendraFonts {
-  static const serif = 'DMSerifDisplay'; // selected headings
+  static const serif = 'DMSerifDisplay'; // numerals and headings
   static const sans = 'Manrope'; // all interface text
 }
 
-/// Text styles that Material's TextTheme doesn't cover well.
+/// Tendra's type styles ("The Growing Notebook").
+///
+/// `height` is the line height divided by the font size, so 36/42 in Figma
+/// becomes `fontSize: 36, height: 42 / 36`.
+///
+/// The smallest text in the app is [caption] (12.5). Never go below it.
 abstract final class TendraText {
-  /// Small uppercase label shown above titles, e.g. "YOUR PLAN".
-  static const eyebrow = TextStyle(
+  // ---- Serif (DM Serif Display) ----
+
+  /// The one big number on a screen, e.g. minutes studied today.
+  static const numeralXL = TextStyle(
+    fontFamily: TendraFonts.serif,
+    fontSize: 64,
+    height: 1,
+    letterSpacing: -1.28, // -2%
+    color: TendraColors.ink,
+  );
+
+  /// Countdown numbers, e.g. "8" days to go.
+  static const numeralL = TextStyle(
+    fontFamily: TendraFonts.serif,
+    fontSize: 44,
+    height: 48 / 44,
+    letterSpacing: -0.44, // -1%
+    color: TendraColors.ink,
+  );
+
+  /// Screen headline, e.g. "Nothing to plan yet".
+  static const headline = TextStyle(
+    fontFamily: TendraFonts.serif,
+    fontSize: 36,
+    height: 42 / 36,
+    letterSpacing: -0.36, // -1%
+    color: TendraColors.ink,
+  );
+
+  /// Section heading inside a screen.
+  static const section = TextStyle(
+    fontFamily: TendraFonts.serif,
+    fontSize: 24,
+    height: 30 / 24,
+    color: TendraColors.ink,
+  );
+
+  /// Pip's lines. They only state facts from the plan.
+  static const pipVoice = TextStyle(
+    fontFamily: TendraFonts.serif,
+    fontStyle: FontStyle.italic,
+    fontSize: 18,
+    height: 26 / 18,
+    color: TendraColors.ink,
+  );
+
+  // ---- Sans (Manrope) ----
+
+  /// Row titles, e.g. a topic name.
+  static const titleS = TextStyle(
     fontFamily: TendraFonts.sans,
-    fontSize: 11,
+    fontSize: 17,
+    height: 24 / 17,
     fontWeight: FontWeight.w700,
-    letterSpacing: 1.6,
+    color: TendraColors.ink,
+  );
+
+  static const body = TextStyle(
+    fontFamily: TendraFonts.sans,
+    fontSize: 16,
+    height: 24 / 16,
+    fontWeight: FontWeight.w400,
+    color: TendraColors.body,
+  );
+
+  static const bodyS = TextStyle(
+    fontFamily: TendraFonts.sans,
+    fontSize: 14,
+    height: 20 / 14,
+    fontWeight: FontWeight.w500,
+    color: TendraColors.body,
+  );
+
+  /// Status words and small labels.
+  static const label = TextStyle(
+    fontFamily: TendraFonts.sans,
+    fontSize: 13,
+    height: 18 / 13,
+    fontWeight: FontWeight.w600,
+    color: TendraColors.ink,
+  );
+
+  /// The smallest text allowed.
+  static const caption = TextStyle(
+    fontFamily: TendraFonts.sans,
+    fontSize: 12.5,
+    height: 18 / 12.5,
+    fontWeight: FontWeight.w500,
     color: TendraColors.muted,
   );
 
-  /// Large serif screen title, e.g. "Good morning, Maya."
-  static const display = TextStyle(
-    fontFamily: TendraFonts.serif,
-    fontSize: 32,
-    height: 1.15,
-    color: TendraColors.ink,
+  static const navLabel = TextStyle(
+    fontFamily: TendraFonts.sans,
+    fontSize: 12.5,
+    height: 16 / 12.5,
+    fontWeight: FontWeight.w600,
+    color: TendraColors.muted,
   );
 
-  /// Serif title used in app bars and section headings.
-  static const title = TextStyle(
-    fontFamily: TendraFonts.serif,
-    fontSize: 24,
-    height: 1.2,
-    color: TendraColors.ink,
+  /// Text inside buttons.
+  static const button = TextStyle(
+    fontFamily: TendraFonts.sans,
+    fontSize: 16,
+    height: 22 / 16,
+    fontWeight: FontWeight.w700,
   );
+
+  // ---- Older names ----
+  // Screens built before the redesign still use these three. They now point
+  // at the new styles. Each screen moves to the names above when it is
+  // rebuilt, and then these can be deleted.
+
+  /// Old small uppercase label. Raised to 12.5 to respect the text floor.
+  static const eyebrow = TextStyle(
+    fontFamily: TendraFonts.sans,
+    fontSize: 12.5,
+    fontWeight: FontWeight.w700,
+    letterSpacing: 1.4,
+    color: TendraColors.muted,
+  );
+
+  /// Old large serif title. Same as [headline].
+  static const display = headline;
+
+  /// Old serif title. Same as [section].
+  static const title = section;
 }
 
-/// Builds the app-wide Material theme for the default "Tendra Garden" look.
-ThemeData buildTendraTheme() {
-  const scheme = ColorScheme(
+/// Builds the app-wide Material theme.
+///
+/// [accent] colours buttons and progress fills only. It never changes status
+/// colours, scheduling, data or progress.
+ThemeData buildTendraTheme({TendraAccent accent = TendraAccent.forest}) {
+  final scheme = ColorScheme(
     brightness: Brightness.light,
-    primary: TendraColors.forest,
-    onPrimary: TendraColors.surface,
+    primary: accent.color,
+    onPrimary: TendraColors.onDark,
     secondary: TendraColors.sage,
     onSecondary: TendraColors.surface,
     tertiary: TendraColors.sunlight,
@@ -59,30 +170,19 @@ ThemeData buildTendraTheme() {
     scaffoldBackgroundColor: TendraColors.ivory,
   );
 
+  const inputRadius = BorderRadius.all(Radius.circular(TendraRadius.input));
+
   return base.copyWith(
     textTheme: base.textTheme
         .apply(bodyColor: TendraColors.body, displayColor: TendraColors.ink)
         .copyWith(
-          headlineLarge: TendraText.display,
-          headlineMedium: TendraText.title,
-          titleMedium: const TextStyle(
-            fontFamily: TendraFonts.sans,
-            fontSize: 15,
-            fontWeight: FontWeight.w700,
-            color: TendraColors.ink,
-          ),
-          bodyMedium: const TextStyle(
-            fontFamily: TendraFonts.sans,
-            fontSize: 14,
-            height: 1.45,
-            color: TendraColors.body,
-          ),
-          bodySmall: const TextStyle(
-            fontFamily: TendraFonts.sans,
-            fontSize: 12,
-            height: 1.4,
-            color: TendraColors.muted,
-          ),
+          headlineLarge: TendraText.headline,
+          headlineMedium: TendraText.section,
+          titleMedium: TendraText.titleS,
+          bodyLarge: TendraText.body,
+          bodyMedium: TendraText.bodyS,
+          bodySmall: TendraText.caption,
+          labelLarge: TendraText.label,
         ),
     appBarTheme: const AppBarTheme(
       backgroundColor: TendraColors.ivory,
@@ -95,33 +195,38 @@ ThemeData buildTendraTheme() {
       thickness: 1,
       space: 1,
     ),
-    inputDecorationTheme: InputDecorationTheme(
+    inputDecorationTheme: const InputDecorationTheme(
       filled: true,
       fillColor: TendraColors.mint,
-      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+      contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 16),
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
-        borderSide: const BorderSide(color: TendraColors.line),
+        borderRadius: inputRadius,
+        borderSide: BorderSide(color: TendraColors.line),
       ),
       enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
-        borderSide: const BorderSide(color: TendraColors.line),
+        borderRadius: inputRadius,
+        borderSide: BorderSide(color: TendraColors.line),
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
-        borderSide: const BorderSide(color: TendraColors.forest, width: 1.5),
+        borderRadius: inputRadius,
+        borderSide: BorderSide(color: TendraColors.forest, width: 1.5),
       ),
     ),
     bottomSheetTheme: const BottomSheetThemeData(
       backgroundColor: TendraColors.surface,
       showDragHandle: true,
+      dragHandleColor: TendraColors.bark,
+      elevation: 0,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(TendraRadius.sheet),
+        ),
       ),
     ),
     snackBarTheme: const SnackBarThemeData(
       behavior: SnackBarBehavior.floating,
       backgroundColor: TendraColors.forest,
+      elevation: 0,
     ),
   );
 }

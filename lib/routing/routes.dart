@@ -20,4 +20,7 @@ abstract final class Routes {
   static String newTopic(String examId) => '/exams/$examId/topics/new';
   static String editTopic(String examId, String topicId) =>
       '/exams/$examId/topics/$topicId/edit';
+
+  /// Debug builds only: every shared component with sample data.
+  static const componentGallery = '/dev/components';
 }

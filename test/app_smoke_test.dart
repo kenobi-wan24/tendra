@@ -94,7 +94,8 @@ void main() {
   testWidgets('Create opens the quick-create sheet', (tester) async {
     await pumpTendraApp(tester, auth: FakeAuthRepository(user: testUser));
 
-    await tester.tap(find.text('Create'));
+    // Quick Create is the square "+" at the right end of the nav bar.
+    await tester.tap(find.byTooltip('Create'));
     await tester.pumpAndSettle();
 
     expect(find.text('What would you like to add?'), findsOneWidget);

@@ -1,11 +1,13 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:tendra/data/repositories/auth_repository.dart';
 import 'package:tendra/routing/routes.dart';
+import 'package:tendra/ui/dev/widgets/component_gallery_screen.dart';
 import 'package:tendra/ui/auth/widgets/sign_in_screen.dart';
 import 'package:tendra/ui/auth/widgets/sign_up_screen.dart';
 import 'package:tendra/ui/auth/widgets/welcome_screen.dart';
@@ -127,6 +129,14 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
         ],
       ),
+
+      // Component gallery: only exists in debug builds, never in a release.
+      if (kDebugMode)
+        GoRoute(
+          path: Routes.componentGallery,
+          parentNavigatorKey: _rootNavigatorKey,
+          builder: (context, state) => const ComponentGalleryScreen(),
+        ),
     ],
   );
 

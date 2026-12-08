@@ -1,21 +1,27 @@
 import 'package:flutter/material.dart';
 
 import 'package:tendra/ui/core/themes/tendra_colors.dart';
+import 'package:tendra/ui/core/themes/tendra_theme.dart';
+import 'package:tendra/ui/core/themes/tendra_tokens.dart';
+import 'package:tendra/ui/core/ui/tendra_icon.dart';
 
 /// One destination in the bottom navigation bar.
 class TendraNavItem {
-  const TendraNavItem({required this.label, required this.icon});
+  const TendraNavItem({required this.label, required this.iconAsset});
+
   final String label;
-  final IconData icon;
+
+  /// One of the [TendraIcons] paths.
+  final String iconAsset;
 }
 
-/// Tendra's bottom navigation bar, matching the Figma design:
+/// Tendra's bottom navigation bar (Figma: "Tendra 2 / Bottom nav"):
 ///
-///   Home   Plan   ( + )   Progress   Profile
-///                 Create
+///   Home   Plan   Progress   Profile      [ + ]
 ///
-/// The four tabs switch screens. The raised centre button is NOT a tab;
-/// it calls [onCreate] (which opens the quick-create sheet).
+/// The four tabs switch screens. The active tab gets a small sunlight dot
+/// and a bold label. The square "+" at the right end is NOT a tab; it calls
+/// [onCreate], which opens the quick-create sheet.
 class TendraBottomNav extends StatelessWidget {
   const TendraBottomNav({
     super.key,
@@ -32,55 +38,36 @@ class TendraBottomNav extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Widget tab(int index) => Expanded(
-          child: _NavTab(
-            item: items[index],
-            selected: index == currentIndex,
-            onTap: () => onTabSelected(index),
-          ),
-        );
-
-    return SafeArea(
-      top: false,
-      minimum: const EdgeInsets.fromLTRB(12, 0, 12, 10),
-      child: SizedBox(
-        height: 92,
-        child: Stack(
-          clipBehavior: Clip.none,
-          alignment: Alignment.bottomCenter,
-          children: [
-            // The bar itself.
-            Container(
-              height: 76,
-              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
-              decoration: BoxDecoration(
-                color: TendraColors.surface,
-                borderRadius: BorderRadius.circular(24),
-                border: Border.all(color: TendraColors.line),
-                boxShadow: [
-                  BoxShadow(
-                    color: TendraColors.forest.withValues(alpha: 0.06),
-                    blurRadius: 16,
-                    offset: const Offset(0, 4),
-                  ),
-                ],
-              ),
+    return Material(
+      color: TendraColors.surface,
+      // A hairline along the top instead of a shadow.
+      shape: const Border(top: BorderSide(color: TendraColors.line)),
+      child: SafeArea(
+        top: false,
+        // The bar has a fixed height, so very large system text is capped
+        // here to keep the labels inside it.
+        child: MediaQuery.withClampedTextScaling(
+          maxScaleFactor: 1.3,
+          child: SizedBox(
+            height: TendraSize.navHeight,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(12, 6, 16, 18),
               child: Row(
                 children: [
-                  tab(0),
-                  tab(1),
-                  const Expanded(child: SizedBox()), // space for Create
-                  tab(2),
-                  tab(3),
+                  for (var index = 0; index < items.length; index++)
+                    Expanded(
+                      child: _NavTab(
+                        item: items[index],
+                        selected: index == currentIndex,
+                        onTap: () => onTabSelected(index),
+                      ),
+                    ),
+                  const SizedBox(width: 10),
+                  _CreateButton(onTap: onCreate),
                 ],
               ),
             ),
-            // Raised Create button.
-            Positioned(
-              top: 0,
-              child: _CreateButton(onTap: onCreate),
-            ),
-          ],
+          ),
         ),
       ),
     );
@@ -107,83 +94,71 @@ class _NavTab extends StatelessWidget {
       label: item.label,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(16),
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 200),
-          margin: const EdgeInsets.symmetric(horizontal: 2),
-          decoration: BoxDecoration(
-            color: selected ? TendraColors.mint : Colors.transparent,
-            borderRadius: BorderRadius.circular(16),
-          ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(item.icon, size: 22, color: color),
-              const SizedBox(height: 4),
-              ExcludeSemantics(
-                child: Text(
-                  item.label,
-                  style: TextStyle(
-                    fontSize: 11,
-                    color: color,
-                    fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-                  ),
+        borderRadius: BorderRadius.circular(TendraRadius.input),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            // The sunlight dot. It keeps its space when hidden so the icons
+            // of all four tabs stay level.
+            Container(
+              width: 6,
+              height: 6,
+              decoration: BoxDecoration(
+                color: selected ? TendraColors.sunlight : Colors.transparent,
+                shape: BoxShape.circle,
+              ),
+            ),
+            const SizedBox(height: 3),
+            TendraIcon(item.iconAsset, color: color),
+            const SizedBox(height: 3),
+            ExcludeSemantics(
+              child: Text(
+                item.label,
+                maxLines: 1,
+                style: TendraText.navLabel.copyWith(
+                  color: color,
+                  fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
                 ),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
   }
 }
 
+/// The square Quick Create button at the right end of the bar.
 class _CreateButton extends StatelessWidget {
   const _CreateButton({required this.onTap});
+
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return Semantics(
-      button: true,
-      label: 'Create',
-      // The whole button — circle and "Create" label — opens the sheet.
-      // (Before, only the circle reacted, so tapping the label did nothing.)
-      child: GestureDetector(
-        onTap: onTap,
-        behavior: HitTestBehavior.opaque,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Material(
-              color: TendraColors.forest,
-              shape: const CircleBorder(
-                side: BorderSide(color: TendraColors.ivory, width: 4),
-              ),
-              elevation: 3,
-              shadowColor: TendraColors.forest.withValues(alpha: 0.3),
-              child: InkWell(
-                customBorder: const CircleBorder(),
-                onTap: onTap,
-                child: const SizedBox(
-                  width: 60,
-                  height: 60,
-                  child: Icon(Icons.add, color: TendraColors.surface, size: 28),
-                ),
+    final shape = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(18),
+    );
+    // The tooltip also gives screen readers the name "Create".
+    return Tooltip(
+      message: 'Create',
+      child: Material(
+        color: Theme.of(context).colorScheme.primary,
+        shape: shape,
+        child: InkWell(
+          customBorder: shape,
+          onTap: onTap,
+          child: const SizedBox(
+            width: 56,
+            height: 56,
+            child: Center(
+              child: TendraIcon(
+                TendraIcons.plus,
+                color: TendraColors.onDark,
+                size: 26,
               ),
             ),
-            const SizedBox(height: 2),
-            const ExcludeSemantics(
-              child: Text(
-                'Create',
-                style: TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w700,
-                  color: TendraColors.forest,
-                ),
-              ),
-            ),
-          ],
+          ),
         ),
       ),
     );

@@ -1,12 +1,26 @@
 import 'package:flutter/material.dart';
 
 import 'package:tendra/ui/core/themes/tendra_colors.dart';
+import 'package:tendra/ui/core/themes/tendra_theme.dart';
+import 'package:tendra/ui/core/themes/tendra_tokens.dart';
 
-/// Full-width dark green pill button used for the main action on a screen
-/// ("Save exam", "Generate my study plan", "Begin focus session").
+// Tendra's three buttons (Figma: "Tendra 2 / Button").
+//
+//   Primary    filled, 52 high     the one main action on a screen
+//   Secondary  outlined, 52 high   a second, less important action
+//   Quiet      underlined text, 44 "keep" / "not now" choices
+//
+// House rule: only one Primary button per screen. Corners are 14, not pills.
+
+final _buttonShape = RoundedRectangleBorder(
+  borderRadius: BorderRadius.circular(TendraRadius.button),
+);
+
+/// The main action on a screen ("Save exam", "Start session").
 ///
 /// Pass `onPressed: null` to show the disabled state.
 /// Set `isLoading: true` while saving so the student can't tap twice.
+/// Set `expand: false` to make the button only as wide as its label.
 class TendraPrimaryButton extends StatelessWidget {
   const TendraPrimaryButton({
     super.key,
@@ -14,80 +28,123 @@ class TendraPrimaryButton extends StatelessWidget {
     required this.onPressed,
     this.icon,
     this.isLoading = false,
+    this.expand = true,
   });
 
   final String label;
   final VoidCallback? onPressed;
   final IconData? icon;
   final bool isLoading;
+  final bool expand;
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: double.infinity,
-      height: 56,
-      child: FilledButton(
-        onPressed: isLoading ? null : onPressed,
-        style: FilledButton.styleFrom(
-          backgroundColor: TendraColors.forest,
-          foregroundColor: TendraColors.surface,
-          disabledBackgroundColor: TendraColors.forest.withValues(alpha: 0.4),
-          disabledForegroundColor: TendraColors.surface,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-          textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
-        ),
-        child: isLoading
-            ? const SizedBox(
-                width: 22,
-                height: 22,
-                child: CircularProgressIndicator(
-                  strokeWidth: 2.4,
-                  color: TendraColors.surface,
-                ),
-              )
-            : Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(label),
-                  if (icon != null) ...[
-                    const SizedBox(width: 10),
-                    Icon(icon, size: 18),
-                  ],
-                ],
-              ),
+    // The accent colour the student picked (forest by default).
+    final accent = Theme.of(context).colorScheme.primary;
+
+    final button = FilledButton(
+      onPressed: isLoading ? null : onPressed,
+      style: FilledButton.styleFrom(
+        backgroundColor: accent,
+        foregroundColor: TendraColors.onDark,
+        disabledBackgroundColor: accent.withValues(alpha: 0.4),
+        disabledForegroundColor: TendraColors.onDark,
+        // A minimum, not a fixed height, so large system text still fits.
+        minimumSize: const Size(0, TendraSize.buttonHeight),
+        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+        shape: _buttonShape,
+        textStyle: TendraText.button,
+        elevation: 0,
       ),
+      child: isLoading
+          ? const SizedBox(
+              width: 22,
+              height: 22,
+              child: CircularProgressIndicator(
+                strokeWidth: 2.4,
+                color: TendraColors.onDark,
+              ),
+            )
+          : Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Flexible(child: Text(label, textAlign: TextAlign.center)),
+                if (icon != null) ...[
+                  const SizedBox(width: 10),
+                  Icon(icon, size: 18),
+                ],
+              ],
+            ),
     );
+
+    return expand ? SizedBox(width: double.infinity, child: button) : button;
   }
 }
 
-/// Low-emphasis outlined button, e.g. "Sign out" or "I already have an account".
+/// A second, less important action ("Sign out", "I already have an account").
 class TendraSecondaryButton extends StatelessWidget {
   const TendraSecondaryButton({
     super.key,
     required this.label,
     required this.onPressed,
     this.foregroundColor = TendraColors.forest,
+    this.expand = true,
   });
 
   final String label;
   final VoidCallback? onPressed;
+
+  /// Colour of the text and the outline.
   final Color foregroundColor;
+  final bool expand;
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: double.infinity,
-      height: 52,
-      child: OutlinedButton(
-        onPressed: onPressed,
-        style: OutlinedButton.styleFrom(
-          foregroundColor: foregroundColor,
-          side: const BorderSide(color: TendraColors.line),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-          textStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
-        ),
-        child: Text(label),
+    final button = OutlinedButton(
+      onPressed: onPressed,
+      style: OutlinedButton.styleFrom(
+        foregroundColor: foregroundColor,
+        side: BorderSide(color: foregroundColor, width: 1.5),
+        minimumSize: const Size(0, TendraSize.buttonHeight),
+        padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 12),
+        shape: _buttonShape,
+        textStyle: TendraText.button,
       ),
+      child: Text(label, textAlign: TextAlign.center),
+    );
+
+    return expand ? SizedBox(width: double.infinity, child: button) : button;
+  }
+}
+
+/// Underlined text for gentle choices such as "Keep my plan" or "Not now".
+class TendraQuietButton extends StatelessWidget {
+  const TendraQuietButton({
+    super.key,
+    required this.label,
+    required this.onPressed,
+  });
+
+  final String label;
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return TextButton(
+      onPressed: onPressed,
+      style: TextButton.styleFrom(
+        foregroundColor: TendraColors.forest,
+        minimumSize: const Size(
+          TendraSize.minTouch,
+          TendraSize.quietButtonHeight,
+        ),
+        padding: const EdgeInsets.symmetric(horizontal: 4),
+        shape: _buttonShape,
+        textStyle: TendraText.button.copyWith(
+          decoration: TextDecoration.underline,
+        ),
+      ),
+      child: Text(label),
     );
   }
 }
