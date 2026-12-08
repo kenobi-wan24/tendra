@@ -55,6 +55,7 @@ class _PasswordFieldState extends State<PasswordField> {
       validator: widget.validator,
       decoration: InputDecoration(
         helperText: widget.helperText,
+        prefixIcon: const Icon(Icons.lock_outline),
         // IconButton is 48 px, above the 44 px touch-target minimum.
         suffixIcon: IconButton(
           tooltip: _hidden ? 'Show password' : 'Hide password',

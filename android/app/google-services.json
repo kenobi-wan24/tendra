@@ -14,6 +14,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "17987361293-nt2q5qo568griot4bs73a6mv8h70frqp.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.kenneth.tendra",
+            "certificate_hash": "1a260e14834a87ebe8c6ddebc82ac3ad76f5ae94"
+          }
+        },
+        {
           "client_id": "17987361293-gtqbkcmsh03d90bjqme9ipab1b7u4bpo.apps.googleusercontent.com",
           "client_type": 3
         }

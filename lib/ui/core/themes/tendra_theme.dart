@@ -98,6 +98,17 @@ abstract final class TendraText {
     color: TendraColors.ink,
   );
 
+  /// Small spaced capitals above a title, e.g. "ADAPTIVE STUDY PLANNING"
+  /// on Welcome or "SIGN IN" on the auth screens.
+  static const overline = TextStyle(
+    fontFamily: TendraFonts.sans,
+    fontSize: 13,
+    height: 18 / 13,
+    fontWeight: FontWeight.w700,
+    letterSpacing: 2.2,
+    color: TendraColors.muted,
+  );
+
   /// The smallest text allowed.
   static const caption = TextStyle(
     fontFamily: TendraFonts.sans,
@@ -203,6 +214,14 @@ ThemeData buildTendraTheme({TendraAccent accent = TendraAccent.forest}) {
       fillColor: TendraColors.surface,
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       hintStyle: TendraText.body.copyWith(color: TendraColors.muted),
+      // Leading icons (mail, lock) follow the field's state: forest while
+      // typing, red with an error. The error message still says what's
+      // wrong, so colour is never the only signal.
+      prefixIconColor: WidgetStateColor.resolveWith((states) {
+        if (states.contains(WidgetState.error)) return TendraColors.error;
+        if (states.contains(WidgetState.focused)) return TendraColors.forest;
+        return TendraColors.muted;
+      }),
       helperStyle: TendraText.caption,
       helperMaxLines: 3,
       errorStyle: TendraText.caption.copyWith(color: TendraColors.error),

@@ -13,7 +13,7 @@ void main() {
   }) async {
     final auth = FakeAuthRepository();
     await pumpTendraApp(tester, auth: auth, googleSignIn: googleSignIn);
-    await tapVisible(tester, find.text('Create account'));
+    await tapVisible(tester, find.text('Get started'));
     await tapVisible(tester, find.text('Skip'));
     expect(find.text('Create your account'), findsOneWidget);
     return auth;

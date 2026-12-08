@@ -82,8 +82,9 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
           ? AutovalidateMode.onUserInteraction
           : AutovalidateMode.disabled,
       child: AuthPage(
-        title: 'Welcome back',
-        subtitle: 'Sign in to continue your study plan.',
+        title: 'Welcome',
+        titleAccent: 'back',
+        subtitle: 'Pick up your study plan where you left it.',
         onBack: _back,
         footer: AuthFooterLink(
           question: 'New to Tendra?',
@@ -103,7 +104,10 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
               textInputAction: TextInputAction.next,
               autocorrect: false,
               autofillHints: const [AutofillHints.email],
-              decoration: const InputDecoration(hintText: 'maya@example.com'),
+              decoration: const InputDecoration(
+                hintText: 'maya@example.com',
+                prefixIcon: Icon(Icons.mail_outline),
+              ),
               validator: Validators.email,
               onChanged: (_) => viewModel.clearError(),
             ),
@@ -149,6 +153,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
             FormErrorMessage(message: state.errorMessage!),
           TendraPrimaryButton(
             label: 'Sign in',
+            icon: Icons.arrow_forward,
             loadingLabel: 'Signing in',
             isLoading: state.isSubmitting,
             // Null while Google's chooser is open, which fades the button.
@@ -156,7 +161,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
           ),
           if (showGoogle) ...[
             const SizedBox(height: TendraSpace.s24),
-            const LabeledDivider(label: 'or'),
+            const LabeledDivider(label: 'or continue with'),
             const SizedBox(height: TendraSpace.s24),
             GoogleSignInButton(
               isLoading: state.isGoogleSubmitting,

@@ -91,7 +91,8 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
           ? AutovalidateMode.onUserInteraction
           : AutovalidateMode.disabled,
       child: AuthPage(
-        title: 'Create your account',
+        title: 'Create your',
+        titleAccent: 'account',
         subtitle: 'Start with a few details. You can change them later.',
         onBack: _back,
         footer: AuthFooterLink(
@@ -109,7 +110,10 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
               textCapitalization: TextCapitalization.words,
               textInputAction: TextInputAction.next,
               autofillHints: const [AutofillHints.name],
-              decoration: const InputDecoration(hintText: 'Maya Chen'),
+              decoration: const InputDecoration(
+                hintText: 'Maya Chen',
+                prefixIcon: Icon(Icons.person_outline),
+              ),
               validator: Validators.fullName,
               onChanged: (_) => viewModel.clearError(),
             ),
@@ -124,7 +128,10 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
               textInputAction: TextInputAction.next,
               autocorrect: false,
               autofillHints: const [AutofillHints.email],
-              decoration: const InputDecoration(hintText: 'maya@example.com'),
+              decoration: const InputDecoration(
+                hintText: 'maya@example.com',
+                prefixIcon: Icon(Icons.mail_outline),
+              ),
               validator: Validators.email,
               onChanged: (_) => viewModel.clearError(),
             ),
@@ -153,6 +160,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
             ),
           TendraPrimaryButton(
             label: 'Create account',
+            icon: Icons.arrow_forward,
             loadingLabel: 'Creating account',
             isLoading: state.isSubmitting,
             // Null while Google's chooser is open, which fades the button.
@@ -160,7 +168,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
           ),
           if (showGoogle) ...[
             const SizedBox(height: TendraSpace.s24),
-            const LabeledDivider(label: 'or'),
+            const LabeledDivider(label: 'or continue with'),
             const SizedBox(height: TendraSpace.s24),
             GoogleSignInButton(
               isLoading: state.isGoogleSubmitting,

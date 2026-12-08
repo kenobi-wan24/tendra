@@ -139,15 +139,20 @@ class TendraSecondaryButton extends StatelessWidget {
 }
 
 /// Underlined text for gentle choices such as "Keep my plan" or "Not now".
+///
+/// Set `underline: false` where the button already reads as a link from its
+/// place, e.g. "I already have an account" under Welcome's main button.
 class TendraQuietButton extends StatelessWidget {
   const TendraQuietButton({
     super.key,
     required this.label,
     required this.onPressed,
+    this.underline = true,
   });
 
   final String label;
   final VoidCallback? onPressed;
+  final bool underline;
 
   @override
   Widget build(BuildContext context) {
@@ -161,9 +166,11 @@ class TendraQuietButton extends StatelessWidget {
         ),
         padding: const EdgeInsets.symmetric(horizontal: 4),
         shape: _buttonShape,
-        textStyle: TendraText.button.copyWith(
-          decoration: TextDecoration.underline,
-        ),
+        textStyle: underline
+            ? TendraText.button.copyWith(
+                decoration: TextDecoration.underline,
+              )
+            : TendraText.button,
       ),
       child: Text(label),
     );

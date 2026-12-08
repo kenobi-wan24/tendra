@@ -8,7 +8,7 @@ import '../../helpers/pump_app.dart';
 void main() {
   Future<void> openOnboarding(WidgetTester tester) async {
     await pumpTendraApp(tester, auth: FakeAuthRepository());
-    await tapVisible(tester, find.text('Create account'));
+    await tapVisible(tester, find.text('Get started'));
   }
 
   testWidgets('Welcome says what Tendra does and offers both ways in', (
@@ -18,18 +18,19 @@ void main() {
 
     expect(find.text('TENDRA'), findsOneWidget);
     expect(find.text('Grow at your\nown pace.'), findsOneWidget);
+    expect(find.text('ADAPTIVE STUDY PLANNING'), findsOneWidget);
     expect(
       find.text(
-        'Missed a study session? Your plan can grow around it. '
-        'You do not have to start over.',
+        'Tendra shapes your study plan around your time, your exams, and '
+        'the way you learn.',
       ),
       findsOneWidget,
     );
-    expect(find.text('Create account'), findsOneWidget);
+    expect(find.text('Get started'), findsOneWidget);
     expect(find.text('I already have an account'), findsOneWidget);
   });
 
-  testWidgets('"Create account" walks through three pages, then Sign up', (
+  testWidgets('"Get started" walks through three pages, then Sign up', (
     tester,
   ) async {
     await openOnboarding(tester);

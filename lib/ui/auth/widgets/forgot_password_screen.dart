@@ -71,7 +71,8 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
     final sentTo = _sentTo;
     if (sentTo != null) {
       return AuthPage(
-        title: 'Check your email',
+        title: 'Check your',
+        titleAccent: 'email',
         subtitle: 'Open the link to choose a new password, then sign in again.',
         onBack: _back,
         children: [
@@ -98,7 +99,8 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
           ? AutovalidateMode.onUserInteraction
           : AutovalidateMode.disabled,
       child: AuthPage(
-        title: 'Reset your password',
+        title: 'Reset your',
+        titleAccent: 'password',
         subtitle:
             'Enter the email you signed up with. We\'ll send you a link to '
             'choose a new password.',
@@ -113,7 +115,10 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
               textInputAction: TextInputAction.done,
               autocorrect: false,
               autofillHints: const [AutofillHints.email],
-              decoration: const InputDecoration(hintText: 'maya@example.com'),
+              decoration: const InputDecoration(
+                hintText: 'maya@example.com',
+                prefixIcon: Icon(Icons.mail_outline),
+              ),
               validator: Validators.email,
               onChanged: (_) => viewModel.clearError(),
               onFieldSubmitted: (_) => _submit(),

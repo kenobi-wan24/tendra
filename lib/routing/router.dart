@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 
 import 'package:tendra/data/repositories/auth_repository.dart';
 import 'package:tendra/routing/routes.dart';
+import 'package:tendra/ui/core/themes/tendra_motion.dart';
 import 'package:tendra/ui/dev/widgets/component_gallery_screen.dart';
 import 'package:tendra/ui/auth/widgets/forgot_password_screen.dart';
 import 'package:tendra/ui/auth/widgets/sign_in_screen.dart';
@@ -49,30 +50,37 @@ final routerProvider = Provider<GoRouter>((ref) {
       return null; // stay where you are
     },
     routes: [
+      // Signed-out screens move with a gentle "fade through", and the
+      // Tendra emblem flies between them (see tendraPageTransition).
       GoRoute(
         path: Routes.welcome,
-        builder: (context, state) => const WelcomeScreen(),
+        pageBuilder: (context, state) =>
+            _signedOutPage(state, const WelcomeScreen()),
       ),
       GoRoute(
         path: Routes.onboarding,
-        builder: (context, state) => const OnboardingScreen(),
+        pageBuilder: (context, state) =>
+            _signedOutPage(state, const OnboardingScreen()),
       ),
       GoRoute(
         path: Routes.signIn,
-        builder: (context, state) => const SignInScreen(),
+        pageBuilder: (context, state) =>
+            _signedOutPage(state, const SignInScreen()),
       ),
       GoRoute(
         path: Routes.signUp,
-        builder: (context, state) => const SignUpScreen(),
+        pageBuilder: (context, state) =>
+            _signedOutPage(state, const SignUpScreen()),
       ),
       GoRoute(
         path: Routes.forgotPassword,
         // The email typed on Sign in arrives in memory (`extra`), never in
         // the address.
-        builder: (context, state) {
+        pageBuilder: (context, state) {
           final extra = state.extra;
-          return ForgotPasswordScreen(
-            initialEmail: extra is String ? extra : null,
+          return _signedOutPage(
+            state,
+            ForgotPasswordScreen(initialEmail: extra is String ? extra : null),
           );
         },
       ),
@@ -164,6 +172,17 @@ final routerProvider = Provider<GoRouter>((ref) {
   });
   return router;
 });
+
+/// A page for the signed-out screens, using Tendra's fade-through.
+CustomTransitionPage<void> _signedOutPage(GoRouterState state, Widget child) {
+  return CustomTransitionPage<void>(
+    key: state.pageKey,
+    child: child,
+    transitionDuration: TendraMotion.page,
+    reverseTransitionDuration: TendraMotion.pageReverse,
+    transitionsBuilder: tendraPageTransition,
+  );
+}
 
 /// Lets GoRouter listen to a Stream (here: sign-in changes).
 class _StreamListenable extends ChangeNotifier {
