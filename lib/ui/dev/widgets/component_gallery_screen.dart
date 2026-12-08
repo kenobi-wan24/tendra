@@ -5,6 +5,7 @@ import 'package:tendra/ui/core/themes/tendra_theme.dart';
 import 'package:tendra/ui/core/themes/tendra_tokens.dart';
 import 'package:tendra/ui/core/ui/date_day.dart';
 import 'package:tendra/ui/core/ui/exam_countdown.dart';
+import 'package:tendra/ui/core/ui/exam_tree.dart';
 import 'package:tendra/ui/core/ui/load_segment.dart';
 import 'package:tendra/ui/core/ui/pip_niche.dart';
 import 'package:tendra/ui/core/ui/prep_branch.dart';
@@ -285,6 +286,22 @@ class _ComponentGalleryScreenState extends State<ComponentGalleryScreen> {
             ],
             prepCaption: '33% of planned study time done',
             onTap: () => _note('Exam countdown tapped.'),
+          ),
+
+          const _Heading('Exam tree'),
+          const Text(
+            'Bare branches, then 5 leaves (2 today), then a full tree.',
+            style: TendraText.caption,
+          ),
+          const SizedBox(height: TendraSpace.s8),
+          const Wrap(
+            spacing: TendraSpace.s8,
+            runSpacing: TendraSpace.s8,
+            children: [
+              ExamTree(topicCount: 3, size: 96),
+              ExamTree(topicCount: 4, leaves: 5, leavesToday: 2, size: 96),
+              ExamTree(topicCount: 6, leaves: 14, leavesToday: 3, size: 96),
+            ],
           ),
 
           const _Heading('Pip niche'),

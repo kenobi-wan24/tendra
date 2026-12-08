@@ -19,8 +19,8 @@ void main() {
       exams: FakeExamRepository([biologyExam]),
       topics: topics,
     );
-    await tester.tap(find.text('View topics'));
-    await tester.pumpAndSettle();
+    // Home's "Next exam" section opens the exam's topics.
+    await tapVisible(tester, find.text('Biology Unit Test'));
   }
 
   /// The text field under the label [label].

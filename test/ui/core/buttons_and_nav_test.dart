@@ -191,10 +191,13 @@ void main() {
       expect(created, 1);
       expect(selected, isEmpty);
 
-      // It sits at the right end, after the last tab.
+      // It sits in the centre, between Plan and Progress.
       final create = tester.getRect(find.byTooltip('Create'));
-      final lastTab = tester.getRect(find.text('Profile'));
-      expect(create.left, greaterThan(lastTab.right));
+      expect(create.left, greaterThan(tester.getRect(find.text('Plan')).right));
+      expect(
+        create.right,
+        lessThan(tester.getRect(find.text('Progress')).left),
+      );
       expect(create.size, const Size(56, 56));
     });
 

@@ -10,7 +10,7 @@ void main() {
     await pumpTendraApp(tester, auth: FakeAuthRepository());
 
     expect(find.text('Grow at your\nown pace.'), findsOneWidget);
-    expect(find.text('Create account'), findsOneWidget);
+    expect(find.text('Get started'), findsOneWidget);
     expect(find.text('I already have an account'), findsOneWidget);
     expect(find.text('Home'), findsNothing); // no bottom navigation
   });
@@ -54,7 +54,9 @@ void main() {
     expect(find.text('Good morning, Maya.'), findsOneWidget);
     expect(find.text('NEXT EXAM'), findsOneWidget);
     expect(find.text('Biology Unit Test'), findsOneWidget);
-    expect(find.text('Dec 12, 2026 · 8 days'), findsOneWidget);
+    expect(find.text('8'), findsOneWidget);
+    expect(find.text('days to go'), findsOneWidget);
+    expect(find.text('Saturday, 12 December'), findsOneWidget);
   });
 
   testWidgets('bottom navigation switches between the four tabs', (
@@ -88,14 +90,14 @@ void main() {
     await tester.tap(find.text('Sign out'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Create account'), findsOneWidget);
+    expect(find.text('Get started'), findsOneWidget);
     expect(find.text('I already have an account'), findsOneWidget);
   });
 
   testWidgets('Create opens the quick-create sheet', (tester) async {
     await pumpTendraApp(tester, auth: FakeAuthRepository(user: testUser));
 
-    // Quick Create is the square "+" at the right end of the nav bar.
+    // Quick Create is the square "+" in the centre of the nav bar.
     await tester.tap(find.byTooltip('Create'));
     await tester.pumpAndSettle();
 

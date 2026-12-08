@@ -17,11 +17,14 @@ class TendraNavItem {
 
 /// Tendra's bottom navigation bar (Figma: "Tendra 2 / Bottom nav"):
 ///
-///   Home   Plan   Progress   Profile      [ + ]
+///   Home   Plan   [ + ]   Progress   Profile
 ///
 /// The four tabs switch screens. The active tab gets a small sunlight dot
-/// and a bold label. The square "+" at the right end is NOT a tab; it calls
+/// and a bold label. The square "+" in the centre is NOT a tab; it calls
 /// [onCreate], which opens the quick-create sheet.
+///
+/// Owner decision, 8 Dec 2026: Quick Create moves from the right end (D1)
+/// to the centre of the bar.
 class TendraBottomNav extends StatelessWidget {
   const TendraBottomNav({
     super.key,
@@ -51,10 +54,16 @@ class TendraBottomNav extends StatelessWidget {
           child: SizedBox(
             height: TendraSize.navHeight,
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(12, 6, 16, 18),
+              padding: const EdgeInsets.fromLTRB(12, 6, 12, 18),
               child: Row(
                 children: [
-                  for (var index = 0; index < items.length; index++)
+                  for (var index = 0; index < items.length; index++) ...[
+                    // Create sits between the second and third tabs.
+                    if (index == items.length ~/ 2)
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 6),
+                        child: _CreateButton(onTap: onCreate),
+                      ),
                     Expanded(
                       child: _NavTab(
                         item: items[index],
@@ -62,8 +71,7 @@ class TendraBottomNav extends StatelessWidget {
                         onTap: () => onTabSelected(index),
                       ),
                     ),
-                  const SizedBox(width: 10),
-                  _CreateButton(onTap: onCreate),
+                  ],
                 ],
               ),
             ),
@@ -128,7 +136,7 @@ class _NavTab extends StatelessWidget {
   }
 }
 
-/// The square Quick Create button at the right end of the bar.
+/// The square Quick Create button in the centre of the bar.
 class _CreateButton extends StatelessWidget {
   const _CreateButton({required this.onTap});
 

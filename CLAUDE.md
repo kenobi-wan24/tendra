@@ -12,7 +12,8 @@ Tendra is an adaptive study planner (tagline: "Grow at your own pace."). It is t
 | `docs/governance/TENDRA-GOV-001_*.pdf` | Governance, roadmap, AI rules | Approved v1.1 |
 | `docs/governance/TENDRA-DEC-001_*.pdf` | Product decisions PD-001–PD-008 and M1–M10 | Approved v1.1 (authoritative for decisions) |
 | `docs/governance/TENDRA-PRD-001_*.pdf` | Product requirements | v1.2 **working draft**, not fully approved |
-| `design/figma/*.pdf` | 31 Figma screen exports | Visual reference only, not all final |
+| `design/figma/*.pdf` | 31 Figma screen exports (the look before the redesign) | Content reference only. Superseded visually by the Growing Notebook |
+| `docs/design/TENDRA_CLAUDE_CODE_HANDOFF.md` | "The Growing Notebook" design handoff: tokens, components, house rules, build order | Approved 8 Dec 2026 ("start implementing"; D1–D4 defaults approved) |
 
 - DEC-001 governs decision outcomes.
 - Deferred items (PD-009/PD-010, Learning Tools, AI) are NOT in scope.
@@ -52,22 +53,23 @@ Keep these in a pure-Dart engine under `lib/domain/scheduling/` (no Flutter or F
 
 Follows Flutter's official app architecture guide (MVVM; Compass sample layout).
 - **Views** (`lib/ui/<feature>/widgets/`) draw UI state and forward taps. No business logic.
-- **ViewModels** (`lib/ui/<feature>/view_models/`) are Riverpod `Notifier` / `AsyncNotifier` classes (no code generation). They hold immutable UI state and expose commands (methods) the View calls. One ViewModel per screen that has logic.
+- **ViewModels** (`lib/ui/<feature>/view_models/`) are Riverpod `Notifier` / `AsyncNotifier` / `StreamNotifier` classes (no code generation; `StreamNotifier` for live Firestore lists). They hold immutable UI state and expose commands (methods) the View calls. One ViewModel per screen that has logic.
 - **Repositories** (`lib/data/repositories/`) are the single source of truth per data type; **Services** (`lib/data/services/`) wrap Firebase. ViewModels use repositories only.
 - **Domain** (`lib/domain/models/`, `lib/domain/scheduling/`) is pure Dart: models with hand-written `fromMap`/`toMap` (no freezed/json_serializable) and the scheduling engine.
-- **Navigation:** GoRouter (`lib/routing/`), shell route for the bottom nav: Home / Plan / + (Create) / Progress / Profile.
+- **Navigation:** GoRouter (`lib/routing/`), shell route for the bottom nav: Home / Plan / Progress / Profile. Quick Create ("+") is not a tab: it is a separate square button in the centre of the bar, between Plan and Progress (D1, changed by the owner on 8 Dec 2026; it was at the right end).
 - **Time:** read "now" through `clockProvider` (`lib/utils/clock.dart`) so tests can fix the time.
 - **Imports:** always `package:tendra/...` (lint `always_use_package_imports`).
-- **Packages:** `flutter_riverpod`, `go_router`, `intl` now; from Day 2 `firebase_core`, `firebase_auth`, `google_sign_in`, `cloud_firestore`. Later, only if time allows: `flutter_local_notifications`. Ask before adding any other package.
+- **Packages:** `flutter_riverpod`, `go_router`, `intl` now; from Day 2 `firebase_core`, `firebase_auth`, `google_sign_in`, `cloud_firestore`. `flutter_svg` (approved 8 Dec 2026) draws Pip, the status marks and the icons. Later, only if time allows: `flutter_local_notifications`. Ask before adding any other package.
 - **Fonts:** DM Serif Display and Manrope, bundled as assets.
 
 ```
 lib/
   main.dart, app.dart
   routing/                    routes.dart, router.dart
-  ui/core/themes/             colours, theme
+  ui/core/themes/             colours, tokens (spacing, radius), theme and type styles
   ui/core/ui/                 shared widgets
   ui/shell/widgets/           bottom nav, app shell, quick-create sheet
+  ui/dev/widgets/             component gallery (debug builds only)
   ui/<feature>/view_models/   <feature>_view_model.dart
   ui/<feature>/widgets/       <feature>_screen.dart (+ widgets)
     features: auth onboarding home exams topics availability plan session recovery progress profile
@@ -81,42 +83,62 @@ test/  (mirrors lib/; test/domain/scheduling/ for engine tests)
 
 - `users/{uid}`
 - `users/{uid}/exams/{id}`
-- `users/{uid}/topics/{id}` (has `examId`)
+- `users/{uid}/exams/{examId}/topics/{topicId}` (also stores `examId`). **Owner decision, 4 Dec 2026**: topics are nested under their exam, matching Chapter 2 (Table 15). Replaces the earlier flat `users/{uid}/topics/{id}`.
 - `users/{uid}/availability/weekly` plus `exceptions/`
 - `users/{uid}/sessions/{id}` (has `examId` and `topicId`)
 
+Field names (match Chapter 2): exam `title, subject, examDate (yyyy-MM-dd), notes, status (active|archived), createdAt, updatedAt`; topic `name, note ("What needs attention?"), confidence (low|medium|high), estimatedMinutes (1–6000), examId, completionConfirmed, createdAt, updatedAt`; user `fullName, email, createdAt`.
+
 Rules and data handling:
-- Security rules: a user can access only their own documents (`request.auth.uid == uid`).
+- Security rules live in `firestore.rules` (registered in `firebase.json`). A user can access only their own documents (`request.auth.uid == uid`), and writes are field- and type-checked. Deploy with `firebase deploy --only firestore:rules --project tendra-c950f`.
+- Topic confidence is information only (owner decision, 4 Dec 2026): it never affects scheduling or workload. A topic's subject comes from its parent exam.
 - Plan and recovery writes use one batched write.
 - Exam date is stored as `yyyy-MM-dd`; timestamps are stored as UTC and displayed in local time.
 - Scheduling runs on the device. No Cloud Functions (stay on the free Spark plan).
 - Offline: rely on Firestore's offline cache. Block exam, availability and plan edits while offline.
 
-## 5. Visual system (from Figma)
+## 5. Visual system — "The Growing Notebook" (approved 8 Dec 2026)
 
-**Colours:**
+The full specification is `docs/design/TENDRA_CLAUDE_CODE_HANDOFF.md` (§3 tokens, §4 components, §5 house rules). Figma: file `LbHOafs55uaXx5HGclDTZ3`, page "Visual Redesign Exploration – Tendra" for the look, page "Screens – Academic MVP" for each screen's content and states. This replaces the earlier pill-button and rounded-card look.
 
-| Token | Hex |
-|---|---|
-| Background (ivory) | `#F7F2E8` |
-| Primary (forest) | `#173F35` |
-| Surface | `#FCF9F3` |
-| Sage | `#7C9A6D` |
-| Sunlight (pale) | `#F4E4B7` |
-| Mint tint | `#F0F4EC` |
-| Warm brown / bark accent | `#8B6250` |
-| Gold leaf accent | `#E9BA52` |
+**Where it lives in code:**
+- Colours and accents: `lib/ui/core/themes/tendra_colors.dart`. Spacing, radius and sizes: `tendra_tokens.dart`. Type styles and the Material theme: `tendra_theme.dart`. Never hard-code a hex value, size or font in a screen.
+- Shared components: `lib/ui/core/ui/` (`TendraStatusMark` / `TendraStatusLabel`, `SessionRow`, `DateDay`, `WeekDayRow`, `LoadSegment`, `PrepBranch`, `ExamCountdown`, `PipNiche`, `TendraIcon`, the three buttons) and `lib/ui/shell/widgets/tendra_bottom_nav.dart`.
+- SVGs exported from Figma: `assets/pip/`, `assets/status/`, `assets/icons/`.
+- Every component with sample data: the debug-only gallery at `/dev/components` (Profile → "Component gallery (debug)").
 
-**Typography and components:**
-- Headings: serif (DM Serif Display), with italic brown emphasis words. Interface text: sans (Manrope).
-- Small uppercase letter-spaced "eyebrow" labels above titles.
-- Rounded cards and full-width dark pill buttons.
+**Each colour has one job:**
 
-**Rules:**
-- Do not redesign or substitute generic dashboard UI.
-- For screens without a Figma reference, propose a design in this visual system and get approval first.
+| Token | Hex | Job |
+|---|---|---|
+| Paper (`ivory`) | `#F7F2E8` | page |
+| Surface | `#FCF9F3` | nav bar, previews |
+| Mint | `#E9EFE4` | Pip window, up-next panel |
+| Forest | `#173F35` | ink, primary button |
+| Sage | `#7C9A6D` | growth only: done, studied minutes, leaves |
+| Sunlight | `#E9BA52` | "today" or "needs you", at most once per screen |
+| Bark | `#8B6250` | ground line, moved, interrupted |
+| Muted text | `#5F6A62` | captions |
 
-**Missing designs:** login, forgot password, Google Sign-In, archive/restore/delete exam, exam time, availability exceptions, schedule-impact review, plan scope selection, "can't fit" warning, missed/partial/completed confirmation, recovery proposal with original vs. proposed dates and reject, timer paused/interrupted, mark-topic-complete, multi-exam views, and empty/loading/error/offline/sync states.
+Accent options (buttons and progress fills only; never status, scheduling or data): Forest (default), Lake `#1F4E5F`, Plum `#4A3352`, Clay `#7A4A2E`.
+
+**Type:** DM Serif Display for numerals and headings, Manrope for interface text. The smallest text is 12.5 px.
+
+**House rules:**
+- Lists sit on the page with hairlines. Boxes are only for things the student acts on.
+- Write sentences, not dot-joined fragments.
+- One primary button per screen. Buttons have a 14 px radius; they are not pills.
+- Status is always a mark plus words. Colour never carries meaning alone.
+- Pip appears only inside a `PipNiche`, at most once per screen, never in lists, the nav or charts. Pip lines state only facts from the plan: no praise, streaks or invented stats (D3).
+- Touch targets are at least 44 px. Support system text scaling.
+- No gradients, glassmorphism, heavy shadows or decorative leaves or blobs.
+- Do not start another redesign pass. For a screen or state with no design, propose one in this system and get approval first (H13).
+
+**Decisions approved 8 Dec 2026:** D1 Quick Create is a square button in the centre of the nav (owner changed this from the right end on 8 Dec 2026). D2 week tracks are scaled to each day's own available time. D3 Pip states facts only. D4 partly earned leaves stay hidden until the leaf remainder rule is decided.
+
+**Still open (flag, don't invent):** O-4, O-5, O-6, O-9, O-10; the leaf remainder rule; move-session behaviour; auto-archive; notification scope; how `missed` and `superseded` sessions (M20) and interrupted sessions in the week track are shown, since the Figma status set has no mark for them.
+
+**Designs missing from the older Figma exports** (check the "Screens – Academic MVP" page first; many now have a spec frame): login, forgot password, Google Sign-In, archive/restore/delete exam, exam time, availability exceptions, schedule-impact review, plan scope selection, "can't fit" warning, missed/partial/completed confirmation, recovery proposal with original vs. proposed dates and reject, timer paused/interrupted, mark-topic-complete, multi-exam views, and empty/loading/error/offline/sync states.
 
 **Design-vs-decision conflicts to resolve:**
 - "% ready" wording vs. PD-006.
@@ -187,4 +209,14 @@ When the owner confirms or changes an item, update this table (Status: Approved)
 - 23 Nov 2026: audit done.
 - 24 Nov 2026: owner approved H1–H13; chose MVVM (Riverpod Notifiers as ViewModels), a fresh project in `tendra_app`, a private GitHub repo, and main + develop + feature/* branching.
 - Day 1 (`feature/01-foundation`): MVVM folder structure, theme tokens, bundled fonts, shared widgets, bottom-nav shell, router, quick-create sheet, HomeViewModel + tests, smoke tests, BRANCHING.md.
-- **Next task:** Day 2 — `feature/02-auth`: Firebase project + authentication.
+- 4 Dec 2026: Phase 1 audit. Owner priorities: (1) the professor's lab activity — Study Topic CRUD with Cloud Firestore — then (2) Figma UI accuracy, (3) full auth, (4) remaining MVP.
+- 4 Dec 2026 (`feature/02-auth`): Firebase setup committed. Minimal email/password sign-up/sign-in/sign-out with a router guard; minimal exam create + list (S12, S14; Plan tab shows the exam list until the S10 hub exists); Study Topic CRUD (S15 list, S16 form) under `users/{uid}/exams/{examId}/topics`; `firestore.rules`; fake-repository tests.
+- Left out on purpose for now: onboarding (S02–S04), forgot password, Google Sign-In, School level and Target grade fields, exam time, exam edit/archive/delete.
+- 8 Dec 2026 (`feature/05-notebook-foundation`): owner approved the Growing Notebook handoff, D1–D4 and `flutter_svg`. Feature Group 1 (foundation) built: tokens, type styles, the three buttons, the new bottom nav, the shared components, Pip and status SVGs, the debug component gallery, and widget tests. Existing auth, exam and topic screens keep their old layout until their own group; they already pick up the new colours and button shape.
+- Still not done from before: `firestore.rules` has not been confirmed as deployed, and topic CRUD has not been checked on a phone.
+- 8 Dec 2026: component gallery checked on the owner's phone (TECNO POVA 7 Ultra 5G, Android 16, 388 dp wide, system text at 1.0×). Fonts, SVGs, the nav, the saving spinner and the Quick Create sheet all work; no Flutter errors in the log. Larger system text was not checked on the phone (widget tests cover 2×).
+- 8 Dec 2026 (`feature/06-auth-onboarding`): owner approved the Feature Group 2 plan and its seven decisions. Built: Welcome (AUTH-01), three onboarding pages (AUTH-02a–c, shown each time "Create account" is tapped; nothing is stored), Sign in (AUTH-04/05/10), Sign up (AUTH-08/09), Forgot password and "Check your email" (AUTH-06/07), the shared `AuthPage` layout, the new text-field look, the "spinner plus words" button state, and Figma error wording in `authExceptionFor`.
+  - Decisions: name limit stays 80; "School level" left out (O-5 open); offline banner deferred to Group 11; Welcome uses the large Pip niche; no `shared_preferences`.
+  - Google Sign-In is coded but switched off by `FeatureFlags.googleSignIn` (`lib/utils/feature_flags.dart`). Turn it on only after the owner enables the Google provider in Firebase, adds the debug SHA-1 and replaces `android/app/google-services.json`. The "G" mark is a placeholder; Google's official asset is needed before a public release.
+  - No Firestore field or security-rules change.
+- **Next task:** owner's OK on Feature Group 2, then the plan for Feature Group 3 (Home, including SYS-01 startup and HOME-02 first-time Home).
