@@ -23,6 +23,25 @@ abstract final class TendraMotion {
   /// How things arrive: quick at first, then settling gently.
   static const Curve enter = Curves.easeOutCubic;
 
+  // The four everyday durations (handoff §4).
+
+  /// A press or a toggle.
+  static const press = Duration(milliseconds: 120);
+
+  /// A fade or a small change, such as switching tabs.
+  static const fade = Duration(milliseconds: 200);
+
+  /// A screen arriving.
+  static const screen = Duration(milliseconds: 300);
+
+  /// A leaf growing, or anything that pops into place.
+  static const leaf = Duration(milliseconds: 450);
+
+  /// A playful arrival: a small overshoot, then it settles (owner request,
+  /// 10 Dec 2026: "animations like in Duolingo"). Used for things that pop
+  /// in or bounce back, never for whole screens.
+  static const Curve pop = Curves.easeOutBack;
+
   /// True when the phone asks for less motion.
   static bool reduced(BuildContext context) =>
       MediaQuery.disableAnimationsOf(context);
@@ -76,4 +95,19 @@ Widget tendraPageTransition(
       child: SlideTransition(position: rise, child: child),
     ),
   );
+}
+
+/// Uses [tendraPageTransition] for every screen pushed inside the app, so
+/// all screens arrive the same way (set in the app theme).
+class TendraPageTransitionsBuilder extends PageTransitionsBuilder {
+  const TendraPageTransitionsBuilder();
+
+  @override
+  Widget buildTransitions<T>(
+    PageRoute<T> route,
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    Widget child,
+  ) => tendraPageTransition(context, animation, secondaryAnimation, child);
 }

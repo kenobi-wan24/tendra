@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 
 import 'package:tendra/ui/core/themes/tendra_colors.dart';
+import 'package:tendra/ui/core/themes/tendra_motion.dart';
 import 'package:tendra/ui/core/themes/tendra_theme.dart';
 import 'package:tendra/ui/core/themes/tendra_tokens.dart';
 import 'package:tendra/ui/core/ui/tendra_icon.dart';
+import 'package:tendra/ui/core/ui/tendra_squish.dart';
 
 /// One destination in the bottom navigation bar.
 class TendraNavItem {
@@ -96,6 +98,7 @@ class _NavTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = selected ? TendraColors.forest : TendraColors.muted;
+    final reduced = TendraMotion.reduced(context);
     return Semantics(
       button: true,
       selected: selected,
@@ -108,16 +111,30 @@ class _NavTab extends StatelessWidget {
           children: [
             // The sunlight dot. It keeps its space when hidden so the icons
             // of all four tabs stay level.
-            Container(
-              width: 6,
-              height: 6,
-              decoration: BoxDecoration(
-                color: selected ? TendraColors.sunlight : Colors.transparent,
-                shape: BoxShape.circle,
+            AnimatedScale(
+              scale: selected ? 1 : 0,
+              duration: reduced ? Duration.zero : TendraMotion.leaf,
+              curve: TendraMotion.pop,
+              child: Container(
+                width: 6,
+                height: 6,
+                decoration: const BoxDecoration(
+                  color: TendraColors.sunlight,
+                  shape: BoxShape.circle,
+                ),
               ),
             ),
             const SizedBox(height: 3),
-            TendraIcon(item.iconAsset, color: color),
+            // The icon pops when its tab is chosen.
+            TweenAnimationBuilder<double>(
+              key: ValueKey(selected),
+              tween: Tween(begin: selected && !reduced ? 0.7 : 1, end: 1),
+              duration: TendraMotion.leaf,
+              curve: TendraMotion.pop,
+              builder: (context, scale, child) =>
+                  Transform.scale(scale: scale, child: child),
+              child: TendraIcon(item.iconAsset, color: color),
+            ),
             const SizedBox(height: 3),
             ExcludeSemantics(
               child: Text(
@@ -150,20 +167,23 @@ class _CreateButton extends StatelessWidget {
     // The tooltip also gives screen readers the name "Create".
     return Tooltip(
       message: 'Create',
-      child: Material(
-        color: Theme.of(context).colorScheme.primary,
-        shape: shape,
-        child: InkWell(
-          customBorder: shape,
-          onTap: onTap,
-          child: const SizedBox(
-            width: 56,
-            height: 56,
-            child: Center(
-              child: TendraIcon(
-                TendraIcons.plus,
-                color: TendraColors.onDark,
-                size: 26,
+      child: TendraSquish(
+        pressedScale: 0.9,
+        child: Material(
+          color: Theme.of(context).colorScheme.primary,
+          shape: shape,
+          child: InkWell(
+            customBorder: shape,
+            onTap: onTap,
+            child: const SizedBox(
+              width: 56,
+              height: 56,
+              child: Center(
+                child: TendraIcon(
+                  TendraIcons.plus,
+                  color: TendraColors.onDark,
+                  size: 26,
+                ),
               ),
             ),
           ),

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:tendra/ui/core/themes/tendra_colors.dart';
 import 'package:tendra/ui/core/themes/tendra_theme.dart';
 import 'package:tendra/ui/core/themes/tendra_tokens.dart';
+import 'package:tendra/ui/core/ui/tendra_squish.dart';
 
 // Tendra's three buttons (Figma: "Tendra 2 / Button").
 //
@@ -98,7 +99,13 @@ class TendraPrimaryButton extends StatelessWidget {
             ),
     );
 
-    return expand ? SizedBox(width: double.infinity, child: button) : button;
+    final squished = TendraSquish(
+      enabled: onPressed != null && !isLoading,
+      child: button,
+    );
+    return expand
+        ? SizedBox(width: double.infinity, child: squished)
+        : squished;
   }
 }
 
@@ -134,7 +141,10 @@ class TendraSecondaryButton extends StatelessWidget {
       child: Text(label, textAlign: TextAlign.center),
     );
 
-    return expand ? SizedBox(width: double.infinity, child: button) : button;
+    final squished = TendraSquish(enabled: onPressed != null, child: button);
+    return expand
+        ? SizedBox(width: double.infinity, child: squished)
+        : squished;
   }
 }
 

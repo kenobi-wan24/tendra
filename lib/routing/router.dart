@@ -25,6 +25,7 @@ import 'package:tendra/ui/progress/widgets/progress_screen.dart';
 import 'package:tendra/ui/recovery/widgets/recovery_screen.dart';
 import 'package:tendra/ui/session/widgets/focus_session_screen.dart';
 import 'package:tendra/ui/shell/widgets/app_shell.dart';
+import 'package:tendra/ui/shell/widgets/tab_fade_container.dart';
 import 'package:tendra/ui/topics/widgets/topic_form_screen.dart';
 import 'package:tendra/ui/topics/widgets/topics_screen.dart';
 
@@ -91,9 +92,15 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
 
       // One branch per bottom-nav tab. The order must match AppShell's tabs.
-      StatefulShellRoute.indexedStack(
+      StatefulShellRoute(
         builder: (context, state, navigationShell) =>
             AppShell(navigationShell: navigationShell),
+        // Switching tabs: the new tab fades in (TabFadeContainer).
+        navigatorContainerBuilder: (context, navigationShell, children) =>
+            TabFadeContainer(
+              currentIndex: navigationShell.currentIndex,
+              children: children,
+            ),
         branches: [
           StatefulShellBranch(
             routes: [

@@ -5,7 +5,6 @@ import 'package:tendra/ui/core/themes/tendra_colors.dart';
 import 'package:tendra/ui/core/themes/tendra_motion.dart';
 import 'package:tendra/ui/core/themes/tendra_theme.dart';
 import 'package:tendra/ui/core/themes/tendra_tokens.dart';
-import 'package:tendra/ui/core/ui/screen_header.dart';
 import 'package:tendra/ui/core/ui/tendra_reveal.dart';
 import 'package:tendra/ui/core/ui/tendra_wordmark.dart';
 import 'package:tendra/ui/home/view_models/home_view_model.dart';
@@ -15,7 +14,6 @@ import 'package:tendra/ui/home/widgets/home_today.dart';
 import 'package:tendra/ui/home/widgets/home_week.dart';
 import 'package:tendra/ui/recovery/widgets/recovery_home_entry.dart';
 import 'package:tendra/ui/session/widgets/confirm_passed_widgets.dart';
-import 'package:tendra/utils/not_ready.dart';
 
 /// Home tab View (HOME-02, first-time Home: no study plan yet).
 ///
@@ -88,16 +86,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
               animation: _entrance,
               end: 0.3,
               offset: const Offset(0, -6),
-              child: Row(
-                children: [
-                  const TendraWordmark(),
-                  const Spacer(),
-                  CircleIconButton(
-                    icon: Icons.notifications_none,
-                    tooltip: 'Notifications',
-                    onPressed: () => showNotReadyYet(context, 'Notifications'),
-                  ),
-                ],
+              // Notifications are not in the MVP, so there is no bell
+              // (owner decision, 10 Dec 2026).
+              child: const Align(
+                alignment: Alignment.centerLeft,
+                child: TendraWordmark(),
               ),
             ),
             const SizedBox(height: TendraSpace.s24),

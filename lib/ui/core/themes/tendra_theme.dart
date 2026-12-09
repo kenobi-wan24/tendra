@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:tendra/ui/core/themes/tendra_colors.dart';
+import 'package:tendra/ui/core/themes/tendra_motion.dart';
 import 'package:tendra/ui/core/themes/tendra_tokens.dart';
 
 /// Font family names. They must match the `family:` entries in pubspec.yaml.
@@ -184,6 +185,18 @@ ThemeData buildTendraTheme({TendraAccent accent = TendraAccent.forest}) {
   const inputRadius = BorderRadius.all(Radius.circular(TendraRadius.input));
 
   return base.copyWith(
+    // Every pushed screen fades through and rises a little, like the
+    // signed-out screens (TendraMotion).
+    pageTransitionsTheme: const PageTransitionsTheme(
+      builders: {
+        TargetPlatform.android: TendraPageTransitionsBuilder(),
+        TargetPlatform.iOS: TendraPageTransitionsBuilder(),
+        TargetPlatform.fuchsia: TendraPageTransitionsBuilder(),
+        TargetPlatform.linux: TendraPageTransitionsBuilder(),
+        TargetPlatform.macOS: TendraPageTransitionsBuilder(),
+        TargetPlatform.windows: TendraPageTransitionsBuilder(),
+      },
+    ),
     textTheme: base.textTheme
         .apply(bodyColor: TendraColors.body, displayColor: TendraColors.ink)
         .copyWith(
