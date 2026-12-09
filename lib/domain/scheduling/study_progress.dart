@@ -60,6 +60,44 @@ abstract final class StudyProgress {
     return (total: total, today: grewToday);
   }
 
+  /// Leaves for one topic, and how many grew today (same rule as
+  /// [leavesForExam]).
+  static ({int total, int today}) leavesForTopic(
+    Iterable<StudySession> sessions,
+    String topicId,
+    DateTime now,
+  ) {
+    final today = DateKey.dateOnly(now);
+    var total = 0;
+    var grewToday = 0;
+    for (final session in _distinct(sessions)) {
+      if (session.topicId != topicId || !growsLeaf(session)) continue;
+      total++;
+      if (DateKey.dateOnly(_leafDay(session)) == today) grewToday++;
+    }
+    return (total: total, today: grewToday);
+  }
+
+  /// Leaves that grew from [from] to [to] (calendar days, both included).
+  static int leavesBetween(
+    Iterable<StudySession> sessions,
+    DateTime from,
+    DateTime to,
+  ) {
+    final first = DateKey.dateOnly(from);
+    final last = DateKey.dateOnly(to);
+    return _distinct(sessions).where((session) {
+      if (!growsLeaf(session)) return false;
+      final day = DateKey.dateOnly(_leafDay(session));
+      return !day.isBefore(first) && !day.isAfter(last);
+    }).length;
+  }
+
+  /// The day a leaf grew: when the session was finished or confirmed,
+  /// else its planned day.
+  static DateTime _leafDay(StudySession session) =>
+      session.endedAt ?? session.confirmedAt ?? session.plannedStart;
+
   /// One entry per session id (the last one wins), so a session counted
   /// twice, for example after a retry or a sync, never counts twice.
   static Iterable<StudySession> _distinct(Iterable<StudySession> sessions) =>
@@ -70,5 +108,29 @@ abstract final class StudyProgress {
   static int remainingMinutes(int estimatedMinutes, int creditedMinutes) {
     final left = estimatedMinutes - creditedMinutes;
     return left < 0 ? 0 : left;
+  }
+
+  /// "X% prepared" (H9, approved 9 Dec 2026): credited focused minutes
+  /// divided by estimated minutes, rounded down and never above 100. Null
+  /// when nothing is estimated. It is progress through the planned study
+  /// time, NOT a mastery score.
+  static int? preparedPercent(int creditedMinutes, int estimatedMinutes) {
+    if (estimatedMinutes <= 0) return null;
+    final ratio = (creditedMinutes / estimatedMinutes).clamp(0.0, 1.0);
+    return (ratio * 100).floor();
+  }
+
+  /// Credited minutes for each calendar day, keyed by the date (time
+  /// removed). A session counts on the day it was started, or on its
+  /// planned day when it was confirmed without the timer.
+  static Map<DateTime, int> creditedByDay(Iterable<StudySession> sessions) {
+    final totals = <DateTime, int>{};
+    for (final session in _distinct(sessions)) {
+      final minutes = session.creditedMinutes;
+      if (minutes <= 0) continue;
+      final day = DateKey.dateOnly(session.startedAt ?? session.plannedStart);
+      totals[day] = (totals[day] ?? 0) + minutes;
+    }
+    return totals;
   }
 }

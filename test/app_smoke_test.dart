@@ -71,7 +71,8 @@ void main() {
 
     await tester.tap(find.text('Progress'));
     await tester.pumpAndSettle();
-    expect(find.text('Your progress'), findsOneWidget);
+    expect(find.text('Overview'), findsOneWidget);
+    expect(find.text('History'), findsOneWidget);
 
     await tester.tap(find.text('Profile'));
     await tester.pumpAndSettle();
