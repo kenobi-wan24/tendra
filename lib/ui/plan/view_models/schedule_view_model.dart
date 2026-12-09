@@ -132,6 +132,11 @@ class ScheduleData {
       status: TendraStatus.needsConfirmation,
       text: 'Time passed. Confirm what happened.',
     ),
+    // O-2: a session made by an accepted recovery says it was moved.
+    SessionStatus.planned when session.isRecovered => (
+      status: TendraStatus.moved,
+      text: 'Moved to a new time',
+    ),
     SessionStatus.planned => (status: TendraStatus.planned, text: 'Planned'),
     SessionStatus.inProgress => (
       status: TendraStatus.planned,

@@ -37,6 +37,9 @@ abstract final class Routes {
   /// The focus timer for one session (M8).
   static String focusSession(String sessionId) => '/session/$sessionId';
 
+  /// Find new times for missed or partly done sessions (M19, M24).
+  static const recovery = '/recovery';
+
   static String examTopics(String examId) => '/exams/$examId/topics';
   static String newTopic(String examId) => '/exams/$examId/topics/new';
   static String editTopic(String examId, String topicId) =>

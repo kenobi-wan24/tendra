@@ -3,9 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tendra/data/repositories/availability_repository.dart';
 import 'package:tendra/data/repositories/exam_repository.dart';
 import 'package:tendra/data/repositories/firestore_write.dart';
+import 'package:tendra/data/repositories/recovery_repository.dart';
 import 'package:tendra/data/repositories/session_repository.dart';
 import 'package:tendra/data/repositories/topic_repository.dart';
 import 'package:tendra/domain/models/exam.dart';
+import 'package:tendra/domain/models/recovery_proposal.dart';
 import 'package:tendra/domain/models/study_session.dart';
 import 'package:tendra/domain/scheduling/plan_generator.dart';
 import 'package:tendra/domain/scheduling/study_progress.dart';
@@ -121,6 +123,13 @@ class GeneratePlanViewModel extends Notifier<GeneratePlanState> {
             scope: proposal.scope,
             sessions: proposal.result.sessions,
             replacedSessionIds: [for (final s in proposal.replaced) s.id],
+            // O-3: a new plan replaces any recovery still waiting for review.
+            pendingRecoveryIds: [
+              for (final r
+                  in ref.read(recoveryProposalsProvider).value ??
+                      const <RecoveryProposal>[])
+                if (r.status == RecoveryStatus.pending) r.id,
+            ],
           );
       if (ref.mounted) state = state.copyWith(isWorking: false);
       return outcome;

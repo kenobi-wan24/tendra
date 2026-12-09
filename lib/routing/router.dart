@@ -22,6 +22,7 @@ import 'package:tendra/ui/plan/widgets/generate_plan_screen.dart';
 import 'package:tendra/ui/plan/widgets/plan_screen.dart';
 import 'package:tendra/ui/profile/widgets/profile_screen.dart';
 import 'package:tendra/ui/progress/widgets/progress_screen.dart';
+import 'package:tendra/ui/recovery/widgets/recovery_screen.dart';
 import 'package:tendra/ui/session/widgets/focus_session_screen.dart';
 import 'package:tendra/ui/shell/widgets/app_shell.dart';
 import 'package:tendra/ui/topics/widgets/topic_form_screen.dart';
@@ -147,6 +148,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         parentNavigatorKey: _rootNavigatorKey,
         builder: (context, state) =>
             FocusSessionScreen(sessionId: state.pathParameters['sessionId']!),
+      ),
+      GoRoute(
+        path: Routes.recovery,
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) => const RecoveryScreen(),
       ),
       GoRoute(
         path: Routes.exams,
