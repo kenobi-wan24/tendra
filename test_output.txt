@@ -1,5 +1,5 @@
 00:00 +0: loading C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart
-00:00 +0: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/data/auth_messages_test.dart: authExceptionFor never says whether the email or the password was wrong
+00:00 +0: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/domain/models/availability_test.dart: TimeWindow length and overlap
 00:00 +1: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
 00:00 +2: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
 00:00 +3: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
@@ -21,395 +21,1667 @@
 00:00 +19: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
 00:00 +20: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
 00:00 +21: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
-00:01 +22: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
-00:01 +23: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
-00:01 +24: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
-00:01 +25: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
-00:03 +26: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
-00:03 +27: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
-00:03 +28: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
-00:03 +29: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
-00:03 +30: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
-00:03 +31: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
-00:03 +32: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
-00:03 +33: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
-00:03 +34: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
-00:03 +35: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
-00:03 +36: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
-00:05 +37: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signing in opens Home with the student's name
-00:05 +38: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signing in opens Home with the student's name
-00:05 +39: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signing in opens Home with the student's name
-00:05 +40: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signing in opens Home with the student's name
-00:05 +41: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signing in opens Home with the student's name
-00:05 +42: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signing in opens Home with the student's name
-00:05 +43: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signing in opens Home with the student's name
-00:09 +44: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/domain/scheduling/plan_generator_test.dart: splitting a topic into sessions (M18) 30-minute sessions, with short remainders handled
-00:09 +45: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/domain/scheduling/recovery_planner_test.dart: unfinished minutes (M19) missed: the full planned length
-00:09 +46: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signed-in Home greets by first name and shows the next exam
-00:09 +47: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signed-in Home greets by first name and shows the next exam
-00:09 +48: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signed-in Home greets by first name and shows the next exam
-00:09 +49: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signed-in Home greets by first name and shows the next exam
-00:09 +50: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signed-in Home greets by first name and shows the next exam
-00:09 +51: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signed-in Home greets by first name and shows the next exam
-00:09 +52: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signed-in Home greets by first name and shows the next exam
-00:09 +53: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signed-in Home greets by first name and shows the next exam
-00:09 +54: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signed-in Home greets by first name and shows the next exam
-00:09 +55: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signed-in Home greets by first name and shows the next exam
-00:09 +56: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signed-in Home greets by first name and shows the next exam
-00:09 +57: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signed-in Home greets by first name and shows the next exam
-00:09 +58: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signed-in Home greets by first name and shows the next exam
-00:09 +59: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signed-in Home greets by first name and shows the next exam
-00:09 +60: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signed-in Home greets by first name and shows the next exam
-00:09 +61: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signed-in Home greets by first name and shows the next exam
-00:09 +62: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signed-in Home greets by first name and shows the next exam
-00:09 +63: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signed-in Home greets by first name and shows the next exam
-00:09 +64: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signed-in Home greets by first name and shows the next exam
-00:09 +65: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signed-in Home greets by first name and shows the next exam
-00:09 +66: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signed-in Home greets by first name and shows the next exam
-00:09 +67: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signed-in Home greets by first name and shows the next exam
-00:09 +68: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signed-in Home greets by first name and shows the next exam
-00:09 +69: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signed-in Home greets by first name and shows the next exam
-00:09 +70: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signed-in Home greets by first name and shows the next exam
-00:09 +71: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signed-in Home greets by first name and shows the next exam
-00:09 +72: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signed-in Home greets by first name and shows the next exam
-00:10 +73: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signed-in Home greets by first name and shows the next exam
-00:10 +74: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signed-in Home greets by first name and shows the next exam
-00:10 +75: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signed-in Home greets by first name and shows the next exam
-00:10 +76: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: bottom navigation switches between the four tabs
-00:13 +77: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signing out returns to Welcome
-00:14 +78: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signing out returns to Welcome
-00:14 +79: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signing out returns to Welcome
-00:14 +80: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signing out returns to Welcome
-00:14 +81: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signing out returns to Welcome
-00:14 +82: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signing out returns to Welcome
-00:14 +83: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signing out returns to Welcome
-00:14 +84: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signing out returns to Welcome
-00:14 +85: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: Create opens the quick-create sheet
-00:16 +86: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: Create opens the quick-create sheet
-00:16 +87: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: Create opens the quick-create sheet
-00:16 +88: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: Create opens the quick-create sheet
-00:16 +89: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: Create opens the quick-create sheet
-00:16 +90: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: Create opens the quick-create sheet
-00:16 +91: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: Create opens the quick-create sheet
-00:16 +92: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: Create opens the quick-create sheet
-00:16 +93: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: Create opens the quick-create sheet
-00:16 +94: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: Create opens the quick-create sheet
-00:16 +95: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: Create opens the quick-create sheet
-00:16 +96: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: Create opens the quick-create sheet
-00:16 +97: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: Create opens the quick-create sheet
-00:16 +98: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: Create opens the quick-create sheet
-00:16 +99: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: Create opens the quick-create sheet
-00:16 +100: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: Create opens the quick-create sheet
-00:16 +101: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: Create opens the quick-create sheet
-00:16 +102: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: Create opens the quick-create sheet
-00:16 +103: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: Create opens the quick-create sheet
-00:16 +104: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: Create opens the quick-create sheet
-00:16 +105: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: Create opens the quick-create sheet
+00:00 +22: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:00 +23: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:00 +24: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:00 +25: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:01 +26: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:01 +27: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:01 +28: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:01 +29: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:01 +30: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:01 +31: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:01 +32: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:01 +33: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:01 +34: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:01 +35: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:01 +36: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:01 +37: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:01 +38: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:01 +39: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:01 +40: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:01 +41: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:01 +42: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:02 +43: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:02 +44: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:02 +45: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:02 +46: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:02 +47: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:02 +48: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:02 +49: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:02 +50: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:02 +51: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:02 +52: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:02 +53: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:02 +54: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:02 +55: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:03 +56: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:03 +57: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:03 +58: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:03 +59: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:03 +60: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:03 +61: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:03 +62: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:03 +63: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:03 +64: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:03 +65: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:03 +66: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:03 +67: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:03 +68: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:03 +69: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:03 +70: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:03 +71: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:03 +72: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:03 +73: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:04 +74: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:04 +75: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/domain/scheduling/study_progress_test.dart: leaves (M23: one completed session of 15+ minutes = one leaf) a completed 15-minute session grows one leaf
+00:04 +76: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signing in opens Home with the student's name
+00:04 +77: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signing in opens Home with the student's name
+00:04 +78: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signing in opens Home with the student's name
+00:04 +79: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signing in opens Home with the student's name
+00:04 +80: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signing in opens Home with the student's name
+00:04 +81: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signing in opens Home with the student's name
+00:04 +82: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signing in opens Home with the student's name
+00:04 +83: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signing in opens Home with the student's name
+00:04 +84: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signing in opens Home with the student's name
+00:04 +85: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signing in opens Home with the student's name
+00:04 +86: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signing in opens Home with the student's name
+00:04 +87: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signing in opens Home with the student's name
+00:04 +88: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signing in opens Home with the student's name
+00:04 +89: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signing in opens Home with the student's name
+00:04 +90: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signing in opens Home with the student's name
+00:04 +91: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signing in opens Home with the student's name
+00:04 +92: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signing in opens Home with the student's name
+00:04 +93: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signing in opens Home with the student's name
+00:04 +94: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signing in opens Home with the student's name
+00:05 +95: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signing in opens Home with the student's name
+00:05 +96: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signing in opens Home with the student's name
+00:05 +97: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signing in opens Home with the student's name
+00:05 +98: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signing in opens Home with the student's name
+00:05 +99: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signing in opens Home with the student's name
+00:05 +100: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signing in opens Home with the student's name
+00:05 +101: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signing in opens Home with the student's name
+00:09 +102: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signed-in Home greets by first name and shows the next exam
+00:09 +103: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: bottom navigation switches between the four tabs
+00:13 +104: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/forgot_password_test.dart: keeps the email typed on Sign in and sends the link
+00:15 +105: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/forgot_password_test.dart: keeps the email typed on Sign in and sends the link
 00:17 +106: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/forgot_password_test.dart: keeps the email typed on Sign in and sends the link
-00:41 +107: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/sign_in_test.dart: field errors appear on submit, then update while typing
-00:52 +108: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/sign_up_test.dart: shows the password rule before anything is typed
-00:52 +109: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/sign_up_test.dart: shows the password rule before anything is typed
-00:55 +110: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/sign_up_test.dart: shows the password rule before anything is typed
-00:55 +111: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
-00:56 +112: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
-00:56 +113: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
-00:59 +114: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
-01:01 +115: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
-01:01 +116: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
-01:03 +117: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
-01:04 +118: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
-01:05 +119: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
-01:05 +120: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
-01:05 +121: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
-01:06 +122: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
-01:07 +123: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
-01:08 +124: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
-01:08 +125: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
-01:08 +126: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
-01:10 +127: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
-01:10 +128: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
-01:10 +129: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
-01:10 +130: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
-01:11 +131: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
-01:11 +132: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
-01:12 +133: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
-01:12 +134: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
-01:12 +135: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
-01:13 +136: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
-01:13 +137: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
-01:14 +138: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
-01:17 +139: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
-01:17 +140: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
-01:17 +141: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
-01:18 +142: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
-01:18 +143: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
-01:18 +144: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
-01:19 +145: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
-01:19 +146: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/core/plan_components_test.dart: the prep branch draws one segment per topic
-01:19 +147: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/core/plan_components_test.dart: the prep branch draws one segment per topic
-01:20 +148: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/core/plan_components_test.dart: the prep branch draws one segment per topic
-01:21 +149: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: starts empty, with nothing to save
-01:21 +150: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: starts empty, with nothing to save
-01:21 +151: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/core/status_and_session_row_test.dart: a status label shows the mark and the words together
-01:21 +152: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/core/status_and_session_row_test.dart: a status label shows the mark and the words together
-01:22 +153: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/core/status_and_session_row_test.dart: a status label shows the mark and the words together
-01:22 +154: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/core/status_and_session_row_test.dart: a status label shows the mark and the words together
-01:22 +155: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/core/status_and_session_row_test.dart: a status label shows the mark and the words together
-01:22 +156: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/core/status_and_session_row_test.dart: a status label shows the mark and the words together
-01:23 +157: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/core/status_and_session_row_test.dart: a status label shows the mark and the words together
-01:23 +158: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/core/status_and_session_row_test.dart: a status label shows the mark and the words together
-01:23 +159: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/core/status_and_session_row_test.dart: a status label shows the mark and the words together
+00:22 +107: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/forgot_password_test.dart: keeps the email typed on Sign in and sends the link
+00:23 +108: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/forgot_password_test.dart: keeps the email typed on Sign in and sends the link
+00:23 +109: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/sign_up_test.dart: shows the password rule before anything is typed
+══╡ EXCEPTION CAUGHT BY RENDERING LIBRARY ╞═════════════════════════════════════════════════════════
+The following assertion was thrown during layout:
+A RenderFlex overflowed by 29 pixels on the bottom.
+
+The overflowing RenderFlex has an orientation of Axis.vertical.
+The edge of the RenderFlex that is overflowing has been marked in the rendering with a yellow and
+black striped pattern. This is usually caused by the contents being too big for the RenderFlex.
+Consider applying a flex factor (e.g. using an Expanded widget) to force the children of the
+RenderFlex to fit within the available space instead of being sized to their natural size.
+This is considered an error condition because it indicates that there is content that cannot be
+seen. If the content is legitimately bigger than the available space, consider clipping it with a
+ClipRect widget before putting it in the flex, or using a scrollable container rather than a Flex,
+like a ListView.
+The specific RenderFlex in question is: RenderFlex#53371 DISPOSED OVERFLOWING:
+  creator: MultiChildRenderObjectElement#ede31(DEFUNCT) ←
+    SingleChildRenderObjectElement#77881(DEFUNCT) ← SingleChildRenderObjectElement#05317(DEFUNCT) ←
+    StatefulElement#17345(DEFUNCT) ← ParentDataElement<FlexParentData>#0e3d5(DEFUNCT) ←
+    MultiChildRenderObjectElement#8c0c0(DEFUNCT) ← StatefulElement#00d97(DEFUNCT) ←
+    SingleChildRenderObjectElement#da9f3(DEFUNCT) ← SingleChildRenderObjectElement#c60d7(DEFUNCT) ←
+    SingleChildRenderObjectElement#35adf(DEFUNCT) ← StatelessElement#5fadb(DEFUNCT) ←
+    StatefulElement#6da73(DEFUNCT) ← ⋯
+  parentData: <none> (can use size)
+  constraints: BoxConstraints(w=112.0, 0.0<=h<=220.0)
+  size: Size(112.0, 220.0)
+  direction: vertical
+  mainAxisAlignment: start
+  mainAxisSize: min
+  crossAxisAlignment: start
+  textDirection: ltr
+  verticalDirection: down
+  spacing: 0.0
+◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:24 +109 -1: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/welcome_onboarding_test.dart: "Get started" walks through three pages, then Sign up
+00:24 +109 -1: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/sign_up_test.dart: shows the password rule before anything is typed [E]
+  Test failed. See exception logs above.
+  The test description was: shows the password rule before anything is typed
+  
+══╡ EXCEPTION CAUGHT BY WIDGET INSPECTOR ╞══════════════════════════════════════════════════════════
+The following assertion was thrown:
+Looking up a deactivated widget's ancestor is unsafe.
+At this point the state of the widget's element tree is no longer stable.
+To safely refer to a widget's ancestor in its dispose() method, save a reference to the ancestor by
+calling dependOnInheritedWidgetOfExactType() in the widget's didChangeDependencies() method.
+
+When the exception was thrown, this was the stack:
+#0      Element._debugCheckStateIsActiveForAncestorLookup.<anonymous closure> (package:flutter/src/widgets/framework.dart:5062:9)
+#1      Element._debugCheckStateIsActiveForAncestorLookup (package:flutter/src/widgets/framework.dart:5076:6)
+#2      Element.visitAncestorElements (package:flutter/src/widgets/framework.dart:5187:12)
+#3      _describeRelevantUserCode (package:flutter/src/widgets/widget_inspector.dart:4342:13)
+#4      _parseDiagnosticsNode (package:flutter/src/widgets/widget_inspector.dart:4261:12)
+#5      debugTransformDebugCreator (package:flutter/src/widgets/widget_inspector.dart:4240:21)
+#6      _FlutterErrorDetailsNode.builder (package:flutter/src/foundation/assertions.dart:1300:31)
+#7      DiagnosticableNode.getProperties (package:flutter/src/foundation/diagnostics.dart:2943:68)
+#8      TextTreeRenderer._debugRender (package:flutter/src/foundation/diagnostics.dart:1270:63)
+#9      TextTreeRenderer.render (package:flutter/src/foundation/diagnostics.dart:1137:14)
+#10     FlutterError.dumpErrorToConsole (package:flutter/src/foundation/assertions.dart:1030:13)
+#11     _defaultTestExceptionReporter (package:flutter_test/src/test_exception_reporter.dart:29:16)
+#12     TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1714:28)
+<asynchronous suspension>
+(elided 8 frames from dart:async and package:stack_trace)
+
+This exception was caught while trying to describe the user-relevant code of another error.
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY WIDGET INSPECTOR ╞══════════════════════════════════════════════════════════
+The following assertion was thrown:
+Looking up a deactivated widget's ancestor is unsafe.
+At this point the state of the widget's element tree is no longer stable.
+To safely refer to a widget's ancestor in its dispose() method, save a reference to the ancestor by
+calling dependOnInheritedWidgetOfExactType() in the widget's didChangeDependencies() method.
+
+When the exception was thrown, this was the stack:
+#0      Element._debugCheckStateIsActiveForAncestorLookup.<anonymous closure> (package:flutter/src/widgets/framework.dart:5062:9)
+#1      Element._debugCheckStateIsActiveForAncestorLookup (package:flutter/src/widgets/framework.dart:5076:6)
+#2      Element.visitAncestorElements (package:flutter/src/widgets/framework.dart:5187:12)
+#3      _describeRelevantUserCode (package:flutter/src/widgets/widget_inspector.dart:4342:13)
+#4      _parseDiagnosticsNode (package:flutter/src/widgets/widget_inspector.dart:4261:12)
+#5      debugTransformDebugCreator (package:flutter/src/widgets/widget_inspector.dart:4240:21)
+#6      _FlutterErrorDetailsNode.builder (package:flutter/src/foundation/assertions.dart:1300:31)
+#7      DiagnosticableNode.emptyBodyDescription (package:flutter/src/foundation/diagnostics.dart:2939:45)
+#8      TextTreeRenderer._debugRender (package:flutter/src/foundation/diagnostics.dart:1307:14)
+#9      TextTreeRenderer.render (package:flutter/src/foundation/diagnostics.dart:1137:14)
+#10     FlutterError.dumpErrorToConsole (package:flutter/src/foundation/assertions.dart:1030:13)
+#11     _defaultTestExceptionReporter (package:flutter_test/src/test_exception_reporter.dart:29:16)
+#12     TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1714:28)
+<asynchronous suspension>
+(elided 8 frames from dart:async and package:stack_trace)
+
+This exception was caught while trying to describe the user-relevant code of another error.
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:25 +110 -1: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/welcome_onboarding_test.dart: "Get started" walks through three pages, then Sign up
+00:25 +111 -1: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/welcome_onboarding_test.dart: "Get started" walks through three pages, then Sign up
+00:27 +112 -1: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/welcome_onboarding_test.dart: "Get started" walks through three pages, then Sign up
+00:27 +113 -1: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/welcome_onboarding_test.dart: "Get started" walks through three pages, then Sign up
+00:27 +114 -1: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/welcome_onboarding_test.dart: "Get started" walks through three pages, then Sign up
+00:28 +114 -1: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/sign_up_test.dart: field errors appear on submit, then update while typing
+══╡ EXCEPTION CAUGHT BY RENDERING LIBRARY ╞═════════════════════════════════════════════════════════
+The following assertion was thrown during layout:
+A RenderFlex overflowed by 29 pixels on the bottom.
+
+The overflowing RenderFlex has an orientation of Axis.vertical.
+The edge of the RenderFlex that is overflowing has been marked in the rendering with a yellow and
+black striped pattern. This is usually caused by the contents being too big for the RenderFlex.
+Consider applying a flex factor (e.g. using an Expanded widget) to force the children of the
+RenderFlex to fit within the available space instead of being sized to their natural size.
+This is considered an error condition because it indicates that there is content that cannot be
+seen. If the content is legitimately bigger than the available space, consider clipping it with a
+ClipRect widget before putting it in the flex, or using a scrollable container rather than a Flex,
+like a ListView.
+The specific RenderFlex in question is: RenderFlex#67fde DISPOSED OVERFLOWING:
+  creator: MultiChildRenderObjectElement#c54fb(DEFUNCT) ←
+    SingleChildRenderObjectElement#478e5(DEFUNCT) ← SingleChildRenderObjectElement#c24ef(DEFUNCT) ←
+    StatefulElement#2e14c(DEFUNCT) ← ParentDataElement<FlexParentData>#2cf77(DEFUNCT) ←
+    MultiChildRenderObjectElement#94c02(DEFUNCT) ← StatefulElement#6f8f3(DEFUNCT) ←
+    SingleChildRenderObjectElement#662fe(DEFUNCT) ← SingleChildRenderObjectElement#cc8e0(DEFUNCT) ←
+    SingleChildRenderObjectElement#0c344(DEFUNCT) ← StatelessElement#443d5(DEFUNCT) ←
+    StatefulElement#051f4(DEFUNCT) ← ⋯
+  parentData: <none> (can use size)
+  constraints: BoxConstraints(w=112.0, 0.0<=h<=220.0)
+  size: Size(112.0, 220.0)
+  direction: vertical
+  mainAxisAlignment: start
+  mainAxisSize: min
+  crossAxisAlignment: start
+  textDirection: ltr
+  verticalDirection: down
+  spacing: 0.0
+◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:28 +114 -2: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/welcome_onboarding_test.dart: "Get started" walks through three pages, then Sign up
+00:28 +114 -2: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/sign_up_test.dart: field errors appear on submit, then update while typing [E]
+  Test failed. See exception logs above.
+  The test description was: field errors appear on submit, then update while typing
+  
+══╡ EXCEPTION CAUGHT BY WIDGET INSPECTOR ╞══════════════════════════════════════════════════════════
+The following assertion was thrown:
+Looking up a deactivated widget's ancestor is unsafe.
+At this point the state of the widget's element tree is no longer stable.
+To safely refer to a widget's ancestor in its dispose() method, save a reference to the ancestor by
+calling dependOnInheritedWidgetOfExactType() in the widget's didChangeDependencies() method.
+
+When the exception was thrown, this was the stack:
+#0      Element._debugCheckStateIsActiveForAncestorLookup.<anonymous closure> (package:flutter/src/widgets/framework.dart:5062:9)
+#1      Element._debugCheckStateIsActiveForAncestorLookup (package:flutter/src/widgets/framework.dart:5076:6)
+#2      Element.visitAncestorElements (package:flutter/src/widgets/framework.dart:5187:12)
+#3      _describeRelevantUserCode (package:flutter/src/widgets/widget_inspector.dart:4342:13)
+#4      _parseDiagnosticsNode (package:flutter/src/widgets/widget_inspector.dart:4261:12)
+#5      debugTransformDebugCreator (package:flutter/src/widgets/widget_inspector.dart:4240:21)
+#6      _FlutterErrorDetailsNode.builder (package:flutter/src/foundation/assertions.dart:1300:31)
+#7      DiagnosticableNode.getProperties (package:flutter/src/foundation/diagnostics.dart:2943:68)
+#8      TextTreeRenderer._debugRender (package:flutter/src/foundation/diagnostics.dart:1270:63)
+#9      TextTreeRenderer.render (package:flutter/src/foundation/diagnostics.dart:1137:14)
+#10     FlutterError.dumpErrorToConsole (package:flutter/src/foundation/assertions.dart:1030:13)
+#11     _defaultTestExceptionReporter (package:flutter_test/src/test_exception_reporter.dart:29:16)
+#12     TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1714:28)
+<asynchronous suspension>
+(elided 8 frames from dart:async and package:stack_trace)
+
+This exception was caught while trying to describe the user-relevant code of another error.
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY WIDGET INSPECTOR ╞══════════════════════════════════════════════════════════
+The following assertion was thrown:
+Looking up a deactivated widget's ancestor is unsafe.
+At this point the state of the widget's element tree is no longer stable.
+To safely refer to a widget's ancestor in its dispose() method, save a reference to the ancestor by
+calling dependOnInheritedWidgetOfExactType() in the widget's didChangeDependencies() method.
+
+When the exception was thrown, this was the stack:
+#0      Element._debugCheckStateIsActiveForAncestorLookup.<anonymous closure> (package:flutter/src/widgets/framework.dart:5062:9)
+#1      Element._debugCheckStateIsActiveForAncestorLookup (package:flutter/src/widgets/framework.dart:5076:6)
+#2      Element.visitAncestorElements (package:flutter/src/widgets/framework.dart:5187:12)
+#3      _describeRelevantUserCode (package:flutter/src/widgets/widget_inspector.dart:4342:13)
+#4      _parseDiagnosticsNode (package:flutter/src/widgets/widget_inspector.dart:4261:12)
+#5      debugTransformDebugCreator (package:flutter/src/widgets/widget_inspector.dart:4240:21)
+#6      _FlutterErrorDetailsNode.builder (package:flutter/src/foundation/assertions.dart:1300:31)
+#7      DiagnosticableNode.emptyBodyDescription (package:flutter/src/foundation/diagnostics.dart:2939:45)
+#8      TextTreeRenderer._debugRender (package:flutter/src/foundation/diagnostics.dart:1307:14)
+#9      TextTreeRenderer.render (package:flutter/src/foundation/diagnostics.dart:1137:14)
+#10     FlutterError.dumpErrorToConsole (package:flutter/src/foundation/assertions.dart:1030:13)
+#11     _defaultTestExceptionReporter (package:flutter_test/src/test_exception_reporter.dart:29:16)
+#12     TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1714:28)
+<asynchronous suspension>
+(elided 8 frames from dart:async and package:stack_trace)
+
+This exception was caught while trying to describe the user-relevant code of another error.
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:29 +115 -2: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/welcome_onboarding_test.dart: "Get started" walks through three pages, then Sign up
+00:29 +116 -2: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/welcome_onboarding_test.dart: "Get started" walks through three pages, then Sign up
+00:30 +117 -2: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/welcome_onboarding_test.dart: "Get started" walks through three pages, then Sign up
+00:30 +118 -2: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/welcome_onboarding_test.dart: "Get started" walks through three pages, then Sign up
+00:30 +119 -2: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/welcome_onboarding_test.dart: "Get started" walks through three pages, then Sign up
+00:33 +120 -2: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/welcome_onboarding_test.dart: "Get started" walks through three pages, then Sign up
 unhandled element <metadata/>; Picture key: Svg loader
-01:24 +160: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/dev/component_gallery_test.dart: every component lays out at the default text size
-01:24 +161: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/dev/component_gallery_test.dart: every component lays out at the default text size
-01:24 +162: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/dev/component_gallery_test.dart: every component lays out at the default text size
-01:25 +163: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/dev/component_gallery_test.dart: every component lays out at the default text size
-01:25 +164: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/dev/component_gallery_test.dart: every component lays out at the default text size
-01:25 +165: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/dev/component_gallery_test.dart: every component lays out at the default text size
-01:25 +166: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/dev/component_gallery_test.dart: every component lays out at the default text size
-01:25 +167: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/dev/component_gallery_test.dart: every component lays out at the default text size
-01:25 +168: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/dev/component_gallery_test.dart: every component lays out at the default text size
-01:26 +169: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/dev/component_gallery_test.dart: every component lays out at the default text size
-01:26 +170: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/dev/component_gallery_test.dart: every component lays out at the default text size
+══╡ EXCEPTION CAUGHT BY RENDERING LIBRARY ╞═════════════════════════════════════════════════════════
+The following assertion was thrown during layout:
+A RenderFlex overflowed by 29 pixels on the bottom.
+
+The overflowing RenderFlex has an orientation of Axis.vertical.
+The edge of the RenderFlex that is overflowing has been marked in the rendering with a yellow and
+black striped pattern. This is usually caused by the contents being too big for the RenderFlex.
+Consider applying a flex factor (e.g. using an Expanded widget) to force the children of the
+RenderFlex to fit within the available space instead of being sized to their natural size.
+This is considered an error condition because it indicates that there is content that cannot be
+seen. If the content is legitimately bigger than the available space, consider clipping it with a
+ClipRect widget before putting it in the flex, or using a scrollable container rather than a Flex,
+like a ListView.
+The specific RenderFlex in question is: RenderFlex#25113 DISPOSED OVERFLOWING:
+  creator: MultiChildRenderObjectElement#ec006(DEFUNCT) ←
+    SingleChildRenderObjectElement#c2149(DEFUNCT) ← SingleChildRenderObjectElement#67632(DEFUNCT) ←
+    StatefulElement#364eb(DEFUNCT) ← ParentDataElement<FlexParentData>#26343(DEFUNCT) ←
+    MultiChildRenderObjectElement#3dc6d(DEFUNCT) ← StatefulElement#1620f(DEFUNCT) ←
+    SingleChildRenderObjectElement#ba61a(DEFUNCT) ← SingleChildRenderObjectElement#358d5(DEFUNCT) ←
+    SingleChildRenderObjectElement#09ec1(DEFUNCT) ← StatelessElement#ebedb(DEFUNCT) ←
+    StatefulElement#b3b0a(DEFUNCT) ← ⋯
+  parentData: <none> (can use size)
+  constraints: BoxConstraints(w=112.0, 0.0<=h<=220.0)
+  size: Size(112.0, 220.0)
+  direction: vertical
+  mainAxisAlignment: start
+  mainAxisSize: min
+  crossAxisAlignment: start
+  textDirection: ltr
+  verticalDirection: down
+  spacing: 0.0
+◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:34 +120 -3: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
+00:34 +120 -3: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/welcome_onboarding_test.dart: "Get started" walks through three pages, then Sign up [E]
+  Test failed. See exception logs above.
+  The test description was: "Get started" walks through three pages, then Sign up
+  
+══╡ EXCEPTION CAUGHT BY WIDGET INSPECTOR ╞══════════════════════════════════════════════════════════
+The following assertion was thrown:
+Looking up a deactivated widget's ancestor is unsafe.
+At this point the state of the widget's element tree is no longer stable.
+To safely refer to a widget's ancestor in its dispose() method, save a reference to the ancestor by
+calling dependOnInheritedWidgetOfExactType() in the widget's didChangeDependencies() method.
+
+When the exception was thrown, this was the stack:
+#0      Element._debugCheckStateIsActiveForAncestorLookup.<anonymous closure> (package:flutter/src/widgets/framework.dart:5062:9)
+#1      Element._debugCheckStateIsActiveForAncestorLookup (package:flutter/src/widgets/framework.dart:5076:6)
+#2      Element.visitAncestorElements (package:flutter/src/widgets/framework.dart:5187:12)
+#3      _describeRelevantUserCode (package:flutter/src/widgets/widget_inspector.dart:4342:13)
+#4      _parseDiagnosticsNode (package:flutter/src/widgets/widget_inspector.dart:4261:12)
+#5      debugTransformDebugCreator (package:flutter/src/widgets/widget_inspector.dart:4240:21)
+#6      _FlutterErrorDetailsNode.builder (package:flutter/src/foundation/assertions.dart:1300:31)
+#7      DiagnosticableNode.getProperties (package:flutter/src/foundation/diagnostics.dart:2943:68)
+#8      TextTreeRenderer._debugRender (package:flutter/src/foundation/diagnostics.dart:1270:63)
+#9      TextTreeRenderer.render (package:flutter/src/foundation/diagnostics.dart:1137:14)
+#10     FlutterError.dumpErrorToConsole (package:flutter/src/foundation/assertions.dart:1030:13)
+#11     _defaultTestExceptionReporter (package:flutter_test/src/test_exception_reporter.dart:29:16)
+#12     TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1714:28)
+<asynchronous suspension>
+(elided 8 frames from dart:async and package:stack_trace)
+
+This exception was caught while trying to describe the user-relevant code of another error.
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY WIDGET INSPECTOR ╞══════════════════════════════════════════════════════════
+The following assertion was thrown:
+Looking up a deactivated widget's ancestor is unsafe.
+At this point the state of the widget's element tree is no longer stable.
+To safely refer to a widget's ancestor in its dispose() method, save a reference to the ancestor by
+calling dependOnInheritedWidgetOfExactType() in the widget's didChangeDependencies() method.
+
+When the exception was thrown, this was the stack:
+#0      Element._debugCheckStateIsActiveForAncestorLookup.<anonymous closure> (package:flutter/src/widgets/framework.dart:5062:9)
+#1      Element._debugCheckStateIsActiveForAncestorLookup (package:flutter/src/widgets/framework.dart:5076:6)
+#2      Element.visitAncestorElements (package:flutter/src/widgets/framework.dart:5187:12)
+#3      _describeRelevantUserCode (package:flutter/src/widgets/widget_inspector.dart:4342:13)
+#4      _parseDiagnosticsNode (package:flutter/src/widgets/widget_inspector.dart:4261:12)
+#5      debugTransformDebugCreator (package:flutter/src/widgets/widget_inspector.dart:4240:21)
+#6      _FlutterErrorDetailsNode.builder (package:flutter/src/foundation/assertions.dart:1300:31)
+#7      DiagnosticableNode.emptyBodyDescription (package:flutter/src/foundation/diagnostics.dart:2939:45)
+#8      TextTreeRenderer._debugRender (package:flutter/src/foundation/diagnostics.dart:1307:14)
+#9      TextTreeRenderer.render (package:flutter/src/foundation/diagnostics.dart:1137:14)
+#10     FlutterError.dumpErrorToConsole (package:flutter/src/foundation/assertions.dart:1030:13)
+#11     _defaultTestExceptionReporter (package:flutter_test/src/test_exception_reporter.dart:29:16)
+#12     TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1714:28)
+<asynchronous suspension>
+(elided 8 frames from dart:async and package:stack_trace)
+
+This exception was caught while trying to describe the user-relevant code of another error.
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:34 +121 -3: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
+00:35 +122 -3: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
+00:35 +123 -3: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
+00:36 +124 -3: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
+00:36 +125 -3: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/sign_up_test.dart: a valid form creates the account and opens Home
+══╡ EXCEPTION CAUGHT BY RENDERING LIBRARY ╞═════════════════════════════════════════════════════════
+The following assertion was thrown during layout:
+A RenderFlex overflowed by 29 pixels on the bottom.
+
+The overflowing RenderFlex has an orientation of Axis.vertical.
+The edge of the RenderFlex that is overflowing has been marked in the rendering with a yellow and
+black striped pattern. This is usually caused by the contents being too big for the RenderFlex.
+Consider applying a flex factor (e.g. using an Expanded widget) to force the children of the
+RenderFlex to fit within the available space instead of being sized to their natural size.
+This is considered an error condition because it indicates that there is content that cannot be
+seen. If the content is legitimately bigger than the available space, consider clipping it with a
+ClipRect widget before putting it in the flex, or using a scrollable container rather than a Flex,
+like a ListView.
+The specific RenderFlex in question is: RenderFlex#543dd DISPOSED OVERFLOWING:
+  creator: MultiChildRenderObjectElement#319dd(DEFUNCT) ←
+    SingleChildRenderObjectElement#e4829(DEFUNCT) ← SingleChildRenderObjectElement#658ce(DEFUNCT) ←
+    StatefulElement#73646(DEFUNCT) ← ParentDataElement<FlexParentData>#57139(DEFUNCT) ←
+    MultiChildRenderObjectElement#3c584(DEFUNCT) ← StatefulElement#9432e(DEFUNCT) ←
+    SingleChildRenderObjectElement#be7ee(DEFUNCT) ← SingleChildRenderObjectElement#be12c(DEFUNCT) ←
+    SingleChildRenderObjectElement#eb8ee(DEFUNCT) ← StatelessElement#c8325(DEFUNCT) ←
+    StatefulElement#c49bf(DEFUNCT) ← ⋯
+  parentData: <none> (can use size)
+  constraints: BoxConstraints(w=112.0, 0.0<=h<=220.0)
+  size: Size(112.0, 220.0)
+  direction: vertical
+  mainAxisAlignment: start
+  mainAxisSize: min
+  crossAxisAlignment: start
+  textDirection: ltr
+  verticalDirection: down
+  spacing: 0.0
+◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:37 +125 -4: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/welcome_onboarding_test.dart: pages can be swiped
+00:37 +125 -4: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/sign_up_test.dart: a valid form creates the account and opens Home [E]
+  Test failed. See exception logs above.
+  The test description was: a valid form creates the account and opens Home
+  
+══╡ EXCEPTION CAUGHT BY WIDGET INSPECTOR ╞══════════════════════════════════════════════════════════
+The following assertion was thrown:
+Looking up a deactivated widget's ancestor is unsafe.
+At this point the state of the widget's element tree is no longer stable.
+To safely refer to a widget's ancestor in its dispose() method, save a reference to the ancestor by
+calling dependOnInheritedWidgetOfExactType() in the widget's didChangeDependencies() method.
+
+When the exception was thrown, this was the stack:
+#0      Element._debugCheckStateIsActiveForAncestorLookup.<anonymous closure> (package:flutter/src/widgets/framework.dart:5062:9)
+#1      Element._debugCheckStateIsActiveForAncestorLookup (package:flutter/src/widgets/framework.dart:5076:6)
+#2      Element.visitAncestorElements (package:flutter/src/widgets/framework.dart:5187:12)
+#3      _describeRelevantUserCode (package:flutter/src/widgets/widget_inspector.dart:4342:13)
+#4      _parseDiagnosticsNode (package:flutter/src/widgets/widget_inspector.dart:4261:12)
+#5      debugTransformDebugCreator (package:flutter/src/widgets/widget_inspector.dart:4240:21)
+#6      _FlutterErrorDetailsNode.builder (package:flutter/src/foundation/assertions.dart:1300:31)
+#7      DiagnosticableNode.getProperties (package:flutter/src/foundation/diagnostics.dart:2943:68)
+#8      TextTreeRenderer._debugRender (package:flutter/src/foundation/diagnostics.dart:1270:63)
+#9      TextTreeRenderer.render (package:flutter/src/foundation/diagnostics.dart:1137:14)
+#10     FlutterError.dumpErrorToConsole (package:flutter/src/foundation/assertions.dart:1030:13)
+#11     _defaultTestExceptionReporter (package:flutter_test/src/test_exception_reporter.dart:29:16)
+#12     TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1714:28)
+<asynchronous suspension>
+(elided 8 frames from dart:async and package:stack_trace)
+
+This exception was caught while trying to describe the user-relevant code of another error.
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY WIDGET INSPECTOR ╞══════════════════════════════════════════════════════════
+The following assertion was thrown:
+Looking up a deactivated widget's ancestor is unsafe.
+At this point the state of the widget's element tree is no longer stable.
+To safely refer to a widget's ancestor in its dispose() method, save a reference to the ancestor by
+calling dependOnInheritedWidgetOfExactType() in the widget's didChangeDependencies() method.
+
+When the exception was thrown, this was the stack:
+#0      Element._debugCheckStateIsActiveForAncestorLookup.<anonymous closure> (package:flutter/src/widgets/framework.dart:5062:9)
+#1      Element._debugCheckStateIsActiveForAncestorLookup (package:flutter/src/widgets/framework.dart:5076:6)
+#2      Element.visitAncestorElements (package:flutter/src/widgets/framework.dart:5187:12)
+#3      _describeRelevantUserCode (package:flutter/src/widgets/widget_inspector.dart:4342:13)
+#4      _parseDiagnosticsNode (package:flutter/src/widgets/widget_inspector.dart:4261:12)
+#5      debugTransformDebugCreator (package:flutter/src/widgets/widget_inspector.dart:4240:21)
+#6      _FlutterErrorDetailsNode.builder (package:flutter/src/foundation/assertions.dart:1300:31)
+#7      DiagnosticableNode.emptyBodyDescription (package:flutter/src/foundation/diagnostics.dart:2939:45)
+#8      TextTreeRenderer._debugRender (package:flutter/src/foundation/diagnostics.dart:1307:14)
+#9      TextTreeRenderer.render (package:flutter/src/foundation/diagnostics.dart:1137:14)
+#10     FlutterError.dumpErrorToConsole (package:flutter/src/foundation/assertions.dart:1030:13)
+#11     _defaultTestExceptionReporter (package:flutter_test/src/test_exception_reporter.dart:29:16)
+#12     TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1714:28)
+<asynchronous suspension>
+(elided 8 frames from dart:async and package:stack_trace)
+
+This exception was caught while trying to describe the user-relevant code of another error.
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:38 +126 -4: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/welcome_onboarding_test.dart: pages can be swiped
+00:39 +127 -4: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/welcome_onboarding_test.dart: pages can be swiped
+00:39 +128 -4: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/welcome_onboarding_test.dart: pages can be swiped
+══╡ EXCEPTION CAUGHT BY RENDERING LIBRARY ╞═════════════════════════════════════════════════════════
+The following assertion was thrown during layout:
+A RenderFlex overflowed by 29 pixels on the bottom.
+
+The overflowing RenderFlex has an orientation of Axis.vertical.
+The edge of the RenderFlex that is overflowing has been marked in the rendering with a yellow and
+black striped pattern. This is usually caused by the contents being too big for the RenderFlex.
+Consider applying a flex factor (e.g. using an Expanded widget) to force the children of the
+RenderFlex to fit within the available space instead of being sized to their natural size.
+This is considered an error condition because it indicates that there is content that cannot be
+seen. If the content is legitimately bigger than the available space, consider clipping it with a
+ClipRect widget before putting it in the flex, or using a scrollable container rather than a Flex,
+like a ListView.
+The specific RenderFlex in question is: RenderFlex#68b79 DISPOSED OVERFLOWING:
+  creator: MultiChildRenderObjectElement#9d1c8(DEFUNCT) ←
+    SingleChildRenderObjectElement#81a67(DEFUNCT) ← SingleChildRenderObjectElement#074fb(DEFUNCT) ←
+    StatefulElement#70e4c(DEFUNCT) ← ParentDataElement<FlexParentData>#902d5(DEFUNCT) ←
+    MultiChildRenderObjectElement#32b2f(DEFUNCT) ← StatefulElement#181f4(DEFUNCT) ←
+    SingleChildRenderObjectElement#66d5e(DEFUNCT) ← SingleChildRenderObjectElement#1be9a(DEFUNCT) ←
+    SingleChildRenderObjectElement#4eee2(DEFUNCT) ← StatelessElement#f4a16(DEFUNCT) ←
+    StatefulElement#e2040(DEFUNCT) ← ⋯
+  parentData: <none> (can use size)
+  constraints: BoxConstraints(w=112.0, 0.0<=h<=220.0)
+  size: Size(112.0, 220.0)
+  direction: vertical
+  mainAxisAlignment: start
+  mainAxisSize: min
+  crossAxisAlignment: start
+  textDirection: ltr
+  verticalDirection: down
+  spacing: 0.0
+◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY RENDERING LIBRARY ╞═════════════════════════════════════════════════════════
+The following assertion was thrown during layout:
+A RenderFlex overflowed by 29 pixels on the bottom.
+
+The relevant error-causing widget was:
+  Column
+  Column:file:///C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/lib/ui/onboarding/widgets/onboarding_scenes.dart:109:26
+
+The overflowing RenderFlex has an orientation of Axis.vertical.
+The edge of the RenderFlex that is overflowing has been marked in the rendering with a yellow and
+black striped pattern. This is usually caused by the contents being too big for the RenderFlex.
+Consider applying a flex factor (e.g. using an Expanded widget) to force the children of the
+RenderFlex to fit within the available space instead of being sized to their natural size.
+This is considered an error condition because it indicates that there is content that cannot be
+seen. If the content is legitimately bigger than the available space, consider clipping it with a
+ClipRect widget before putting it in the flex, or using a scrollable container rather than a Flex,
+like a ListView.
+The specific RenderFlex in question is: RenderFlex#06eae relayoutBoundary=up3 OVERFLOWING:
+  creator: Column ← Transform ← Opacity ← AnimatedBuilder ← Expanded ← Row ← _TreeScene ← SizedBox ←
+    FittedBox ← ExcludeSemantics ← OnboardingScene ← _SceneHost ← ⋯
+  parentData: <none> (can use size)
+  constraints: BoxConstraints(w=112.0, 0.0<=h<=220.0)
+  size: Size(112.0, 220.0)
+  direction: vertical
+  mainAxisAlignment: start
+  mainAxisSize: min
+  crossAxisAlignment: start
+  textDirection: ltr
+  verticalDirection: down
+  spacing: 0.0
+◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY WIDGET INSPECTOR ╞══════════════════════════════════════════════════════════
+The following assertion was thrown:
+Looking up a deactivated widget's ancestor is unsafe.
+At this point the state of the widget's element tree is no longer stable.
+To safely refer to a widget's ancestor in its dispose() method, save a reference to the ancestor by
+calling dependOnInheritedWidgetOfExactType() in the widget's didChangeDependencies() method.
+
+When the exception was thrown, this was the stack:
+#0      Element._debugCheckStateIsActiveForAncestorLookup.<anonymous closure> (package:flutter/src/widgets/framework.dart:5062:9)
+#1      Element._debugCheckStateIsActiveForAncestorLookup (package:flutter/src/widgets/framework.dart:5076:6)
+#2      Element.visitAncestorElements (package:flutter/src/widgets/framework.dart:5187:12)
+#3      _describeRelevantUserCode (package:flutter/src/widgets/widget_inspector.dart:4342:13)
+#4      _parseDiagnosticsNode (package:flutter/src/widgets/widget_inspector.dart:4261:12)
+#5      debugTransformDebugCreator (package:flutter/src/widgets/widget_inspector.dart:4240:21)
+#6      _FlutterErrorDetailsNode.builder (package:flutter/src/foundation/assertions.dart:1300:31)
+#7      DiagnosticableNode.getProperties (package:flutter/src/foundation/diagnostics.dart:2943:68)
+#8      TextTreeRenderer._debugRender (package:flutter/src/foundation/diagnostics.dart:1270:63)
+#9      TextTreeRenderer.render (package:flutter/src/foundation/diagnostics.dart:1137:14)
+#10     FlutterError.dumpErrorToConsole (package:flutter/src/foundation/assertions.dart:1030:13)
+#11     TestWidgetsFlutterBinding._runTest.<anonymous closure> (package:flutter_test/src/binding.dart:1780:24)
+#12     FlutterError.reportError (package:flutter/src/foundation/assertions.dart:1193:14)
+#13     DebugOverflowIndicatorMixin._reportOverflow (package:flutter/src/rendering/debug_overflow_indicator.dart:259:18)
+#14     DebugOverflowIndicatorMixin.paintOverflowIndicator (package:flutter/src/rendering/debug_overflow_indicator.dart:329:7)
+#15     RenderFlex.paint.<anonymous closure> (package:flutter/src/rendering/flex.dart:1449:7)
+#16     RenderFlex.paint (package:flutter/src/rendering/flex.dart:1457:6)
+#17     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#18     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#19     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#20     RenderTransform.paint (package:flutter/src/rendering/proxy_box.dart:2756:17)
+#21     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#22     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#23     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#24     RenderOpacity.paint (package:flutter/src/rendering/proxy_box.dart:952:11)
+#25     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#26     PaintingContext._repaintCompositedChild (package:flutter/src/rendering/object.dart:180:11)
+#27     PaintingContext.repaintCompositedChild (package:flutter/src/rendering/object.dart:125:5)
+#28     PaintingContext._compositeChild (package:flutter/src/rendering/object.dart:276:7)
+#29     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:257:7)
+#30     RenderBoxContainerDefaultsMixin.defaultPaint (package:flutter/src/rendering/box.dart:3390:15)
+#31     RenderFlex.paint (package:flutter/src/rendering/flex.dart:1402:7)
+#32     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#33     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#34     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#35     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#36     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#37     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#38     PaintingContext.pushLayer (package:flutter/src/rendering/object.dart:522:12)
+#39     PaintingContext.pushTransform (package:flutter/src/rendering/object.dart:801:7)
+#40     RenderFittedBox._paintChildWithTransform (package:flutter/src/rendering/proxy_box.dart:2996:22)
+#41     RenderFittedBox.paint (package:flutter/src/rendering/proxy_box.dart:3026:15)
+#42     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#43     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#44     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#45     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#46     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#47     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#48     RenderTransform.paint (package:flutter/src/rendering/proxy_box.dart:2756:17)
+#49     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#50     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#51     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#52     RenderTransform.paint (package:flutter/src/rendering/proxy_box.dart:2756:17)
+#53     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#54     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#55     RenderShiftedBox.paint (package:flutter/src/rendering/shifted_box.dart:98:15)
+#56     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#57     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#58     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#59     PaintingContext.pushLayer (package:flutter/src/rendering/object.dart:522:12)
+#60     PaintingContext.pushClipPath (package:flutter/src/rendering/object.dart:737:7)
+#61     RenderClipPath.paint (package:flutter/src/rendering/proxy_box.dart:2025:25)
+#62     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#63     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#64     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#65     RenderDecoratedBox.paint (package:flutter/src/rendering/proxy_box.dart:2512:11)
+#66     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#67     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#68     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#69     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#70     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#71     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#72     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#73     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#74     RenderBoxContainerDefaultsMixin.defaultPaint (package:flutter/src/rendering/box.dart:3390:15)
+#75     RenderFlex.paint (package:flutter/src/rendering/flex.dart:1402:7)
+#76     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#77     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#78     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#79     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#80     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#81     _RenderSingleChildViewport.paint.paintContents (package:flutter/src/widgets/single_child_scroll_view.dart:550:17)
+#82     _RenderSingleChildViewport.paint (package:flutter/src/widgets/single_child_scroll_view.dart:564:9)
+#83     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#84     PaintingContext._repaintCompositedChild (package:flutter/src/rendering/object.dart:180:11)
+#85     PaintingContext.repaintCompositedChild (package:flutter/src/rendering/object.dart:125:5)
+#86     PipelineOwner.flushPaint (package:flutter/src/rendering/object.dart:1325:31)
+#87     PipelineOwner.flushPaint (package:flutter/src/rendering/object.dart:1335:15)
+#88     AutomatedTestWidgetsFlutterBinding.drawFrame (package:flutter_test/src/binding.dart:2438:31)
+#89     RendererBinding._handlePersistentFrameCallback (package:flutter/src/rendering/binding.dart:558:5)
+#90     SchedulerBinding._invokeFrameCallback (package:flutter/src/scheduler/binding.dart:1430:15)
+#91     SchedulerBinding.handleDrawFrame (package:flutter/src/scheduler/binding.dart:1345:9)
+#92     AutomatedTestWidgetsFlutterBinding.pump.<anonymous closure> (package:flutter_test/src/binding.dart:2261:9)
+#95     TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:74:41)
+#96     AutomatedTestWidgetsFlutterBinding.pump (package:flutter_test/src/binding.dart:2250:27)
+#97     WidgetTester.pumpAndSettle.<anonymous closure> (package:flutter_test/src/widget_tester.dart:719:23)
+<asynchronous suspension>
+#98     TestAsyncUtils.guard.<anonymous closure> (package:flutter_test/src/test_async_utils.dart:130:27)
+<asynchronous suspension>
+#99     main.<anonymous closure> (file:///C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/welcome_onboarding_test.dart:69:5)
+<asynchronous suspension>
+#100    testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#101    TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided 3 frames from dart:async and package:stack_trace)
+
+This exception was caught while trying to describe the user-relevant code of another error.
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY WIDGET INSPECTOR ╞══════════════════════════════════════════════════════════
+The following assertion was thrown:
+Looking up a deactivated widget's ancestor is unsafe.
+At this point the state of the widget's element tree is no longer stable.
+To safely refer to a widget's ancestor in its dispose() method, save a reference to the ancestor by
+calling dependOnInheritedWidgetOfExactType() in the widget's didChangeDependencies() method.
+
+When the exception was thrown, this was the stack:
+#0      Element._debugCheckStateIsActiveForAncestorLookup.<anonymous closure> (package:flutter/src/widgets/framework.dart:5062:9)
+#1      Element._debugCheckStateIsActiveForAncestorLookup (package:flutter/src/widgets/framework.dart:5076:6)
+#2      Element.visitAncestorElements (package:flutter/src/widgets/framework.dart:5187:12)
+#3      _describeRelevantUserCode (package:flutter/src/widgets/widget_inspector.dart:4342:13)
+#4      _parseDiagnosticsNode (package:flutter/src/widgets/widget_inspector.dart:4261:12)
+#5      debugTransformDebugCreator (package:flutter/src/widgets/widget_inspector.dart:4240:21)
+#6      _FlutterErrorDetailsNode.builder (package:flutter/src/foundation/assertions.dart:1300:31)
+#7      DiagnosticableNode.emptyBodyDescription (package:flutter/src/foundation/diagnostics.dart:2939:45)
+#8      TextTreeRenderer._debugRender (package:flutter/src/foundation/diagnostics.dart:1307:14)
+#9      TextTreeRenderer.render (package:flutter/src/foundation/diagnostics.dart:1137:14)
+#10     FlutterError.dumpErrorToConsole (package:flutter/src/foundation/assertions.dart:1030:13)
+#11     TestWidgetsFlutterBinding._runTest.<anonymous closure> (package:flutter_test/src/binding.dart:1780:24)
+#12     FlutterError.reportError (package:flutter/src/foundation/assertions.dart:1193:14)
+#13     DebugOverflowIndicatorMixin._reportOverflow (package:flutter/src/rendering/debug_overflow_indicator.dart:259:18)
+#14     DebugOverflowIndicatorMixin.paintOverflowIndicator (package:flutter/src/rendering/debug_overflow_indicator.dart:329:7)
+#15     RenderFlex.paint.<anonymous closure> (package:flutter/src/rendering/flex.dart:1449:7)
+#16     RenderFlex.paint (package:flutter/src/rendering/flex.dart:1457:6)
+#17     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#18     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#19     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#20     RenderTransform.paint (package:flutter/src/rendering/proxy_box.dart:2756:17)
+#21     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#22     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#23     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#24     RenderOpacity.paint (package:flutter/src/rendering/proxy_box.dart:952:11)
+#25     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#26     PaintingContext._repaintCompositedChild (package:flutter/src/rendering/object.dart:180:11)
+#27     PaintingContext.repaintCompositedChild (package:flutter/src/rendering/object.dart:125:5)
+#28     PaintingContext._compositeChild (package:flutter/src/rendering/object.dart:276:7)
+#29     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:257:7)
+#30     RenderBoxContainerDefaultsMixin.defaultPaint (package:flutter/src/rendering/box.dart:3390:15)
+#31     RenderFlex.paint (package:flutter/src/rendering/flex.dart:1402:7)
+#32     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#33     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#34     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#35     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#36     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#37     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#38     PaintingContext.pushLayer (package:flutter/src/rendering/object.dart:522:12)
+#39     PaintingContext.pushTransform (package:flutter/src/rendering/object.dart:801:7)
+#40     RenderFittedBox._paintChildWithTransform (package:flutter/src/rendering/proxy_box.dart:2996:22)
+#41     RenderFittedBox.paint (package:flutter/src/rendering/proxy_box.dart:3026:15)
+#42     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#43     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#44     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#45     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#46     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#47     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#48     RenderTransform.paint (package:flutter/src/rendering/proxy_box.dart:2756:17)
+#49     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#50     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#51     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#52     RenderTransform.paint (package:flutter/src/rendering/proxy_box.dart:2756:17)
+#53     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#54     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#55     RenderShiftedBox.paint (package:flutter/src/rendering/shifted_box.dart:98:15)
+#56     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#57     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#58     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#59     PaintingContext.pushLayer (package:flutter/src/rendering/object.dart:522:12)
+#60     PaintingContext.pushClipPath (package:flutter/src/rendering/object.dart:737:7)
+#61     RenderClipPath.paint (package:flutter/src/rendering/proxy_box.dart:2025:25)
+#62     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#63     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#64     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#65     RenderDecoratedBox.paint (package:flutter/src/rendering/proxy_box.dart:2512:11)
+#66     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#67     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#68     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#69     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#70     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#71     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#72     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#73     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#74     RenderBoxContainerDefaultsMixin.defaultPaint (package:flutter/src/rendering/box.dart:3390:15)
+#75     RenderFlex.paint (package:flutter/src/rendering/flex.dart:1402:7)
+#76     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#77     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#78     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#79     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#80     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#81     _RenderSingleChildViewport.paint.paintContents (package:flutter/src/widgets/single_child_scroll_view.dart:550:17)
+#82     _RenderSingleChildViewport.paint (package:flutter/src/widgets/single_child_scroll_view.dart:564:9)
+#83     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#84     PaintingContext._repaintCompositedChild (package:flutter/src/rendering/object.dart:180:11)
+#85     PaintingContext.repaintCompositedChild (package:flutter/src/rendering/object.dart:125:5)
+#86     PipelineOwner.flushPaint (package:flutter/src/rendering/object.dart:1325:31)
+#87     PipelineOwner.flushPaint (package:flutter/src/rendering/object.dart:1335:15)
+#88     AutomatedTestWidgetsFlutterBinding.drawFrame (package:flutter_test/src/binding.dart:2438:31)
+#89     RendererBinding._handlePersistentFrameCallback (package:flutter/src/rendering/binding.dart:558:5)
+#90     SchedulerBinding._invokeFrameCallback (package:flutter/src/scheduler/binding.dart:1430:15)
+#91     SchedulerBinding.handleDrawFrame (package:flutter/src/scheduler/binding.dart:1345:9)
+#92     AutomatedTestWidgetsFlutterBinding.pump.<anonymous closure> (package:flutter_test/src/binding.dart:2261:9)
+#95     TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:74:41)
+#96     AutomatedTestWidgetsFlutterBinding.pump (package:flutter_test/src/binding.dart:2250:27)
+#97     WidgetTester.pumpAndSettle.<anonymous closure> (package:flutter_test/src/widget_tester.dart:719:23)
+<asynchronous suspension>
+#98     TestAsyncUtils.guard.<anonymous closure> (package:flutter_test/src/test_async_utils.dart:130:27)
+<asynchronous suspension>
+#99     main.<anonymous closure> (file:///C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/welcome_onboarding_test.dart:69:5)
+<asynchronous suspension>
+#100    testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#101    TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided 3 frames from dart:async and package:stack_trace)
+
+This exception was caught while trying to describe the user-relevant code of another error.
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following message was thrown:
+Multiple exceptions (4) were detected during the running of the current test, and at least one was
+unexpected.
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:40 +128 -5: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/sign_up_test.dart: an email already in use offers a way to Sign in
+00:40 +128 -5: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/welcome_onboarding_test.dart: pages can be swiped [E]
+  Test failed. See exception logs above.
+  The test description was: pages can be swiped
+  
+00:41 +129 -5: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/sign_up_test.dart: an email already in use offers a way to Sign in
+══╡ EXCEPTION CAUGHT BY RENDERING LIBRARY ╞═════════════════════════════════════════════════════════
+The following assertion was thrown during layout:
+A RenderFlex overflowed by 29 pixels on the bottom.
+
+The overflowing RenderFlex has an orientation of Axis.vertical.
+The edge of the RenderFlex that is overflowing has been marked in the rendering with a yellow and
+black striped pattern. This is usually caused by the contents being too big for the RenderFlex.
+Consider applying a flex factor (e.g. using an Expanded widget) to force the children of the
+RenderFlex to fit within the available space instead of being sized to their natural size.
+This is considered an error condition because it indicates that there is content that cannot be
+seen. If the content is legitimately bigger than the available space, consider clipping it with a
+ClipRect widget before putting it in the flex, or using a scrollable container rather than a Flex,
+like a ListView.
+The specific RenderFlex in question is: RenderFlex#d263e DISPOSED OVERFLOWING:
+  creator: MultiChildRenderObjectElement#51090(DEFUNCT) ←
+    SingleChildRenderObjectElement#f4820(DEFUNCT) ← SingleChildRenderObjectElement#aa02b(DEFUNCT) ←
+    StatefulElement#f8f72(DEFUNCT) ← ParentDataElement<FlexParentData>#4b5ab(DEFUNCT) ←
+    MultiChildRenderObjectElement#265b4(DEFUNCT) ← StatefulElement#353f1(DEFUNCT) ←
+    SingleChildRenderObjectElement#62f48(DEFUNCT) ← SingleChildRenderObjectElement#de389(DEFUNCT) ←
+    SingleChildRenderObjectElement#6817d(DEFUNCT) ← StatelessElement#494e4(DEFUNCT) ←
+    StatefulElement#c8891(DEFUNCT) ← ⋯
+  parentData: <none> (can use size)
+  constraints: BoxConstraints(w=112.0, 0.0<=h<=220.0)
+  size: Size(112.0, 220.0)
+  direction: vertical
+  mainAxisAlignment: start
+  mainAxisSize: min
+  crossAxisAlignment: start
+  textDirection: ltr
+  verticalDirection: down
+  spacing: 0.0
+◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:41 +129 -6: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: a day's times can be copied to other days and saved
+00:41 +129 -6: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/sign_up_test.dart: an email already in use offers a way to Sign in [E]
+  Test failed. See exception logs above.
+  The test description was: an email already in use offers a way to Sign in
+  
+══╡ EXCEPTION CAUGHT BY WIDGET INSPECTOR ╞══════════════════════════════════════════════════════════
+The following assertion was thrown:
+Looking up a deactivated widget's ancestor is unsafe.
+At this point the state of the widget's element tree is no longer stable.
+To safely refer to a widget's ancestor in its dispose() method, save a reference to the ancestor by
+calling dependOnInheritedWidgetOfExactType() in the widget's didChangeDependencies() method.
+
+When the exception was thrown, this was the stack:
+#0      Element._debugCheckStateIsActiveForAncestorLookup.<anonymous closure> (package:flutter/src/widgets/framework.dart:5062:9)
+#1      Element._debugCheckStateIsActiveForAncestorLookup (package:flutter/src/widgets/framework.dart:5076:6)
+#2      Element.visitAncestorElements (package:flutter/src/widgets/framework.dart:5187:12)
+#3      _describeRelevantUserCode (package:flutter/src/widgets/widget_inspector.dart:4342:13)
+#4      _parseDiagnosticsNode (package:flutter/src/widgets/widget_inspector.dart:4261:12)
+#5      debugTransformDebugCreator (package:flutter/src/widgets/widget_inspector.dart:4240:21)
+#6      _FlutterErrorDetailsNode.builder (package:flutter/src/foundation/assertions.dart:1300:31)
+#7      DiagnosticableNode.getProperties (package:flutter/src/foundation/diagnostics.dart:2943:68)
+#8      TextTreeRenderer._debugRender (package:flutter/src/foundation/diagnostics.dart:1270:63)
+#9      TextTreeRenderer.render (package:flutter/src/foundation/diagnostics.dart:1137:14)
+#10     FlutterError.dumpErrorToConsole (package:flutter/src/foundation/assertions.dart:1030:13)
+#11     _defaultTestExceptionReporter (package:flutter_test/src/test_exception_reporter.dart:29:16)
+#12     TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1714:28)
+<asynchronous suspension>
+(elided 8 frames from dart:async and package:stack_trace)
+
+This exception was caught while trying to describe the user-relevant code of another error.
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY WIDGET INSPECTOR ╞══════════════════════════════════════════════════════════
+The following assertion was thrown:
+Looking up a deactivated widget's ancestor is unsafe.
+At this point the state of the widget's element tree is no longer stable.
+To safely refer to a widget's ancestor in its dispose() method, save a reference to the ancestor by
+calling dependOnInheritedWidgetOfExactType() in the widget's didChangeDependencies() method.
+
+When the exception was thrown, this was the stack:
+#0      Element._debugCheckStateIsActiveForAncestorLookup.<anonymous closure> (package:flutter/src/widgets/framework.dart:5062:9)
+#1      Element._debugCheckStateIsActiveForAncestorLookup (package:flutter/src/widgets/framework.dart:5076:6)
+#2      Element.visitAncestorElements (package:flutter/src/widgets/framework.dart:5187:12)
+#3      _describeRelevantUserCode (package:flutter/src/widgets/widget_inspector.dart:4342:13)
+#4      _parseDiagnosticsNode (package:flutter/src/widgets/widget_inspector.dart:4261:12)
+#5      debugTransformDebugCreator (package:flutter/src/widgets/widget_inspector.dart:4240:21)
+#6      _FlutterErrorDetailsNode.builder (package:flutter/src/foundation/assertions.dart:1300:31)
+#7      DiagnosticableNode.emptyBodyDescription (package:flutter/src/foundation/diagnostics.dart:2939:45)
+#8      TextTreeRenderer._debugRender (package:flutter/src/foundation/diagnostics.dart:1307:14)
+#9      TextTreeRenderer.render (package:flutter/src/foundation/diagnostics.dart:1137:14)
+#10     FlutterError.dumpErrorToConsole (package:flutter/src/foundation/assertions.dart:1030:13)
+#11     _defaultTestExceptionReporter (package:flutter_test/src/test_exception_reporter.dart:29:16)
+#12     TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1714:28)
+<asynchronous suspension>
+(elided 8 frames from dart:async and package:stack_trace)
+
+This exception was caught while trying to describe the user-relevant code of another error.
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:42 +129 -6: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/welcome_onboarding_test.dart: "Skip" opens Sign up, and Back there returns to Welcome
+══╡ EXCEPTION CAUGHT BY RENDERING LIBRARY ╞═════════════════════════════════════════════════════════
+The following assertion was thrown during layout:
+A RenderFlex overflowed by 29 pixels on the bottom.
+
+The overflowing RenderFlex has an orientation of Axis.vertical.
+The edge of the RenderFlex that is overflowing has been marked in the rendering with a yellow and
+black striped pattern. This is usually caused by the contents being too big for the RenderFlex.
+Consider applying a flex factor (e.g. using an Expanded widget) to force the children of the
+RenderFlex to fit within the available space instead of being sized to their natural size.
+This is considered an error condition because it indicates that there is content that cannot be
+seen. If the content is legitimately bigger than the available space, consider clipping it with a
+ClipRect widget before putting it in the flex, or using a scrollable container rather than a Flex,
+like a ListView.
+The specific RenderFlex in question is: RenderFlex#2a53c DISPOSED OVERFLOWING:
+  creator: MultiChildRenderObjectElement#e55fa(DEFUNCT) ←
+    SingleChildRenderObjectElement#6abd2(DEFUNCT) ← SingleChildRenderObjectElement#43cef(DEFUNCT) ←
+    StatefulElement#633ae(DEFUNCT) ← ParentDataElement<FlexParentData>#c9f06(DEFUNCT) ←
+    MultiChildRenderObjectElement#496cc(DEFUNCT) ← StatefulElement#3e10a(DEFUNCT) ←
+    SingleChildRenderObjectElement#eff93(DEFUNCT) ← SingleChildRenderObjectElement#42624(DEFUNCT) ←
+    SingleChildRenderObjectElement#2d7a5(DEFUNCT) ← StatelessElement#01e32(DEFUNCT) ←
+    StatefulElement#9069a(DEFUNCT) ← ⋯
+  parentData: <none> (can use size)
+  constraints: BoxConstraints(w=112.0, 0.0<=h<=220.0)
+  size: Size(112.0, 220.0)
+  direction: vertical
+  mainAxisAlignment: start
+  mainAxisSize: min
+  crossAxisAlignment: start
+  textDirection: ltr
+  verticalDirection: down
+  spacing: 0.0
+◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:42 +129 -7: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: a day's times can be copied to other days and saved
+00:42 +129 -7: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/welcome_onboarding_test.dart: "Skip" opens Sign up, and Back there returns to Welcome [E]
+  Test failed. See exception logs above.
+  The test description was: "Skip" opens Sign up, and Back there returns to Welcome
+  
+══╡ EXCEPTION CAUGHT BY WIDGET INSPECTOR ╞══════════════════════════════════════════════════════════
+The following assertion was thrown:
+Looking up a deactivated widget's ancestor is unsafe.
+At this point the state of the widget's element tree is no longer stable.
+To safely refer to a widget's ancestor in its dispose() method, save a reference to the ancestor by
+calling dependOnInheritedWidgetOfExactType() in the widget's didChangeDependencies() method.
+
+When the exception was thrown, this was the stack:
+#0      Element._debugCheckStateIsActiveForAncestorLookup.<anonymous closure> (package:flutter/src/widgets/framework.dart:5062:9)
+#1      Element._debugCheckStateIsActiveForAncestorLookup (package:flutter/src/widgets/framework.dart:5076:6)
+#2      Element.visitAncestorElements (package:flutter/src/widgets/framework.dart:5187:12)
+#3      _describeRelevantUserCode (package:flutter/src/widgets/widget_inspector.dart:4342:13)
+#4      _parseDiagnosticsNode (package:flutter/src/widgets/widget_inspector.dart:4261:12)
+#5      debugTransformDebugCreator (package:flutter/src/widgets/widget_inspector.dart:4240:21)
+#6      _FlutterErrorDetailsNode.builder (package:flutter/src/foundation/assertions.dart:1300:31)
+#7      DiagnosticableNode.getProperties (package:flutter/src/foundation/diagnostics.dart:2943:68)
+#8      TextTreeRenderer._debugRender (package:flutter/src/foundation/diagnostics.dart:1270:63)
+#9      TextTreeRenderer.render (package:flutter/src/foundation/diagnostics.dart:1137:14)
+#10     FlutterError.dumpErrorToConsole (package:flutter/src/foundation/assertions.dart:1030:13)
+#11     _defaultTestExceptionReporter (package:flutter_test/src/test_exception_reporter.dart:29:16)
+#12     TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1714:28)
+<asynchronous suspension>
+(elided 8 frames from dart:async and package:stack_trace)
+
+This exception was caught while trying to describe the user-relevant code of another error.
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY WIDGET INSPECTOR ╞══════════════════════════════════════════════════════════
+The following assertion was thrown:
+Looking up a deactivated widget's ancestor is unsafe.
+At this point the state of the widget's element tree is no longer stable.
+To safely refer to a widget's ancestor in its dispose() method, save a reference to the ancestor by
+calling dependOnInheritedWidgetOfExactType() in the widget's didChangeDependencies() method.
+
+When the exception was thrown, this was the stack:
+#0      Element._debugCheckStateIsActiveForAncestorLookup.<anonymous closure> (package:flutter/src/widgets/framework.dart:5062:9)
+#1      Element._debugCheckStateIsActiveForAncestorLookup (package:flutter/src/widgets/framework.dart:5076:6)
+#2      Element.visitAncestorElements (package:flutter/src/widgets/framework.dart:5187:12)
+#3      _describeRelevantUserCode (package:flutter/src/widgets/widget_inspector.dart:4342:13)
+#4      _parseDiagnosticsNode (package:flutter/src/widgets/widget_inspector.dart:4261:12)
+#5      debugTransformDebugCreator (package:flutter/src/widgets/widget_inspector.dart:4240:21)
+#6      _FlutterErrorDetailsNode.builder (package:flutter/src/foundation/assertions.dart:1300:31)
+#7      DiagnosticableNode.emptyBodyDescription (package:flutter/src/foundation/diagnostics.dart:2939:45)
+#8      TextTreeRenderer._debugRender (package:flutter/src/foundation/diagnostics.dart:1307:14)
+#9      TextTreeRenderer.render (package:flutter/src/foundation/diagnostics.dart:1137:14)
+#10     FlutterError.dumpErrorToConsole (package:flutter/src/foundation/assertions.dart:1030:13)
+#11     _defaultTestExceptionReporter (package:flutter_test/src/test_exception_reporter.dart:29:16)
+#12     TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1714:28)
+<asynchronous suspension>
+(elided 8 frames from dart:async and package:stack_trace)
+
+This exception was caught while trying to describe the user-relevant code of another error.
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:42 +130 -7: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: a day's times can be copied to other days and saved
+00:43 +131 -7: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: a day's times can be copied to other days and saved
+00:43 +132 -7: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: a day's times can be copied to other days and saved
+00:43 +132 -7: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/sign_up_test.dart: other failures show the message without a link
+══╡ EXCEPTION CAUGHT BY RENDERING LIBRARY ╞═════════════════════════════════════════════════════════
+The following assertion was thrown during layout:
+A RenderFlex overflowed by 29 pixels on the bottom.
+
+The overflowing RenderFlex has an orientation of Axis.vertical.
+The edge of the RenderFlex that is overflowing has been marked in the rendering with a yellow and
+black striped pattern. This is usually caused by the contents being too big for the RenderFlex.
+Consider applying a flex factor (e.g. using an Expanded widget) to force the children of the
+RenderFlex to fit within the available space instead of being sized to their natural size.
+This is considered an error condition because it indicates that there is content that cannot be
+seen. If the content is legitimately bigger than the available space, consider clipping it with a
+ClipRect widget before putting it in the flex, or using a scrollable container rather than a Flex,
+like a ListView.
+The specific RenderFlex in question is: RenderFlex#43706 DISPOSED OVERFLOWING:
+  creator: MultiChildRenderObjectElement#3c8e6(DEFUNCT) ←
+    SingleChildRenderObjectElement#8eeda(DEFUNCT) ← SingleChildRenderObjectElement#1e84f(DEFUNCT) ←
+    StatefulElement#63172(DEFUNCT) ← ParentDataElement<FlexParentData>#33361(DEFUNCT) ←
+    MultiChildRenderObjectElement#0ad8d(DEFUNCT) ← StatefulElement#3153b(DEFUNCT) ←
+    SingleChildRenderObjectElement#2bc2a(DEFUNCT) ← SingleChildRenderObjectElement#4b09f(DEFUNCT) ←
+    SingleChildRenderObjectElement#e1ed8(DEFUNCT) ← StatelessElement#84cd5(DEFUNCT) ←
+    StatefulElement#a6d19(DEFUNCT) ← ⋯
+  parentData: <none> (can use size)
+  constraints: BoxConstraints(w=112.0, 0.0<=h<=220.0)
+  size: Size(112.0, 220.0)
+  direction: vertical
+  mainAxisAlignment: start
+  mainAxisSize: min
+  crossAxisAlignment: start
+  textDirection: ltr
+  verticalDirection: down
+  spacing: 0.0
+◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:43 +132 -8: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: a day's times can be copied to other days and saved
+00:43 +132 -8: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/sign_up_test.dart: other failures show the message without a link [E]
+  Test failed. See exception logs above.
+  The test description was: other failures show the message without a link
+  
+══╡ EXCEPTION CAUGHT BY WIDGET INSPECTOR ╞══════════════════════════════════════════════════════════
+The following assertion was thrown:
+Looking up a deactivated widget's ancestor is unsafe.
+At this point the state of the widget's element tree is no longer stable.
+To safely refer to a widget's ancestor in its dispose() method, save a reference to the ancestor by
+calling dependOnInheritedWidgetOfExactType() in the widget's didChangeDependencies() method.
+
+When the exception was thrown, this was the stack:
+#0      Element._debugCheckStateIsActiveForAncestorLookup.<anonymous closure> (package:flutter/src/widgets/framework.dart:5062:9)
+#1      Element._debugCheckStateIsActiveForAncestorLookup (package:flutter/src/widgets/framework.dart:5076:6)
+#2      Element.visitAncestorElements (package:flutter/src/widgets/framework.dart:5187:12)
+#3      _describeRelevantUserCode (package:flutter/src/widgets/widget_inspector.dart:4342:13)
+#4      _parseDiagnosticsNode (package:flutter/src/widgets/widget_inspector.dart:4261:12)
+#5      debugTransformDebugCreator (package:flutter/src/widgets/widget_inspector.dart:4240:21)
+#6      _FlutterErrorDetailsNode.builder (package:flutter/src/foundation/assertions.dart:1300:31)
+#7      DiagnosticableNode.getProperties (package:flutter/src/foundation/diagnostics.dart:2943:68)
+#8      TextTreeRenderer._debugRender (package:flutter/src/foundation/diagnostics.dart:1270:63)
+#9      TextTreeRenderer.render (package:flutter/src/foundation/diagnostics.dart:1137:14)
+#10     FlutterError.dumpErrorToConsole (package:flutter/src/foundation/assertions.dart:1030:13)
+#11     _defaultTestExceptionReporter (package:flutter_test/src/test_exception_reporter.dart:29:16)
+#12     TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1714:28)
+<asynchronous suspension>
+(elided 8 frames from dart:async and package:stack_trace)
+
+This exception was caught while trying to describe the user-relevant code of another error.
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY WIDGET INSPECTOR ╞══════════════════════════════════════════════════════════
+The following assertion was thrown:
+Looking up a deactivated widget's ancestor is unsafe.
+At this point the state of the widget's element tree is no longer stable.
+To safely refer to a widget's ancestor in its dispose() method, save a reference to the ancestor by
+calling dependOnInheritedWidgetOfExactType() in the widget's didChangeDependencies() method.
+
+When the exception was thrown, this was the stack:
+#0      Element._debugCheckStateIsActiveForAncestorLookup.<anonymous closure> (package:flutter/src/widgets/framework.dart:5062:9)
+#1      Element._debugCheckStateIsActiveForAncestorLookup (package:flutter/src/widgets/framework.dart:5076:6)
+#2      Element.visitAncestorElements (package:flutter/src/widgets/framework.dart:5187:12)
+#3      _describeRelevantUserCode (package:flutter/src/widgets/widget_inspector.dart:4342:13)
+#4      _parseDiagnosticsNode (package:flutter/src/widgets/widget_inspector.dart:4261:12)
+#5      debugTransformDebugCreator (package:flutter/src/widgets/widget_inspector.dart:4240:21)
+#6      _FlutterErrorDetailsNode.builder (package:flutter/src/foundation/assertions.dart:1300:31)
+#7      DiagnosticableNode.emptyBodyDescription (package:flutter/src/foundation/diagnostics.dart:2939:45)
+#8      TextTreeRenderer._debugRender (package:flutter/src/foundation/diagnostics.dart:1307:14)
+#9      TextTreeRenderer.render (package:flutter/src/foundation/diagnostics.dart:1137:14)
+#10     FlutterError.dumpErrorToConsole (package:flutter/src/foundation/assertions.dart:1030:13)
+#11     _defaultTestExceptionReporter (package:flutter_test/src/test_exception_reporter.dart:29:16)
+#12     TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1714:28)
+<asynchronous suspension>
+(elided 8 frames from dart:async and package:stack_trace)
+
+This exception was caught while trying to describe the user-relevant code of another error.
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:44 +133 -8: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/welcome_onboarding_test.dart: the phone's Back button goes to the previous page
+00:44 +134 -8: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/welcome_onboarding_test.dart: the phone's Back button goes to the previous page
+00:44 +135 -8: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/welcome_onboarding_test.dart: the phone's Back button goes to the previous page
+00:44 +136 -8: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/welcome_onboarding_test.dart: the phone's Back button goes to the previous page
+00:44 +137 -8: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/welcome_onboarding_test.dart: the phone's Back button goes to the previous page
+══╡ EXCEPTION CAUGHT BY RENDERING LIBRARY ╞═════════════════════════════════════════════════════════
+The following assertion was thrown during layout:
+A RenderFlex overflowed by 29 pixels on the bottom.
+
+The overflowing RenderFlex has an orientation of Axis.vertical.
+The edge of the RenderFlex that is overflowing has been marked in the rendering with a yellow and
+black striped pattern. This is usually caused by the contents being too big for the RenderFlex.
+Consider applying a flex factor (e.g. using an Expanded widget) to force the children of the
+RenderFlex to fit within the available space instead of being sized to their natural size.
+This is considered an error condition because it indicates that there is content that cannot be
+seen. If the content is legitimately bigger than the available space, consider clipping it with a
+ClipRect widget before putting it in the flex, or using a scrollable container rather than a Flex,
+like a ListView.
+The specific RenderFlex in question is: RenderFlex#070d5 DISPOSED OVERFLOWING:
+  creator: MultiChildRenderObjectElement#743bd(DEFUNCT) ←
+    SingleChildRenderObjectElement#a1f7e(DEFUNCT) ← SingleChildRenderObjectElement#0595a(DEFUNCT) ←
+    StatefulElement#896bd(DEFUNCT) ← ParentDataElement<FlexParentData>#de827(DEFUNCT) ←
+    MultiChildRenderObjectElement#24cda(DEFUNCT) ← StatefulElement#11e5e(DEFUNCT) ←
+    SingleChildRenderObjectElement#cd2b1(DEFUNCT) ← SingleChildRenderObjectElement#6a9e5(DEFUNCT) ←
+    SingleChildRenderObjectElement#b16ef(DEFUNCT) ← StatelessElement#2ddbb(DEFUNCT) ←
+    StatefulElement#f5011(DEFUNCT) ← ⋯
+  parentData: <none> (can use size)
+  constraints: BoxConstraints(w=112.0, 0.0<=h<=220.0)
+  size: Size(112.0, 220.0)
+  direction: vertical
+  mainAxisAlignment: start
+  mainAxisSize: min
+  crossAxisAlignment: start
+  textDirection: ltr
+  verticalDirection: down
+  spacing: 0.0
+◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY RENDERING LIBRARY ╞═════════════════════════════════════════════════════════
+The following assertion was thrown during layout:
+A RenderFlex overflowed by 29 pixels on the bottom.
+
+The relevant error-causing widget was:
+  Column
+  Column:file:///C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/lib/ui/onboarding/widgets/onboarding_scenes.dart:109:26
+
+The overflowing RenderFlex has an orientation of Axis.vertical.
+The edge of the RenderFlex that is overflowing has been marked in the rendering with a yellow and
+black striped pattern. This is usually caused by the contents being too big for the RenderFlex.
+Consider applying a flex factor (e.g. using an Expanded widget) to force the children of the
+RenderFlex to fit within the available space instead of being sized to their natural size.
+This is considered an error condition because it indicates that there is content that cannot be
+seen. If the content is legitimately bigger than the available space, consider clipping it with a
+ClipRect widget before putting it in the flex, or using a scrollable container rather than a Flex,
+like a ListView.
+The specific RenderFlex in question is: RenderFlex#47974 relayoutBoundary=up3 OVERFLOWING:
+  creator: Column ← Transform ← Opacity ← AnimatedBuilder ← Expanded ← Row ← _TreeScene ← SizedBox ←
+    FittedBox ← ExcludeSemantics ← OnboardingScene ← _SceneHost ← ⋯
+  parentData: <none> (can use size)
+  constraints: BoxConstraints(w=112.0, 0.0<=h<=220.0)
+  size: Size(112.0, 220.0)
+  direction: vertical
+  mainAxisAlignment: start
+  mainAxisSize: min
+  crossAxisAlignment: start
+  textDirection: ltr
+  verticalDirection: down
+  spacing: 0.0
+◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY WIDGET INSPECTOR ╞══════════════════════════════════════════════════════════
+The following assertion was thrown:
+Looking up a deactivated widget's ancestor is unsafe.
+At this point the state of the widget's element tree is no longer stable.
+To safely refer to a widget's ancestor in its dispose() method, save a reference to the ancestor by
+calling dependOnInheritedWidgetOfExactType() in the widget's didChangeDependencies() method.
+
+When the exception was thrown, this was the stack:
+#0      Element._debugCheckStateIsActiveForAncestorLookup.<anonymous closure> (package:flutter/src/widgets/framework.dart:5062:9)
+#1      Element._debugCheckStateIsActiveForAncestorLookup (package:flutter/src/widgets/framework.dart:5076:6)
+#2      Element.visitAncestorElements (package:flutter/src/widgets/framework.dart:5187:12)
+#3      _describeRelevantUserCode (package:flutter/src/widgets/widget_inspector.dart:4342:13)
+#4      _parseDiagnosticsNode (package:flutter/src/widgets/widget_inspector.dart:4261:12)
+#5      debugTransformDebugCreator (package:flutter/src/widgets/widget_inspector.dart:4240:21)
+#6      _FlutterErrorDetailsNode.builder (package:flutter/src/foundation/assertions.dart:1300:31)
+#7      DiagnosticableNode.getProperties (package:flutter/src/foundation/diagnostics.dart:2943:68)
+#8      TextTreeRenderer._debugRender (package:flutter/src/foundation/diagnostics.dart:1270:63)
+#9      TextTreeRenderer.render (package:flutter/src/foundation/diagnostics.dart:1137:14)
+#10     FlutterError.dumpErrorToConsole (package:flutter/src/foundation/assertions.dart:1030:13)
+#11     TestWidgetsFlutterBinding._runTest.<anonymous closure> (package:flutter_test/src/binding.dart:1780:24)
+#12     FlutterError.reportError (package:flutter/src/foundation/assertions.dart:1193:14)
+#13     DebugOverflowIndicatorMixin._reportOverflow (package:flutter/src/rendering/debug_overflow_indicator.dart:259:18)
+#14     DebugOverflowIndicatorMixin.paintOverflowIndicator (package:flutter/src/rendering/debug_overflow_indicator.dart:329:7)
+#15     RenderFlex.paint.<anonymous closure> (package:flutter/src/rendering/flex.dart:1449:7)
+#16     RenderFlex.paint (package:flutter/src/rendering/flex.dart:1457:6)
+#17     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#18     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#19     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#20     RenderTransform.paint (package:flutter/src/rendering/proxy_box.dart:2756:17)
+#21     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#22     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#23     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#24     RenderOpacity.paint (package:flutter/src/rendering/proxy_box.dart:952:11)
+#25     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#26     PaintingContext._repaintCompositedChild (package:flutter/src/rendering/object.dart:180:11)
+#27     PaintingContext.repaintCompositedChild (package:flutter/src/rendering/object.dart:125:5)
+#28     PaintingContext._compositeChild (package:flutter/src/rendering/object.dart:276:7)
+#29     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:257:7)
+#30     RenderBoxContainerDefaultsMixin.defaultPaint (package:flutter/src/rendering/box.dart:3390:15)
+#31     RenderFlex.paint (package:flutter/src/rendering/flex.dart:1402:7)
+#32     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#33     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#34     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#35     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#36     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#37     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#38     PaintingContext.pushLayer (package:flutter/src/rendering/object.dart:522:12)
+#39     PaintingContext.pushTransform (package:flutter/src/rendering/object.dart:801:7)
+#40     RenderFittedBox._paintChildWithTransform (package:flutter/src/rendering/proxy_box.dart:2996:22)
+#41     RenderFittedBox.paint (package:flutter/src/rendering/proxy_box.dart:3026:15)
+#42     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#43     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#44     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#45     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#46     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#47     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#48     RenderTransform.paint (package:flutter/src/rendering/proxy_box.dart:2756:17)
+#49     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#50     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#51     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#52     RenderTransform.paint (package:flutter/src/rendering/proxy_box.dart:2756:17)
+#53     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#54     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#55     RenderShiftedBox.paint (package:flutter/src/rendering/shifted_box.dart:98:15)
+#56     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#57     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#58     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#59     PaintingContext.pushLayer (package:flutter/src/rendering/object.dart:522:12)
+#60     PaintingContext.pushClipPath (package:flutter/src/rendering/object.dart:737:7)
+#61     RenderClipPath.paint (package:flutter/src/rendering/proxy_box.dart:2025:25)
+#62     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#63     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#64     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#65     RenderDecoratedBox.paint (package:flutter/src/rendering/proxy_box.dart:2512:11)
+#66     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#67     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#68     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#69     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#70     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#71     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#72     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#73     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#74     RenderBoxContainerDefaultsMixin.defaultPaint (package:flutter/src/rendering/box.dart:3390:15)
+#75     RenderFlex.paint (package:flutter/src/rendering/flex.dart:1402:7)
+#76     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#77     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#78     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#79     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#80     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#81     _RenderSingleChildViewport.paint.paintContents (package:flutter/src/widgets/single_child_scroll_view.dart:550:17)
+#82     _RenderSingleChildViewport.paint (package:flutter/src/widgets/single_child_scroll_view.dart:564:9)
+#83     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#84     PaintingContext._repaintCompositedChild (package:flutter/src/rendering/object.dart:180:11)
+#85     PaintingContext.repaintCompositedChild (package:flutter/src/rendering/object.dart:125:5)
+#86     PipelineOwner.flushPaint (package:flutter/src/rendering/object.dart:1325:31)
+#87     PipelineOwner.flushPaint (package:flutter/src/rendering/object.dart:1335:15)
+#88     AutomatedTestWidgetsFlutterBinding.drawFrame (package:flutter_test/src/binding.dart:2438:31)
+#89     RendererBinding._handlePersistentFrameCallback (package:flutter/src/rendering/binding.dart:558:5)
+#90     SchedulerBinding._invokeFrameCallback (package:flutter/src/scheduler/binding.dart:1430:15)
+#91     SchedulerBinding.handleDrawFrame (package:flutter/src/scheduler/binding.dart:1345:9)
+#92     AutomatedTestWidgetsFlutterBinding.pump.<anonymous closure> (package:flutter_test/src/binding.dart:2261:9)
+#95     TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:74:41)
+#96     AutomatedTestWidgetsFlutterBinding.pump (package:flutter_test/src/binding.dart:2250:27)
+#97     WidgetTester.pumpAndSettle.<anonymous closure> (package:flutter_test/src/widget_tester.dart:719:23)
+<asynchronous suspension>
+#98     TestAsyncUtils.guard.<anonymous closure> (package:flutter_test/src/test_async_utils.dart:130:27)
+<asynchronous suspension>
+#99     main.<anonymous closure> (file:///C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/welcome_onboarding_test.dart:97:5)
+<asynchronous suspension>
+#100    testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#101    TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided 3 frames from dart:async and package:stack_trace)
+
+This exception was caught while trying to describe the user-relevant code of another error.
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY WIDGET INSPECTOR ╞══════════════════════════════════════════════════════════
+The following assertion was thrown:
+Looking up a deactivated widget's ancestor is unsafe.
+At this point the state of the widget's element tree is no longer stable.
+To safely refer to a widget's ancestor in its dispose() method, save a reference to the ancestor by
+calling dependOnInheritedWidgetOfExactType() in the widget's didChangeDependencies() method.
+
+When the exception was thrown, this was the stack:
+#0      Element._debugCheckStateIsActiveForAncestorLookup.<anonymous closure> (package:flutter/src/widgets/framework.dart:5062:9)
+#1      Element._debugCheckStateIsActiveForAncestorLookup (package:flutter/src/widgets/framework.dart:5076:6)
+#2      Element.visitAncestorElements (package:flutter/src/widgets/framework.dart:5187:12)
+#3      _describeRelevantUserCode (package:flutter/src/widgets/widget_inspector.dart:4342:13)
+#4      _parseDiagnosticsNode (package:flutter/src/widgets/widget_inspector.dart:4261:12)
+#5      debugTransformDebugCreator (package:flutter/src/widgets/widget_inspector.dart:4240:21)
+#6      _FlutterErrorDetailsNode.builder (package:flutter/src/foundation/assertions.dart:1300:31)
+#7      DiagnosticableNode.emptyBodyDescription (package:flutter/src/foundation/diagnostics.dart:2939:45)
+#8      TextTreeRenderer._debugRender (package:flutter/src/foundation/diagnostics.dart:1307:14)
+#9      TextTreeRenderer.render (package:flutter/src/foundation/diagnostics.dart:1137:14)
+#10     FlutterError.dumpErrorToConsole (package:flutter/src/foundation/assertions.dart:1030:13)
+#11     TestWidgetsFlutterBinding._runTest.<anonymous closure> (package:flutter_test/src/binding.dart:1780:24)
+#12     FlutterError.reportError (package:flutter/src/foundation/assertions.dart:1193:14)
+#13     DebugOverflowIndicatorMixin._reportOverflow (package:flutter/src/rendering/debug_overflow_indicator.dart:259:18)
+#14     DebugOverflowIndicatorMixin.paintOverflowIndicator (package:flutter/src/rendering/debug_overflow_indicator.dart:329:7)
+#15     RenderFlex.paint.<anonymous closure> (package:flutter/src/rendering/flex.dart:1449:7)
+#16     RenderFlex.paint (package:flutter/src/rendering/flex.dart:1457:6)
+#17     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#18     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#19     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#20     RenderTransform.paint (package:flutter/src/rendering/proxy_box.dart:2756:17)
+#21     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#22     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#23     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#24     RenderOpacity.paint (package:flutter/src/rendering/proxy_box.dart:952:11)
+#25     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#26     PaintingContext._repaintCompositedChild (package:flutter/src/rendering/object.dart:180:11)
+#27     PaintingContext.repaintCompositedChild (package:flutter/src/rendering/object.dart:125:5)
+#28     PaintingContext._compositeChild (package:flutter/src/rendering/object.dart:276:7)
+#29     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:257:7)
+#30     RenderBoxContainerDefaultsMixin.defaultPaint (package:flutter/src/rendering/box.dart:3390:15)
+#31     RenderFlex.paint (package:flutter/src/rendering/flex.dart:1402:7)
+#32     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#33     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#34     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#35     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#36     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#37     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#38     PaintingContext.pushLayer (package:flutter/src/rendering/object.dart:522:12)
+#39     PaintingContext.pushTransform (package:flutter/src/rendering/object.dart:801:7)
+#40     RenderFittedBox._paintChildWithTransform (package:flutter/src/rendering/proxy_box.dart:2996:22)
+#41     RenderFittedBox.paint (package:flutter/src/rendering/proxy_box.dart:3026:15)
+#42     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#43     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#44     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#45     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#46     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#47     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#48     RenderTransform.paint (package:flutter/src/rendering/proxy_box.dart:2756:17)
+#49     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#50     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#51     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#52     RenderTransform.paint (package:flutter/src/rendering/proxy_box.dart:2756:17)
+#53     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#54     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#55     RenderShiftedBox.paint (package:flutter/src/rendering/shifted_box.dart:98:15)
+#56     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#57     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#58     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#59     PaintingContext.pushLayer (package:flutter/src/rendering/object.dart:522:12)
+#60     PaintingContext.pushClipPath (package:flutter/src/rendering/object.dart:737:7)
+#61     RenderClipPath.paint (package:flutter/src/rendering/proxy_box.dart:2025:25)
+#62     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#63     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#64     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#65     RenderDecoratedBox.paint (package:flutter/src/rendering/proxy_box.dart:2512:11)
+#66     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#67     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#68     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#69     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#70     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#71     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#72     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#73     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#74     RenderBoxContainerDefaultsMixin.defaultPaint (package:flutter/src/rendering/box.dart:3390:15)
+#75     RenderFlex.paint (package:flutter/src/rendering/flex.dart:1402:7)
+#76     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#77     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#78     RenderProxyBoxMixin.paint (package:flutter/src/rendering/proxy_box.dart:143:13)
+#79     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#80     PaintingContext.paintChild (package:flutter/src/rendering/object.dart:265:13)
+#81     _RenderSingleChildViewport.paint.paintContents (package:flutter/src/widgets/single_child_scroll_view.dart:550:17)
+#82     _RenderSingleChildViewport.paint (package:flutter/src/widgets/single_child_scroll_view.dart:564:9)
+#83     RenderObject._paintWithContext (package:flutter/src/rendering/object.dart:3580:7)
+#84     PaintingContext._repaintCompositedChild (package:flutter/src/rendering/object.dart:180:11)
+#85     PaintingContext.repaintCompositedChild (package:flutter/src/rendering/object.dart:125:5)
+#86     PipelineOwner.flushPaint (package:flutter/src/rendering/object.dart:1325:31)
+#87     PipelineOwner.flushPaint (package:flutter/src/rendering/object.dart:1335:15)
+#88     AutomatedTestWidgetsFlutterBinding.drawFrame (package:flutter_test/src/binding.dart:2438:31)
+#89     RendererBinding._handlePersistentFrameCallback (package:flutter/src/rendering/binding.dart:558:5)
+#90     SchedulerBinding._invokeFrameCallback (package:flutter/src/scheduler/binding.dart:1430:15)
+#91     SchedulerBinding.handleDrawFrame (package:flutter/src/scheduler/binding.dart:1345:9)
+#92     AutomatedTestWidgetsFlutterBinding.pump.<anonymous closure> (package:flutter_test/src/binding.dart:2261:9)
+#95     TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:74:41)
+#96     AutomatedTestWidgetsFlutterBinding.pump (package:flutter_test/src/binding.dart:2250:27)
+#97     WidgetTester.pumpAndSettle.<anonymous closure> (package:flutter_test/src/widget_tester.dart:719:23)
+<asynchronous suspension>
+#98     TestAsyncUtils.guard.<anonymous closure> (package:flutter_test/src/test_async_utils.dart:130:27)
+<asynchronous suspension>
+#99     main.<anonymous closure> (file:///C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/welcome_onboarding_test.dart:97:5)
+<asynchronous suspension>
+#100    testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#101    TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided 3 frames from dart:async and package:stack_trace)
+
+This exception was caught while trying to describe the user-relevant code of another error.
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following message was thrown:
+Multiple exceptions (4) were detected during the running of the current test, and at least one was
+unexpected.
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:45 +137 -9: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/core/exam_tree_test.dart: paints without errors, bare or full
+00:45 +137 -9: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/welcome_onboarding_test.dart: the phone's Back button goes to the previous page [E]
+  Test failed. See exception logs above.
+  The test description was: the phone's Back button goes to the previous page
+  
+00:45 +137 -9: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/sign_up_test.dart: the footer link opens Sign in
+══╡ EXCEPTION CAUGHT BY RENDERING LIBRARY ╞═════════════════════════════════════════════════════════
+The following assertion was thrown during layout:
+A RenderFlex overflowed by 29 pixels on the bottom.
+
+The overflowing RenderFlex has an orientation of Axis.vertical.
+The edge of the RenderFlex that is overflowing has been marked in the rendering with a yellow and
+black striped pattern. This is usually caused by the contents being too big for the RenderFlex.
+Consider applying a flex factor (e.g. using an Expanded widget) to force the children of the
+RenderFlex to fit within the available space instead of being sized to their natural size.
+This is considered an error condition because it indicates that there is content that cannot be
+seen. If the content is legitimately bigger than the available space, consider clipping it with a
+ClipRect widget before putting it in the flex, or using a scrollable container rather than a Flex,
+like a ListView.
+The specific RenderFlex in question is: RenderFlex#cee6f DISPOSED OVERFLOWING:
+  creator: MultiChildRenderObjectElement#ce01a(DEFUNCT) ←
+    SingleChildRenderObjectElement#2db88(DEFUNCT) ← SingleChildRenderObjectElement#bdd4b(DEFUNCT) ←
+    StatefulElement#870dc(DEFUNCT) ← ParentDataElement<FlexParentData>#e4427(DEFUNCT) ←
+    MultiChildRenderObjectElement#9816b(DEFUNCT) ← StatefulElement#d47fb(DEFUNCT) ←
+    SingleChildRenderObjectElement#b43c7(DEFUNCT) ← SingleChildRenderObjectElement#de6b9(DEFUNCT) ←
+    SingleChildRenderObjectElement#25aea(DEFUNCT) ← StatelessElement#0dbf3(DEFUNCT) ←
+    StatefulElement#239c2(DEFUNCT) ← ⋯
+  parentData: <none> (can use size)
+  constraints: BoxConstraints(w=112.0, 0.0<=h<=220.0)
+  size: Size(112.0, 220.0)
+  direction: vertical
+  mainAxisAlignment: start
+  mainAxisSize: min
+  crossAxisAlignment: start
+  textDirection: ltr
+  verticalDirection: down
+  spacing: 0.0
+◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:45 +137 -10: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/core/exam_tree_test.dart: paints without errors, bare or full
+00:45 +137 -10: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/sign_up_test.dart: the footer link opens Sign in [E]
+  Test failed. See exception logs above.
+  The test description was: the footer link opens Sign in
+  
+══╡ EXCEPTION CAUGHT BY WIDGET INSPECTOR ╞══════════════════════════════════════════════════════════
+The following assertion was thrown:
+Looking up a deactivated widget's ancestor is unsafe.
+At this point the state of the widget's element tree is no longer stable.
+To safely refer to a widget's ancestor in its dispose() method, save a reference to the ancestor by
+calling dependOnInheritedWidgetOfExactType() in the widget's didChangeDependencies() method.
+
+When the exception was thrown, this was the stack:
+#0      Element._debugCheckStateIsActiveForAncestorLookup.<anonymous closure> (package:flutter/src/widgets/framework.dart:5062:9)
+#1      Element._debugCheckStateIsActiveForAncestorLookup (package:flutter/src/widgets/framework.dart:5076:6)
+#2      Element.visitAncestorElements (package:flutter/src/widgets/framework.dart:5187:12)
+#3      _describeRelevantUserCode (package:flutter/src/widgets/widget_inspector.dart:4342:13)
+#4      _parseDiagnosticsNode (package:flutter/src/widgets/widget_inspector.dart:4261:12)
+#5      debugTransformDebugCreator (package:flutter/src/widgets/widget_inspector.dart:4240:21)
+#6      _FlutterErrorDetailsNode.builder (package:flutter/src/foundation/assertions.dart:1300:31)
+#7      DiagnosticableNode.getProperties (package:flutter/src/foundation/diagnostics.dart:2943:68)
+#8      TextTreeRenderer._debugRender (package:flutter/src/foundation/diagnostics.dart:1270:63)
+#9      TextTreeRenderer.render (package:flutter/src/foundation/diagnostics.dart:1137:14)
+#10     FlutterError.dumpErrorToConsole (package:flutter/src/foundation/assertions.dart:1030:13)
+#11     _defaultTestExceptionReporter (package:flutter_test/src/test_exception_reporter.dart:29:16)
+#12     TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1714:28)
+<asynchronous suspension>
+(elided 8 frames from dart:async and package:stack_trace)
+
+This exception was caught while trying to describe the user-relevant code of another error.
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY WIDGET INSPECTOR ╞══════════════════════════════════════════════════════════
+The following assertion was thrown:
+Looking up a deactivated widget's ancestor is unsafe.
+At this point the state of the widget's element tree is no longer stable.
+To safely refer to a widget's ancestor in its dispose() method, save a reference to the ancestor by
+calling dependOnInheritedWidgetOfExactType() in the widget's didChangeDependencies() method.
+
+When the exception was thrown, this was the stack:
+#0      Element._debugCheckStateIsActiveForAncestorLookup.<anonymous closure> (package:flutter/src/widgets/framework.dart:5062:9)
+#1      Element._debugCheckStateIsActiveForAncestorLookup (package:flutter/src/widgets/framework.dart:5076:6)
+#2      Element.visitAncestorElements (package:flutter/src/widgets/framework.dart:5187:12)
+#3      _describeRelevantUserCode (package:flutter/src/widgets/widget_inspector.dart:4342:13)
+#4      _parseDiagnosticsNode (package:flutter/src/widgets/widget_inspector.dart:4261:12)
+#5      debugTransformDebugCreator (package:flutter/src/widgets/widget_inspector.dart:4240:21)
+#6      _FlutterErrorDetailsNode.builder (package:flutter/src/foundation/assertions.dart:1300:31)
+#7      DiagnosticableNode.emptyBodyDescription (package:flutter/src/foundation/diagnostics.dart:2939:45)
+#8      TextTreeRenderer._debugRender (package:flutter/src/foundation/diagnostics.dart:1307:14)
+#9      TextTreeRenderer.render (package:flutter/src/foundation/diagnostics.dart:1137:14)
+#10     FlutterError.dumpErrorToConsole (package:flutter/src/foundation/assertions.dart:1030:13)
+#11     _defaultTestExceptionReporter (package:flutter_test/src/test_exception_reporter.dart:29:16)
+#12     TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1714:28)
+<asynchronous suspension>
+(elided 8 frames from dart:async and package:stack_trace)
+
+This exception was caught while trying to describe the user-relevant code of another error.
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:46 +138 -10: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: a date change marks one date as a day off
+00:46 +139 -10: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: a date change marks one date as a day off
+00:47 +140 -10: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: a date change marks one date as a day off
+00:47 +141 -10: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: a date change marks one date as a day off
+00:47 +142 -10: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: a date change marks one date as a day off
+00:47 +142 -10: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/sign_up_test.dart: Continue with Google creates the account when switched on
+══╡ EXCEPTION CAUGHT BY RENDERING LIBRARY ╞═════════════════════════════════════════════════════════
+The following assertion was thrown during layout:
+A RenderFlex overflowed by 29 pixels on the bottom.
+
+The overflowing RenderFlex has an orientation of Axis.vertical.
+The edge of the RenderFlex that is overflowing has been marked in the rendering with a yellow and
+black striped pattern. This is usually caused by the contents being too big for the RenderFlex.
+Consider applying a flex factor (e.g. using an Expanded widget) to force the children of the
+RenderFlex to fit within the available space instead of being sized to their natural size.
+This is considered an error condition because it indicates that there is content that cannot be
+seen. If the content is legitimately bigger than the available space, consider clipping it with a
+ClipRect widget before putting it in the flex, or using a scrollable container rather than a Flex,
+like a ListView.
+The specific RenderFlex in question is: RenderFlex#a88de DISPOSED OVERFLOWING:
+  creator: MultiChildRenderObjectElement#5d00f(DEFUNCT) ←
+    SingleChildRenderObjectElement#d7556(DEFUNCT) ← SingleChildRenderObjectElement#46776(DEFUNCT) ←
+    StatefulElement#d0181(DEFUNCT) ← ParentDataElement<FlexParentData>#16d7a(DEFUNCT) ←
+    MultiChildRenderObjectElement#3eee8(DEFUNCT) ← StatefulElement#54687(DEFUNCT) ←
+    SingleChildRenderObjectElement#7ec85(DEFUNCT) ← SingleChildRenderObjectElement#441e0(DEFUNCT) ←
+    SingleChildRenderObjectElement#a2079(DEFUNCT) ← StatelessElement#c39e2(DEFUNCT) ←
+    StatefulElement#759cb(DEFUNCT) ← ⋯
+  parentData: <none> (can use size)
+  constraints: BoxConstraints(w=112.0, 0.0<=h<=220.0)
+  size: Size(112.0, 220.0)
+  direction: vertical
+  mainAxisAlignment: start
+  mainAxisSize: min
+  crossAxisAlignment: start
+  textDirection: ltr
+  verticalDirection: down
+  spacing: 0.0
+◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:47 +142 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: a date change marks one date as a day off
+00:47 +142 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/sign_up_test.dart: Continue with Google creates the account when switched on [E]
+  Test failed. See exception logs above.
+  The test description was: Continue with Google creates the account when switched on
+  
+══╡ EXCEPTION CAUGHT BY WIDGET INSPECTOR ╞══════════════════════════════════════════════════════════
+The following assertion was thrown:
+Looking up a deactivated widget's ancestor is unsafe.
+At this point the state of the widget's element tree is no longer stable.
+To safely refer to a widget's ancestor in its dispose() method, save a reference to the ancestor by
+calling dependOnInheritedWidgetOfExactType() in the widget's didChangeDependencies() method.
+
+When the exception was thrown, this was the stack:
+#0      Element._debugCheckStateIsActiveForAncestorLookup.<anonymous closure> (package:flutter/src/widgets/framework.dart:5062:9)
+#1      Element._debugCheckStateIsActiveForAncestorLookup (package:flutter/src/widgets/framework.dart:5076:6)
+#2      Element.visitAncestorElements (package:flutter/src/widgets/framework.dart:5187:12)
+#3      _describeRelevantUserCode (package:flutter/src/widgets/widget_inspector.dart:4342:13)
+#4      _parseDiagnosticsNode (package:flutter/src/widgets/widget_inspector.dart:4261:12)
+#5      debugTransformDebugCreator (package:flutter/src/widgets/widget_inspector.dart:4240:21)
+#6      _FlutterErrorDetailsNode.builder (package:flutter/src/foundation/assertions.dart:1300:31)
+#7      DiagnosticableNode.getProperties (package:flutter/src/foundation/diagnostics.dart:2943:68)
+#8      TextTreeRenderer._debugRender (package:flutter/src/foundation/diagnostics.dart:1270:63)
+#9      TextTreeRenderer.render (package:flutter/src/foundation/diagnostics.dart:1137:14)
+#10     FlutterError.dumpErrorToConsole (package:flutter/src/foundation/assertions.dart:1030:13)
+#11     _defaultTestExceptionReporter (package:flutter_test/src/test_exception_reporter.dart:29:16)
+#12     TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1714:28)
+<asynchronous suspension>
+(elided 8 frames from dart:async and package:stack_trace)
+
+This exception was caught while trying to describe the user-relevant code of another error.
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY WIDGET INSPECTOR ╞══════════════════════════════════════════════════════════
+The following assertion was thrown:
+Looking up a deactivated widget's ancestor is unsafe.
+At this point the state of the widget's element tree is no longer stable.
+To safely refer to a widget's ancestor in its dispose() method, save a reference to the ancestor by
+calling dependOnInheritedWidgetOfExactType() in the widget's didChangeDependencies() method.
+
+When the exception was thrown, this was the stack:
+#0      Element._debugCheckStateIsActiveForAncestorLookup.<anonymous closure> (package:flutter/src/widgets/framework.dart:5062:9)
+#1      Element._debugCheckStateIsActiveForAncestorLookup (package:flutter/src/widgets/framework.dart:5076:6)
+#2      Element.visitAncestorElements (package:flutter/src/widgets/framework.dart:5187:12)
+#3      _describeRelevantUserCode (package:flutter/src/widgets/widget_inspector.dart:4342:13)
+#4      _parseDiagnosticsNode (package:flutter/src/widgets/widget_inspector.dart:4261:12)
+#5      debugTransformDebugCreator (package:flutter/src/widgets/widget_inspector.dart:4240:21)
+#6      _FlutterErrorDetailsNode.builder (package:flutter/src/foundation/assertions.dart:1300:31)
+#7      DiagnosticableNode.emptyBodyDescription (package:flutter/src/foundation/diagnostics.dart:2939:45)
+#8      TextTreeRenderer._debugRender (package:flutter/src/foundation/diagnostics.dart:1307:14)
+#9      TextTreeRenderer.render (package:flutter/src/foundation/diagnostics.dart:1137:14)
+#10     FlutterError.dumpErrorToConsole (package:flutter/src/foundation/assertions.dart:1030:13)
+#11     _defaultTestExceptionReporter (package:flutter_test/src/test_exception_reporter.dart:29:16)
+#12     TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1714:28)
+<asynchronous suspension>
+(elided 8 frames from dart:async and package:stack_trace)
+
+This exception was caught while trying to describe the user-relevant code of another error.
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:47 +143 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: a date change marks one date as a day off
+00:48 +144 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/core/plan_components_test.dart: DateDay describes itself in words for screen readers
+00:48 +145 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/core/plan_components_test.dart: DateDay describes itself in words for screen readers
+00:48 +146 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: a removed date change is deleted when saving
+00:48 +147 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: a removed date change is deleted when saving
+00:49 +148 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: a removed date change is deleted when saving
+00:49 +149 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: a removed date change is deleted when saving
+00:49 +150 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: a removed date change is deleted when saving
+00:50 +151 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/core/status_and_session_row_test.dart: a status label shows the mark and the words together
+00:50 +152 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/core/status_and_session_row_test.dart: a status label shows the mark and the words together
+00:50 +153 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/core/status_and_session_row_test.dart: a status label shows the mark and the words together
+00:51 +154 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/core/status_and_session_row_test.dart: a status label shows the mark and the words together
 unhandled element <metadata/>; Picture key: Svg loader
-01:27 +171: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: a date change marks one date as a day off
-01:29 +172: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: a date change marks one date as a day off
-01:30 +173: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/exams/exam_flow_test.dart: "Your exams" on the Plan tab lists exams with days left
-01:30 +174: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/exams/exam_flow_test.dart: "Your exams" on the Plan tab lists exams with days left
-01:31 +175: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/exams/exam_flow_test.dart: "Your exams" on the Plan tab lists exams with days left
-01:31 +176: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/exams/exam_flow_test.dart: "Your exams" on the Plan tab lists exams with days left
-01:31 +177: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/exams/exam_flow_test.dart: "Your exams" on the Plan tab lists exams with days left
-01:31 +178: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/exams/exam_flow_test.dart: "Your exams" on the Plan tab lists exams with days left
-01:31 +179: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/exams/exam_flow_test.dart: "Your exams" on the Plan tab lists exams with days left
-01:31 +180: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/exams/exam_flow_test.dart: "Your exams" on the Plan tab lists exams with days left
-01:32 +181: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/exams/exam_flow_test.dart: "Your exams" on the Plan tab lists exams with days left
-01:32 +182: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/exams/exam_flow_test.dart: "Your exams" on the Plan tab lists exams with days left
-01:32 +183: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/exams/exam_flow_test.dart: "Your exams" on the Plan tab lists exams with days left
-01:32 +184: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/exams/exam_flow_test.dart: "Your exams" on the Plan tab lists exams with days left
-01:32 +185: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/exams/exam_flow_test.dart: "Your exams" on the Plan tab lists exams with days left
-01:33 +186: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/home/home_screen_test.dart: with no exam, Home asks for one
-01:33 +187: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/home/home_screen_test.dart: with no exam, Home asks for one
-01:34 +188: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/home/home_screen_test.dart: with no exam, Home asks for one
-01:35 +189: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/generate_plan_flow_test.dart: Home leads to a reviewed plan that is saved in one batch
-01:36 +190: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/generate_plan_flow_test.dart: Home leads to a reviewed plan that is saved in one batch
-01:36 +191: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/generate_plan_flow_test.dart: Home leads to a reviewed plan that is saved in one batch
-01:36 +192: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/generate_plan_flow_test.dart: Home leads to a reviewed plan that is saved in one batch
-01:37 +193: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/generate_plan_flow_test.dart: Home leads to a reviewed plan that is saved in one batch
-01:38 +194: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/generate_plan_flow_test.dart: Home leads to a reviewed plan that is saved in one batch
-01:39 +195: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/generate_plan_flow_test.dart: Home leads to a reviewed plan that is saved in one batch
-01:39 +196: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/generate_plan_flow_test.dart: Home leads to a reviewed plan that is saved in one batch
-01:39 +197: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/generate_plan_flow_test.dart: Home leads to a reviewed plan that is saved in one batch
-══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
-The following TestFailure was thrown running a test:
-Expected: exactly one matching candidate
-  Actual: _TextWidgetFinder:<Found 0 widgets with text "TODAY'S FOCUS": []>
-   Which: means none were found but one was expected
-
-When the exception was thrown, this was the stack:
-#4      main.<anonymous closure> (file:///C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/generate_plan_flow_test.dart:88:5)
-<asynchronous suspension>
-#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
-<asynchronous suspension>
-#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
-<asynchronous suspension>
-<asynchronous suspension>
-(elided one frame from package:stack_trace)
-
-This was caught by the test expectation on the following line:
-  file:///C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/generate_plan_flow_test.dart line 88
-The test description was:
-  Home leads to a reviewed plan that is saved in one batch
-════════════════════════════════════════════════════════════════════════════════════════════════════
-01:41 +197 -1: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/schedule_views_test.dart: Home shows Today's focus with the up-next session
-01:41 +197 -1: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/generate_plan_flow_test.dart: Home leads to a reviewed plan that is saved in one batch [E]
-  Test failed. See exception logs above.
-  The test description was: Home leads to a reviewed plan that is saved in one batch
-  
-01:43 +197 -1: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/generate_plan_flow_test.dart: a new plan replaces upcoming planned sessions but keeps finished ones (M17)
-══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
-The following StateError was thrown running a test:
-Bad state: No element
-
-When the exception was thrown, this was the stack:
-#0      Iterable.single (dart:core/iterable.dart:694:25)
-#1      WidgetController.element (package:flutter_test/src/controller.dart:888:30)
-#2      WidgetController.ensureVisible (package:flutter_test/src/controller.dart:2389:32)
-#3      tapVisible (file:///C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/helpers/pump_app.dart:75:16)
-#4      main.<anonymous closure> (file:///C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/generate_plan_flow_test.dart:118:11)
-<asynchronous suspension>
-#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
-<asynchronous suspension>
-#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
-<asynchronous suspension>
-<asynchronous suspension>
-(elided one frame from package:stack_trace)
-
-The test description was:
-  a new plan replaces upcoming planned sessions but keeps finished ones (M17)
-════════════════════════════════════════════════════════════════════════════════════════════════════
-01:43 +197 -2: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/schedule_views_test.dart: Home shows Today's focus with the up-next session
-01:43 +197 -2: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/generate_plan_flow_test.dart: a new plan replaces upcoming planned sessions but keeps finished ones (M17) [E]
-  Test failed. See exception logs above.
-  The test description was: a new plan replaces upcoming planned sessions but keeps finished ones (M17)
-  
-01:44 +197 -2: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/schedule_views_test.dart: Home shows Today's focus with the up-next session
-══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
-The following TestFailure was thrown running a test:
-Expected: exactly one matching candidate
-  Actual: _TextWidgetFinder:<Found 0 widgets with text "TODAY'S FOCUS": []>
-   Which: means none were found but one was expected
-
-When the exception was thrown, this was the stack:
-#4      main.<anonymous closure> (file:///C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/schedule_views_test.dart:70:5)
-<asynchronous suspension>
-#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
-<asynchronous suspension>
-#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
-<asynchronous suspension>
-<asynchronous suspension>
-(elided one frame from package:stack_trace)
-
-This was caught by the test expectation on the following line:
-  file:///C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/schedule_views_test.dart line 70
-The test description was:
-  Home shows Today's focus with the up-next session
-════════════════════════════════════════════════════════════════════════════════════════════════════
-01:44 +197 -3: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/profile/profile_hub_test.dart: Exams and topics opens the exam list, and back returns
-01:44 +197 -3: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/schedule_views_test.dart: Home shows Today's focus with the up-next session [E]
-  Test failed. See exception logs above.
-  The test description was: Home shows Today's focus with the up-next session
-  
-01:44 +198 -3: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/profile/profile_hub_test.dart: Exams and topics opens the exam list, and back returns
-01:45 +198 -3: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/schedule_views_test.dart: with nothing today, Home shows the next day's session
-══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
-The following TestFailure was thrown running a test:
-Expected: exactly one matching candidate
-  Actual: _TextWidgetFinder:<Found 0 widgets with text "UP NEXT": []>
-   Which: means none were found but one was expected
-
-When the exception was thrown, this was the stack:
-#4      main.<anonymous closure> (file:///C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/schedule_views_test.dart:92:5)
-<asynchronous suspension>
-#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
-<asynchronous suspension>
-#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
-<asynchronous suspension>
-<asynchronous suspension>
-(elided one frame from package:stack_trace)
-
-This was caught by the test expectation on the following line:
-  file:///C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/schedule_views_test.dart line 92
-The test description was:
-  with nothing today, Home shows the next day's session
-════════════════════════════════════════════════════════════════════════════════════════════════════
-01:45 +198 -4: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/profile/profile_hub_test.dart: Exams and topics opens the exam list, and back returns
-01:45 +198 -4: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/schedule_views_test.dart: with nothing today, Home shows the next day's session [E]
-  Test failed. See exception logs above.
-  The test description was: with nothing today, Home shows the next day's session
-  
-01:46 +199 -4: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/profile/profile_hub_test.dart: Exams and topics opens the exam list, and back returns
-01:47 +200 -4: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/profile/profile_hub_test.dart: Exams and topics opens the exam list, and back returns
-01:48 +201 -4: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/progress/progress_screen_test.dart: Overview: "X% prepared" from confirmed minutes only, and a topic list with leaves and the student's own completion
-01:49 +202 -4: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/progress/progress_screen_test.dart: Overview: "X% prepared" from confirmed minutes only, and a topic list with leaves and the student's own completion
-01:49 +203 -4: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/progress/progress_screen_test.dart: Overview: "X% prepared" from confirmed minutes only, and a topic list with leaves and the student's own completion
-01:50 +203 -4: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/profile/profile_hub_test.dart: How to read your progress opens the guide
+00:51 +155 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: leaving with unsaved changes asks first
+00:51 +156 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: leaving with unsaved changes asks first
+00:51 +157 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: leaving with unsaved changes asks first
+00:52 +158 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: leaving with unsaved changes asks first
+00:52 +159 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: leaving with unsaved changes asks first
+00:52 +160 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/dev/component_gallery_test.dart: every component lays out at the default text size
+00:52 +161 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/dev/component_gallery_test.dart: every component lays out at the default text size
+00:53 +162 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/dev/component_gallery_test.dart: every component lays out at the default text size
+00:54 +163 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/dev/component_gallery_test.dart: every component lays out at the default text size
 unhandled element <metadata/>; Picture key: Svg loader
-01:50 +204 -4: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/progress/progress_screen_test.dart: Overview: "X% prepared" from confirmed minutes only, and a topic list with leaves and the student's own completion
-01:51 +205 -4: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/progress/progress_screen_test.dart: Overview: "X% prepared" from confirmed minutes only, and a topic list with leaves and the student's own completion
-01:51 +206 -4: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/progress/progress_screen_test.dart: Overview: "X% prepared" from confirmed minutes only, and a topic list with leaves and the student's own completion
-01:52 +207 -4: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/recovery/recovery_flow_test.dart: Home reminds without storing; opening the review stores one pending proposal; "Not now" keeps it pending; Accept adds the moved session
-01:53 +208 -4: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/recovery/recovery_flow_test.dart: Home reminds without storing; opening the review stores one pending proposal; "Not now" keeps it pending; Accept adds the moved session
-01:54 +208 -4: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/progress/progress_screen_test.dart: "What do these mean?" explains Tendra's words
+00:54 +164 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/dev/component_gallery_test.dart: every component lays out at the default text size
+00:55 +165 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/dev/component_gallery_test.dart: every component lays out at very large system text
+00:56 +166 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/exams/exam_flow_test.dart: "Your exams" on the Plan tab lists exams with days left
+00:57 +167 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/exams/exam_flow_test.dart: "Your exams" on the Plan tab lists exams with days left
+00:57 +168 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/exams/exam_flow_test.dart: "Your exams" on the Plan tab lists exams with days left
+00:57 +169 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/exams/exam_flow_test.dart: "Your exams" on the Plan tab lists exams with days left
+00:57 +170 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/exams/exam_flow_test.dart: "Your exams" on the Plan tab lists exams with days left
+00:57 +171 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/exams/exam_flow_test.dart: "Your exams" on the Plan tab lists exams with days left
+00:58 +172 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/exams/exam_flow_test.dart: "Your exams" on the Plan tab lists exams with days left
+00:58 +173 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/exams/exam_flow_test.dart: "Your exams" on the Plan tab lists exams with days left
+00:58 +174 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/exams/exam_flow_test.dart: "Your exams" on the Plan tab lists exams with days left
+00:58 +175 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/exams/exam_flow_test.dart: "Your exams" on the Plan tab lists exams with days left
+00:58 +176 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/exams/exam_flow_test.dart: "Your exams" on the Plan tab lists exams with days left
+00:58 +177 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/exams/exam_flow_test.dart: "Your exams" on the Plan tab lists exams with days left
+01:00 +178 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/exams/exam_flow_test.dart: "Your exams" on the Plan tab lists exams with days left
+01:02 +179 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/exams/exam_flow_test.dart: "Your exams" on the Plan tab lists exams with days left
+01:02 +180 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/generate_plan_flow_test.dart: Home leads to a reviewed plan that is saved in one batch
+01:03 +181 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/generate_plan_flow_test.dart: Home leads to a reviewed plan that is saved in one batch
+01:03 +182 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/generate_plan_flow_test.dart: Home leads to a reviewed plan that is saved in one batch
+01:04 +183 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/generate_plan_flow_test.dart: Home leads to a reviewed plan that is saved in one batch
+01:05 +184 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/generate_plan_flow_test.dart: Home leads to a reviewed plan that is saved in one batch
+01:06 +185 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/generate_plan_flow_test.dart: Home leads to a reviewed plan that is saved in one batch
+01:07 +186 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/generate_plan_flow_test.dart: Home leads to a reviewed plan that is saved in one batch
+01:07 +187 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/exams/exam_flow_test.dart: creating an exam validates, saves and opens its topics
+01:07 +188 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/exams/exam_flow_test.dart: creating an exam validates, saves and opens its topics
+01:09 +189 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/profile/profile_hub_test.dart: Exams and topics opens the exam list, and back returns
+01:10 +190 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/profile/profile_hub_test.dart: Exams and topics opens the exam list, and back returns
+01:11 +191 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/profile/profile_hub_test.dart: Exams and topics opens the exam list, and back returns
+01:12 +192 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/profile/profile_hub_test.dart: Exams and topics opens the exam list, and back returns
+01:12 +193 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/progress/progress_screen_test.dart: Overview: "X% prepared" from confirmed minutes only, and a topic list with leaves and the student's own completion
+01:14 +194 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/progress/progress_screen_test.dart: Overview: "X% prepared" from confirmed minutes only, and a topic list with leaves and the student's own completion
+01:14 +195 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/recovery/recovery_flow_test.dart: Home reminds without storing; opening the review stores one pending proposal; "Not now" keeps it pending; Accept adds the moved session
+01:14 +196 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/recovery/recovery_flow_test.dart: Home reminds without storing; opening the review stores one pending proposal; "Not now" keeps it pending; Accept adds the moved session
+01:15 +196 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/profile/profile_hub_test.dart: How to read your progress opens the guide
 unhandled element <metadata/>; Picture key: Svg loader
-01:55 +209 -4: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/recovery/recovery_flow_test.dart: Home reminds without storing; opening the review stores one pending proposal; "Not now" keeps it pending; Accept adds the moved session
-01:55 +209 -4: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/schedule_views_test.dart: a home week day opens that day on the Plan tab
-══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
-The following TestFailure was thrown running a test:
-Expected: exactly one matching candidate
-  Actual: _TextWidgetFinder:<Found 0 widgets with text "2 sessions this week. Days with a bar have
-study planned; tap one to see it.": []>
-   Which: means none were found but one was expected
-
-When the exception was thrown, this was the stack:
-#4      main.<anonymous closure> (file:///C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/schedule_views_test.dart:157:5)
-<asynchronous suspension>
-#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
-<asynchronous suspension>
-#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
-<asynchronous suspension>
-<asynchronous suspension>
-(elided one frame from package:stack_trace)
-
-This was caught by the test expectation on the following line:
-  file:///C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/schedule_views_test.dart line 157
-The test description was:
-  a home week day opens that day on the Plan tab
-════════════════════════════════════════════════════════════════════════════════════════════════════
-01:55 +209 -5: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/recovery/recovery_flow_test.dart: Home reminds without storing; opening the review stores one pending proposal; "Not now" keeps it pending; Accept adds the moved session
-01:55 +209 -5: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/schedule_views_test.dart: a home week day opens that day on the Plan tab [E]
-  Test failed. See exception logs above.
-  The test description was: a home week day opens that day on the Plan tab
-  
-01:57 +210 -5: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/recovery/recovery_flow_test.dart: Home reminds without storing; opening the review stores one pending proposal; "Not now" keeps it pending; Accept adds the moved session
+01:15 +197 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/recovery/recovery_flow_test.dart: Home reminds without storing; opening the review stores one pending proposal; "Not now" keeps it pending; Accept adds the moved session
+01:16 +198 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/recovery/recovery_flow_test.dart: Home reminds without storing; opening the review stores one pending proposal; "Not now" keeps it pending; Accept adds the moved session
+01:16 +199 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/recovery/recovery_flow_test.dart: Home reminds without storing; opening the review stores one pending proposal; "Not now" keeps it pending; Accept adds the moved session
+01:17 +200 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/recovery/recovery_flow_test.dart: Home reminds without storing; opening the review stores one pending proposal; "Not now" keeps it pending; Accept adds the moved session
+01:17 +200 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/progress/progress_screen_test.dart: "What do these mean?" explains Tendra's words
 unhandled element <metadata/>; Picture key: Svg loader
-01:58 +211 -5: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/session/focus_session_test.dart: start, pause, resume, then the time-up pause and Finish
-01:59 +212 -5: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/session/focus_session_test.dart: start, pause, resume, then the time-up pause and Finish
-01:59 +213 -5: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/session/missed_sessions_test.dart: Home says which sessions need you; "Mark all as missed" asks first and changes only those sessions
-02:01 +214 -5: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/session/missed_sessions_test.dart: Home says which sessions need you; "Mark all as missed" asks first and changes only those sessions
-02:01 +215 -5: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/topics/topic_crud_flow_test.dart: READ: empty state, then topics of the selected exam
-02:01 +216 -5: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/topics/topic_crud_flow_test.dart: READ: empty state, then topics of the selected exam
-02:01 +217 -5: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/topics/topic_crud_flow_test.dart: READ: empty state, then topics of the selected exam
-02:01 +218 -5: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/topics/topic_crud_flow_test.dart: READ: empty state, then topics of the selected exam
-02:01 +219 -5: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/topics/topic_crud_flow_test.dart: READ: empty state, then topics of the selected exam
-02:02 +220 -5: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/topics/topic_crud_flow_test.dart: READ: empty state, then topics of the selected exam
-02:02 +221 -5: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/topics/topic_crud_flow_test.dart: READ: empty state, then topics of the selected exam
-02:02 +222 -5: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/topics/topic_crud_flow_test.dart: READ: empty state, then topics of the selected exam
-02:02 +223 -5: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/topics/topic_crud_flow_test.dart: READ: empty state, then topics of the selected exam
-02:02 +224 -5: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/topics/topic_crud_flow_test.dart: READ: empty state, then topics of the selected exam
-02:02 +225 -5: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/topics/topic_crud_flow_test.dart: READ: empty state, then topics of the selected exam
-02:02 +226 -5: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/topics/topic_crud_flow_test.dart: READ: empty state, then topics of the selected exam
-02:03 +227 -5: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/topics/topic_crud_flow_test.dart: READ: empty state, then topics of the selected exam
-02:03 +228 -5: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/topics/topic_crud_flow_test.dart: READ: empty state, then topics of the selected exam
-02:04 +229 -5: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/session/focus_session_test.dart: a session left running when the app closed is interrupted, and the student confirms what happened
-02:05 +230 -5: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/session/focus_session_test.dart: a session left running when the app closed is interrupted, and the student confirms what happened
-02:05 +231 -5: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/session/focus_session_test.dart: a session left running when the app closed is interrupted, and the student confirms what happened
-══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
-The following StateError was thrown running a test:
-Bad state: No element
-
-When the exception was thrown, this was the stack:
-#0      Iterable.single (dart:core/iterable.dart:694:25)
-#1      WidgetController.element (package:flutter_test/src/controller.dart:888:30)
-#2      WidgetController.ensureVisible (package:flutter_test/src/controller.dart:2389:32)
-#3      tapVisible (file:///C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/helpers/pump_app.dart:75:16)
-#4      main.<anonymous closure> (file:///C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/session/focus_session_test.dart:230:11)
-<asynchronous suspension>
-#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
-<asynchronous suspension>
-#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
-<asynchronous suspension>
-<asynchronous suspension>
-(elided one frame from package:stack_trace)
-
-The test description was:
-  a session left running when the app closed is interrupted, and the student confirms what happened
-════════════════════════════════════════════════════════════════════════════════════════════════════
-02:05 +231 -6: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/topics/topic_crud_flow_test.dart: CREATE: validation, then save to the parent exam
-02:05 +231 -6: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/session/focus_session_test.dart: a session left running when the app closed is interrupted, and the student confirms what happened [E]
-  Test failed. See exception logs above.
-  The test description was: a session left running when the app closed is interrupted, and the student confirms what happened
-  
-02:07 +232 -6: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/topics/topic_crud_flow_test.dart: CREATE: no confidence is pre-selected; saving unrated works
-02:09 +233 -6: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/topics/topic_crud_flow_test.dart: CREATE: a failed save keeps the form open with a message
-02:10 +234 -6: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/topics/topic_crud_flow_test.dart: UPDATE: the form is pre-filled and saves changes
-02:11 +235 -6: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/topics/topic_crud_flow_test.dart: UPDATE: tapping the chosen rating again clears it
-02:12 +236 -6: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/topics/topic_crud_flow_test.dart: DELETE: asks first; Cancel keeps the topic, Delete removes it
-02:13 +237 -6: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/topics/topic_crud_flow_test.dart: DELETE: a failure is reported and the topic stays
-02:14 +238 -6: Some tests failed.
+01:17 +201 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/recovery/recovery_flow_test.dart: Home reminds without storing; opening the review stores one pending proposal; "Not now" keeps it pending; Accept adds the moved session
+01:18 +202 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/recovery/recovery_flow_test.dart: Home reminds without storing; opening the review stores one pending proposal; "Not now" keeps it pending; Accept adds the moved session
+01:18 +203 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/recovery/recovery_flow_test.dart: Home reminds without storing; opening the review stores one pending proposal; "Not now" keeps it pending; Accept adds the moved session
+01:20 +204 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/recovery/recovery_flow_test.dart: Home reminds without storing; opening the review stores one pending proposal; "Not now" keeps it pending; Accept adds the moved session
+unhandled element <metadata/>; Picture key: Svg loader
+01:20 +205 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/session/focus_session_test.dart: start, pause, resume, then the time-up pause and Finish
+01:21 +206 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/session/focus_session_test.dart: start, pause, resume, then the time-up pause and Finish
+01:21 +207 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/session/focus_session_test.dart: start, pause, resume, then the time-up pause and Finish
+01:22 +208 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/session/focus_session_test.dart: start, pause, resume, then the time-up pause and Finish
+01:23 +209 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/session/focus_session_test.dart: start, pause, resume, then the time-up pause and Finish
+01:23 +210 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/session/missed_sessions_test.dart: Home says which sessions need you; "Mark all as missed" asks first and changes only those sessions
+01:24 +211 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/session/missed_sessions_test.dart: Home says which sessions need you; "Mark all as missed" asks first and changes only those sessions
+01:25 +212 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/session/missed_sessions_test.dart: Home says which sessions need you; "Mark all as missed" asks first and changes only those sessions
+01:26 +213 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/session/missed_sessions_test.dart: Home says which sessions need you; "Mark all as missed" asks first and changes only those sessions
+01:27 +214 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/session/missed_sessions_test.dart: Home says which sessions need you; "Mark all as missed" asks first and changes only those sessions
+01:27 +215 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/session/missed_sessions_test.dart: Home says which sessions need you; "Mark all as missed" asks first and changes only those sessions
+01:27 +216 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/session/missed_sessions_test.dart: Home says which sessions need you; "Mark all as missed" asks first and changes only those sessions
+01:27 +217 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/session/missed_sessions_test.dart: Home says which sessions need you; "Mark all as missed" asks first and changes only those sessions
+01:27 +218 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/session/missed_sessions_test.dart: Home says which sessions need you; "Mark all as missed" asks first and changes only those sessions
+01:27 +219 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/session/missed_sessions_test.dart: Home says which sessions need you; "Mark all as missed" asks first and changes only those sessions
+01:27 +220 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/session/missed_sessions_test.dart: Home says which sessions need you; "Mark all as missed" asks first and changes only those sessions
+01:28 +221 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/topics/topic_crud_flow_test.dart: READ: empty state, then topics of the selected exam
+01:28 +222 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/topics/topic_crud_flow_test.dart: READ: empty state, then topics of the selected exam
+01:29 +223 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/session/missed_sessions_test.dart: "Done" without the timer credits only the minutes the student confirms
+01:29 +224 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/topics/topic_crud_flow_test.dart: CREATE: validation, then save to the parent exam
+01:30 +225 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/topics/topic_crud_flow_test.dart: CREATE: validation, then save to the parent exam
+01:30 +226 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/topics/topic_crud_flow_test.dart: CREATE: validation, then save to the parent exam
+01:31 +227 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/topics/topic_crud_flow_test.dart: CREATE: no confidence is pre-selected; saving unrated works
+01:32 +228 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/topics/topic_crud_flow_test.dart: CREATE: a failed save keeps the form open with a message
+01:33 +229 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/topics/topic_crud_flow_test.dart: UPDATE: the form is pre-filled and saves changes
+01:34 +230 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/topics/topic_crud_flow_test.dart: UPDATE: tapping the chosen rating again clears it
+01:34 +231 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/topics/topic_crud_flow_test.dart: DELETE: asks first; Cancel keeps the topic, Delete removes it
+01:35 +232 -11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/topics/topic_crud_flow_test.dart: DELETE: a failure is reported and the topic stays
+01:36 +233 -11: Some tests failed.
 
 Failing tests:
-  C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/generate_plan_flow_test.dart: Home leads to a reviewed plan that is saved in one batch
-  C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/generate_plan_flow_test.dart: a new plan replaces upcoming planned sessions but keeps finished ones (M17)
-  C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/schedule_views_test.dart: Home shows Today's focus with the up-next session
-  C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/schedule_views_test.dart: a home week day opens that day on the Plan tab
-  ... and 2 more
+  C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/sign_up_test.dart: Continue with Google creates the account when switched on
+  C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/sign_up_test.dart: a valid form creates the account and opens Home
+  C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/sign_up_test.dart: an email already in use offers a way to Sign in
+  C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/sign_up_test.dart: field errors appear on submit, then update while typing
+  ... and 7 more

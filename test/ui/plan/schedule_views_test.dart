@@ -151,9 +151,7 @@ void main() {
     await pumpWith(tester, todaysPlan);
 
     expect(
-      find.text(
-        '2 sessions this week. Tap a day to see it.',
-      ),
+      find.text('2 sessions this week. Tap a day to see it.'),
       findsOneWidget,
     );
   });

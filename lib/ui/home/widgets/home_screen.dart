@@ -186,7 +186,12 @@ class _Greeting extends StatelessWidget {
                         ),
                     ],
                   ),
-                  style: TendraText.headline,
+                  // 28, not 36: "Good afternoon," stays on one line
+                  // beside Pip's window, and the name goes under it.
+                  style: TendraText.headline.copyWith(
+                    fontSize: 28,
+                    height: 34 / 28,
+                  ),
                 ),
               ),
             ],
@@ -194,7 +199,7 @@ class _Greeting extends StatelessWidget {
         ),
         const SizedBox(width: TendraSpace.s12),
         // Pip's one appearance on Home (D3: no words of its own here).
-        const PipNiche(size: PipNicheSize.medium),
+        const PipNiche(size: PipNicheSize.medium, lively: true),
       ],
     );
   }

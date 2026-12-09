@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -68,6 +69,7 @@ class PipFigure extends StatefulWidget {
     this.action = PipAction.pop,
     this.idle = true,
     this.showShadow = true,
+    this.actionEvery,
   });
 
   /// Pip's width. The height follows (130 / 120 of it).
@@ -80,6 +82,11 @@ class PipFigure extends StatefulWidget {
 
   /// The soft ground shadow under Pip's feet.
   final bool showShadow;
+
+  /// When set, Pip does a small action again this often while on screen
+  /// (a hop, then its own action, in turn). Used on Home so Pip feels
+  /// alive. Off in tests and with "Remove animations".
+  final Duration? actionEvery;
 
   static const aspect = 130 / 120;
 
@@ -98,6 +105,11 @@ class _PipFigureState extends State<PipFigure> with TickerProviderStateMixin {
   );
   bool _started = false;
 
+  /// The action playing now: the first one, a tap's hop, or an encore.
+  late PipAction _current = widget.action;
+  Timer? _encore;
+  int _encores = 0;
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -107,23 +119,37 @@ class _PipFigureState extends State<PipFigure> with TickerProviderStateMixin {
       _act.value = 1;
       return;
     }
-    _play();
+    _play(widget.action);
     if (widget.idle && TendraMotion.loopsEnabled) _idle.repeat();
+    final every = widget.actionEvery;
+    if (every != null && TendraMotion.loopsEnabled) {
+      _encore = Timer.periodic(every, (_) {
+        if (!mounted || _act.isAnimating) return;
+        _encores++;
+        _play(_encores.isOdd ? PipAction.hop : widget.action);
+      });
+    }
   }
 
-  void _play() {
-    if (widget.action == PipAction.none || TendraMotion.reduced(context)) {
+  void _play(PipAction action) {
+    if (action == PipAction.none || TendraMotion.reduced(context)) {
       _act.value = 1;
       return;
     }
-    _act.duration = widget.action == PipAction.pop
+    // The builder reads this on every frame of the action.
+    _current = action;
+    _act.duration = action == PipAction.pop
         ? const Duration(milliseconds: 600)
         : const Duration(milliseconds: 900);
     _act.forward(from: 0);
   }
 
+  /// A tap always gets a happy hop.
+  void _tapped() => _play(PipAction.hop);
+
   @override
   void dispose() {
+    _encore?.cancel();
     _idle.dispose();
     _act.dispose();
     super.dispose();
@@ -158,7 +184,7 @@ class _PipFigureState extends State<PipFigure> with TickerProviderStateMixin {
 
     return ExcludeSemantics(
       child: GestureDetector(
-        onTap: _play,
+        onTap: _tapped,
         child: SizedBox(
           width: w,
           height: h,
@@ -172,16 +198,21 @@ class _PipFigureState extends State<PipFigure> with TickerProviderStateMixin {
               final breath = 1 + 0.022 * math.sin(t * 2 * math.pi * 3);
               final blink = (t > 0.86 && t < 0.9) ? 0.12 : 1.0;
               final sway = 0.07 * math.sin(t * 2 * math.pi);
+              // A soft float, and a glance to one side mid-loop.
+              final bob = -1.6 * math.sin(t * 2 * math.pi * 2);
+              final glance = (t > 0.42 && t < 0.62)
+                  ? 2.2 * math.sin((t - 0.42) / 0.2 * math.pi)
+                  : 0.0;
 
               // The action.
-              var lift = 0.0;
+              var lift = bob;
               var squashX = 1.0;
               var squashY = 1.0;
               var armTurn = 0.0;
               var popScale = 1.0;
               var popOpacity = 1.0;
               var sparkle = 0.0;
-              switch (widget.action) {
+              switch (_current) {
                 case PipAction.wave:
                   armTurn = a >= 1 ? 0 : -0.42 * math.sin(a * 4 * math.pi);
                 case PipAction.hop:
@@ -238,10 +269,13 @@ class _PipFigureState extends State<PipFigure> with TickerProviderStateMixin {
                               children: [
                                 cape,
                                 body,
-                                at(
-                                  const Offset(60, 66),
-                                  Matrix4.diagonal3Values(1, blink, 1),
-                                  eyes,
+                                Transform.translate(
+                                  offset: Offset(glance * s, 0),
+                                  child: at(
+                                    const Offset(60, 66),
+                                    Matrix4.diagonal3Values(1, blink, 1),
+                                    eyes,
+                                  ),
                                 ),
                                 mouth,
                                 at(

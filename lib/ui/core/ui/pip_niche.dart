@@ -64,10 +64,15 @@ class PipNiche extends StatelessWidget {
     super.key,
     this.size = PipNicheSize.large,
     this.pose = PipPose.greeting,
+    this.lively = false,
   });
 
   final PipNicheSize size;
   final PipPose pose;
+
+  /// Pip hops or waves again every few seconds (Home only, owner request
+  /// 10 Dec 2026). Tapping Pip always makes it hop.
+  final bool lively;
 
   @override
   Widget build(BuildContext context) {
@@ -102,6 +107,7 @@ class PipNiche extends StatelessWidget {
                   look: pose.motion.$1,
                   action: pose.motion.$2,
                   showShadow: false,
+                  actionEvery: lively ? const Duration(seconds: 7) : null,
                 ),
               ),
               // The ground line is drawn last, on top of Pip's feet.

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:tendra/routing/routes.dart';
+import 'package:tendra/ui/onboarding/widgets/onboarding_scenes.dart';
 import 'package:tendra/ui/core/themes/tendra_colors.dart';
 import 'package:tendra/ui/core/themes/tendra_motion.dart';
 import 'package:tendra/ui/core/themes/tendra_theme.dart';
@@ -14,7 +14,6 @@ import 'package:tendra/ui/core/ui/tendra_reveal.dart';
 class _OnboardingPage {
   const _OnboardingPage({
     required this.overline,
-    required this.asset,
     required this.title,
     required this.accent,
     required this.body,
@@ -22,7 +21,6 @@ class _OnboardingPage {
 
   /// Short spaced capitals above the title, as on Welcome.
   final String overline;
-  final String asset;
 
   /// The upright start of the title, then its last words in italic bark,
   /// like "Grow at your *own pace.*" on Welcome.
@@ -34,7 +32,6 @@ class _OnboardingPage {
 const _pages = [
   _OnboardingPage(
     overline: 'YOUR EXAMS',
-    asset: 'assets/onboarding/exam_tree.svg',
     title: 'Every exam grows its ',
     accent: 'own tree',
     body:
@@ -43,7 +40,6 @@ const _pages = [
   ),
   _OnboardingPage(
     overline: 'YOUR TIME',
-    asset: 'assets/onboarding/study_time.svg',
     title: 'Plan around the ',
     accent: 'time you have',
     body:
@@ -52,7 +48,6 @@ const _pages = [
   ),
   _OnboardingPage(
     overline: 'YOUR PLAN',
-    asset: 'assets/onboarding/recovery.svg',
     title: 'Missed a session? Your plan can ',
     accent: 'grow around it',
     body:
@@ -182,6 +177,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                       itemBuilder: (context, index) => AnimatedBuilder(
                         animation: _controller,
                         builder: (context, _) => _OnboardingPageView(
+                          index: index,
                           page: _pages[index],
                           // How far this page is from the centre: 0 when
                           // fully shown, ±1 when a whole page away.
@@ -302,12 +298,18 @@ class _Segment extends StatelessWidget {
   }
 }
 
-/// One page (polished 10 Dec 2026, owner request): the drawing in a mint
-/// window with one rounder corner, where the branch grows in from the left
-/// when the page opens; then a centred overline, title and paragraph.
+/// One page (redesigned 10 Dec 2026, owner request): a small animated scene
+/// of Tendra at work in a mint window with one rounder corner, then a
+/// centred overline, title and paragraph.
 class _OnboardingPageView extends StatelessWidget {
-  const _OnboardingPageView({required this.page, required this.offset});
+  const _OnboardingPageView({
+    required this.index,
+    required this.page,
+    required this.offset,
+  });
 
+  /// Which scene to play (see onboarding_scenes.dart).
+  final int index;
   final _OnboardingPage page;
 
   /// Distance from the centre in pages (0 = fully shown).
@@ -324,7 +326,7 @@ class _OnboardingPageView extends StatelessWidget {
       builder: (context, box) {
         // The window takes up to about half the page height, and less on
         // short screens or with large system text.
-        final windowHeight = (box.maxHeight * 0.5).clamp(160.0, 300.0);
+        final windowHeight = (box.maxHeight * 0.52).clamp(180.0, 320.0);
 
         // Scrolls when the text is too tall (large system text, small
         // phones); otherwise the content sits in the middle of the page.
@@ -349,17 +351,14 @@ class _OnboardingPageView extends StatelessWidget {
                       ),
                     ),
                     clipBehavior: Clip.antiAlias,
-                    padding: const EdgeInsets.all(TendraSpace.s24),
+                    padding: const EdgeInsets.fromLTRB(20, 24, 20, 20),
                     // Depth: the drawing lags behind the page while
                     // swiping and shrinks slightly as it leaves.
                     child: Transform.translate(
                       offset: Offset(offset * width * 0.25, 0),
                       child: Transform.scale(
                         scale: 1 - distance * 0.1,
-                        child: _GrowingDrawing(
-                          asset: page.asset,
-                          active: distance < 0.5,
-                        ),
+                        child: _SceneHost(index: index, active: distance < 0.5),
                       ),
                     ),
                   ),
@@ -421,77 +420,52 @@ class _OnboardingPageView extends StatelessWidget {
   }
 }
 
-/// The page's drawing, revealed from left to right the first time its page
-/// is shown, so the branch seems to grow and its leaves open in turn.
-/// With "reduce motion" on it is simply there.
-class _GrowingDrawing extends StatefulWidget {
-  const _GrowingDrawing({required this.asset, required this.active});
+/// Plays a page's scene once when the page is shown. A page that leaves the
+/// screen is rebuilt when the student swipes back, so its scene plays again. With "reduce motion" on, the
+/// scene's last frame is simply there.
+class _SceneHost extends StatefulWidget {
+  const _SceneHost({required this.index, required this.active});
 
-  final String asset;
+  final int index;
 
   /// True while this page is (mostly) on screen.
   final bool active;
 
   @override
-  State<_GrowingDrawing> createState() => _GrowingDrawingState();
+  State<_SceneHost> createState() => _SceneHostState();
 }
 
-class _GrowingDrawingState extends State<_GrowingDrawing>
+class _SceneHostState extends State<_SceneHost>
     with SingleTickerProviderStateMixin {
-  late final _grow = AnimationController(
+  late final _play = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 1100),
-  );
-  late final _curve = CurvedAnimation(
-    parent: _grow,
-    curve: Curves.easeInOutCubic,
+    duration: const Duration(milliseconds: 2600),
   );
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (TendraMotion.reduced(context)) _grow.value = 1;
+    if (TendraMotion.reduced(context)) _play.value = 1;
     _maybeStart();
   }
 
   @override
-  void didUpdateWidget(_GrowingDrawing old) {
+  void didUpdateWidget(_SceneHost old) {
     super.didUpdateWidget(old);
     _maybeStart();
   }
 
   void _maybeStart() {
-    if (widget.active && _grow.isDismissed) _grow.forward();
+    if (widget.active && _play.isDismissed) _play.forward();
   }
 
   @override
   void dispose() {
-    _curve.dispose();
-    _grow.dispose();
+    _play.dispose();
     super.dispose();
   }
 
   @override
-  Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: _curve,
-      builder: (context, child) =>
-          ClipRect(clipper: _RevealClipper(_curve.value), child: child),
-      child: SvgPicture.asset(widget.asset),
-    );
-  }
-}
-
-/// Shows the left [fraction] of its child.
-class _RevealClipper extends CustomClipper<Rect> {
-  const _RevealClipper(this.fraction);
-
-  final double fraction;
-
-  @override
-  Rect getClip(Size size) =>
-      Rect.fromLTWH(0, 0, size.width * fraction, size.height);
-
-  @override
-  bool shouldReclip(_RevealClipper old) => old.fraction != fraction;
+  Widget build(BuildContext context) =>
+      OnboardingScene(index: widget.index, t: _play);
 }
