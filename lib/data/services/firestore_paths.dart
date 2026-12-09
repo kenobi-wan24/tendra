@@ -48,6 +48,11 @@ class FirestorePaths {
   CollectionReference<Map<String, dynamic>> plans(String uid) =>
       user(uid).collection('plans');
 
+  /// Recovery proposals and their outcomes (M24). Never deleted: they are
+  /// the recovery history.
+  CollectionReference<Map<String, dynamic>> recoveries(String uid) =>
+      user(uid).collection('recoveries');
+
   /// The student's preferences, e.g. the timer mode (M21).
   DocumentReference<Map<String, dynamic>> preferences(String uid) =>
       user(uid).collection('settings').doc('preferences');

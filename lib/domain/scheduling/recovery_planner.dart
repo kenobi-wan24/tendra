@@ -150,8 +150,9 @@ abstract final class RecoveryPlanner {
 
   /// The work waiting for new times, joined per exam and topic.
   ///
-  /// [excludedSessionIds] are sessions already handled: recovered by an
-  /// accepted proposal, or left as they are after a confirmed reject (M24).
+  /// [excludedSessionIds] are sessions left as they are after a confirmed
+  /// reject (M24). [movedMinutes] are unfinished minutes per session that an
+  /// accepted proposal already moved; only the rest can be proposed again.
   /// Work for an exam that is already over is left out (passed exams are
   /// never re-planned).
   static List<RecoveryWork> workFrom({
@@ -159,6 +160,7 @@ abstract final class RecoveryPlanner {
     required Map<String, DateTime> examDates,
     required DateTime now,
     Set<String> excludedSessionIds = const {},
+    Map<String, int> movedMinutes = const {},
   }) {
     final today = DateKey.dateOnly(now);
     final sorted = [...sessions]
@@ -167,7 +169,8 @@ abstract final class RecoveryPlanner {
     final order = <String>[];
     for (final session in sorted) {
       if (excludedSessionIds.contains(session.id)) continue;
-      final minutes = unfinishedMinutesOf(session);
+      final minutes =
+          unfinishedMinutesOf(session) - (movedMinutes[session.id] ?? 0);
       if (minutes <= 0) continue;
       final examDate = examDates[session.examId];
       if (examDate == null || DateKey.dateOnly(examDate).isBefore(today)) {

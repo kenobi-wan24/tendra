@@ -57,6 +57,8 @@ class StudySession {
     this.endedAt,
     this.interruptedAt,
     this.confirmedAt,
+    this.recoveryId,
+    this.recoveredFromSessionIds = const [],
   });
 
   final String id;
@@ -104,6 +106,17 @@ class StudySession {
   /// When the student confirmed what happened to a session whose time
   /// passed without the timer (missed, partly done or done; M16).
   final DateTime? confirmedAt;
+
+  /// Set on a session created by an accepted recovery proposal (M24). Its
+  /// row shows the label "Moved" (O-2).
+  final String? recoveryId;
+
+  /// The missed or partly done sessions whose unfinished work this session
+  /// carries (O-2). Empty for an ordinary planned session.
+  final List<String> recoveredFromSessionIds;
+
+  /// A session that recovers unfinished work ("Moved", O-2).
+  bool get isRecovered => recoveryId != null;
 
   bool get isPaused => pausedAt != null;
 
@@ -159,6 +172,11 @@ class StudySession {
       endedAt: (map['endedAt'] as DateTime?)?.toLocal(),
       interruptedAt: (map['interruptedAt'] as DateTime?)?.toLocal(),
       confirmedAt: (map['confirmedAt'] as DateTime?)?.toLocal(),
+      recoveryId: map['recoveryId'] as String?,
+      recoveredFromSessionIds: [
+        for (final id in map['recoveredFromSessionIds'] as List? ?? const [])
+          if (id is String) id,
+      ],
     );
   }
 }

@@ -117,13 +117,36 @@ service cloud.firestore {
       // start, pause/resume, finish, end early and interruption.
       // Missed-session confirmation and recovery add more later.
       match /sessions/{sessionId} {
-        function validNewSession(data) {
+        // A new session comes from a saved plan (planId) or from an
+        // accepted recovery proposal (recoveryId + the sessions it
+        // recovers, O-2, M24). Never both.
+        function fromPlan(data) {
           return data.keys().hasAll(['examId', 'topicId', 'plannedStart',
                                      'plannedMinutes', 'status', 'planId',
                                      'createdAt', 'updatedAt'])
             && data.keys().hasOnly(['examId', 'topicId', 'plannedStart',
                                     'plannedMinutes', 'status', 'planId',
                                     'createdAt', 'updatedAt'])
+            && isText(data.planId, 1, 200);
+        }
+
+        function fromRecovery(data) {
+          return data.keys().hasAll(['examId', 'topicId', 'plannedStart',
+                                     'plannedMinutes', 'status', 'recoveryId',
+                                     'recoveredFromSessionIds',
+                                     'createdAt', 'updatedAt'])
+            && data.keys().hasOnly(['examId', 'topicId', 'plannedStart',
+                                    'plannedMinutes', 'status', 'recoveryId',
+                                    'recoveredFromSessionIds',
+                                    'createdAt', 'updatedAt'])
+            && isText(data.recoveryId, 1, 200)
+            && data.recoveredFromSessionIds is list
+            && data.recoveredFromSessionIds.size() >= 1
+            && data.recoveredFromSessionIds.size() <= 50;
+        }
+
+        function validNewSession(data) {
+          return (fromPlan(data) || fromRecovery(data))
             && isText(data.examId, 1, 200)
             && isText(data.topicId, 1, 200)
             && data.plannedStart is timestamp
@@ -132,7 +155,6 @@ service cloud.firestore {
             && data.plannedMinutes >= 15
             && data.plannedMinutes <= 90
             && data.status == 'planned'
-            && isText(data.planId, 1, 200)
             && data.createdAt == request.time
             && data.updatedAt == request.time;
         }
@@ -232,6 +254,75 @@ service cloud.firestore {
           && request.resource.data.updatedAt == request.time
           && (supersede() || startTimer() || pauseOrResume() || endTimer()
               || interrupt() || confirmInterruption() || confirmPassed());
+        allow delete: if false;
+      }
+
+      // ---------- users/{uid}/recoveries/{recoveryId} (M19, M24) ----------
+      // Recovery proposals and their outcomes: the recovery history. Stored
+      // as pending the first time the student opens the review. A pending
+      // proposal can only be accepted (or modified), rejected or
+      // superseded, once. Never deleted.
+      match /recoveries/{recoveryId} {
+        function smallList(value, maxSize) {
+          return value is list && value.size() <= maxSize;
+        }
+
+        function recChanged() {
+          return request.resource.data.diff(resource.data).affectedKeys();
+        }
+
+        function recTo(status) { return request.resource.data.status == status; }
+
+        function decidedNow() {
+          return request.resource.data.decidedAt == request.time
+            && request.resource.data.updatedAt == request.time;
+        }
+
+        allow read: if isOwner(uid);
+        allow create: if isOwner(uid)
+          && request.resource.data.keys().hasAll(['status', 'items', 'unfit',
+                                                   'sourceSessionIds',
+                                                   'createdAt', 'updatedAt'])
+          && request.resource.data.keys().hasOnly(['status', 'items', 'unfit',
+                                                    'sourceSessionIds',
+                                                    'replacesRecoveryId',
+                                                    'changeReason',
+                                                    'createdAt', 'updatedAt'])
+          && request.resource.data.status == 'pending'
+          && smallList(request.resource.data.items, 100)
+          && smallList(request.resource.data.unfit, 100)
+          && smallList(request.resource.data.sourceSessionIds, 200)
+          && request.resource.data.sourceSessionIds.size() >= 1
+          && (!('replacesRecoveryId' in request.resource.data)
+              || isText(request.resource.data.replacesRecoveryId, 1, 200))
+          && (!('changeReason' in request.resource.data)
+              || request.resource.data.changeReason == 'timesChanged')
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.updatedAt == request.time;
+        allow update: if isOwner(uid)
+          && resource.data.status == 'pending'
+          && decidedNow()
+          && (
+            // Accept as proposed: the items stay as they were.
+            (recTo('accepted')
+              && recChanged().hasOnly(['status', 'decidedAt', 'updatedAt']))
+            // Accept after changing a time.
+            || (recTo('modified')
+              && smallList(request.resource.data.items, 100)
+              && recChanged().hasOnly(['status', 'items', 'decidedAt',
+                                       'updatedAt']))
+            // "Keep current plan": nothing else changes.
+            || (recTo('rejected')
+              && recChanged().hasOnly(['status', 'decidedAt', 'updatedAt']))
+            // Replaced by a new plan (O-3) or a fresh proposal (M24).
+            || (recTo('superseded')
+              && ((isText(request.resource.data.supersededByPlanId, 1, 200)
+                   && recChanged().hasOnly(['status', 'supersededByPlanId',
+                                            'decidedAt', 'updatedAt']))
+                || (isText(request.resource.data.replacedByRecoveryId, 1, 200)
+                   && recChanged().hasOnly(['status', 'replacedByRecoveryId',
+                                            'decidedAt', 'updatedAt']))))
+          );
         allow delete: if false;
       }
 

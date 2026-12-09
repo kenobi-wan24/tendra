@@ -43,6 +43,7 @@ class SessionFirestoreService {
     required String scope,
     required List<PlannedSession> sessions,
     required List<String> replacedSessionIds,
+    List<String> pendingRecoveryIds = const [],
   }) {
     final plan = _paths.plans(uid).doc();
     final batch = _db.batch()
@@ -69,6 +70,15 @@ class SessionFirestoreService {
       batch.update(_paths.sessions(uid).doc(id), {
         'status': SessionStatus.superseded.stored,
         'supersededByPlanId': plan.id,
+        'updatedAt': FieldValue.serverTimestamp(),
+      });
+    }
+    // A new plan replaces a pending recovery proposal (O-3, M24).
+    for (final id in pendingRecoveryIds) {
+      batch.update(_paths.recoveries(uid).doc(id), {
+        'status': 'superseded',
+        'supersededByPlanId': plan.id,
+        'decidedAt': FieldValue.serverTimestamp(),
         'updatedAt': FieldValue.serverTimestamp(),
       });
     }

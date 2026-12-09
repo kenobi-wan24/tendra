@@ -12,12 +12,14 @@ abstract class SessionRepository {
   Stream<List<StudySession>> watchSessions();
 
   /// Saves a plan the student reviewed, in one batch. [replacedSessionIds]
-  /// become `superseded` (M17). [scope] is "all" or one exam id (PD-001).
-  /// Throws [DataException] on failure.
+  /// become `superseded` (M17), and so do [pendingRecoveryIds] (O-3).
+  /// [scope] is "all" or one exam id (PD-001). Throws [DataException] on
+  /// failure.
   Future<WriteOutcome> savePlan({
     required String scope,
     required List<PlannedSession> sessions,
     required List<String> replacedSessionIds,
+    List<String> pendingRecoveryIds = const [],
   });
 
   // ---- Focus timer (M8). Each throws [DataException] on failure. ----
@@ -82,10 +84,15 @@ class FirestoreSessionRepository implements SessionRepository {
     required String scope,
     required List<PlannedSession> sessions,
     required List<String> replacedSessionIds,
+    List<String> pendingRecoveryIds = const [],
   }) {
     // One plan record + new sessions + replaced sessions must fit in one
     // batch, so the plan is never half saved.
-    final writes = 1 + sessions.length + replacedSessionIds.length;
+    final writes =
+        1 +
+        sessions.length +
+        replacedSessionIds.length +
+        pendingRecoveryIds.length;
     if (writes > SessionFirestoreService.maxBatchWrites) {
       throw const DataException(
         'This plan is too large to save in one go. Plan one exam at a time.',
@@ -96,6 +103,7 @@ class FirestoreSessionRepository implements SessionRepository {
       scope: scope,
       sessions: sessions,
       replacedSessionIds: replacedSessionIds,
+      pendingRecoveryIds: pendingRecoveryIds,
     );
     return awaitFirestoreWrite(
       saved.id,

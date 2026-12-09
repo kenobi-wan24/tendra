@@ -5,13 +5,16 @@ import 'package:tendra/data/repositories/availability_repository.dart';
 import 'package:tendra/data/repositories/exam_repository.dart';
 import 'package:tendra/data/repositories/firestore_write.dart';
 import 'package:tendra/data/repositories/preferences_repository.dart';
+import 'package:tendra/data/repositories/recovery_repository.dart';
 import 'package:tendra/data/repositories/session_repository.dart';
 import 'package:tendra/data/repositories/topic_repository.dart';
 import 'package:tendra/domain/models/app_user.dart';
 import 'package:tendra/domain/models/availability.dart';
 import 'package:tendra/domain/models/exam.dart';
+import 'package:tendra/domain/models/recovery_proposal.dart';
 import 'package:tendra/domain/models/study_session.dart';
 import 'package:tendra/domain/scheduling/plan_generator.dart';
+import 'package:tendra/domain/scheduling/recovery_planner.dart';
 import 'package:tendra/domain/models/topic.dart';
 
 /// In-memory stand-ins for the Firebase repositories, used ONLY by tests so
@@ -329,12 +332,17 @@ class FakeSessionRepository implements SessionRepository {
   List<StudySession> _sorted() =>
       [...sessions]..sort((a, b) => a.plannedStart.compareTo(b.plannedStart));
 
+  /// The pending recovery proposals the last saved plan superseded (O-3).
+  List<String> lastPendingRecoveryIds = const [];
+
   @override
   Future<WriteOutcome> savePlan({
     required String scope,
     required List<PlannedSession> sessions,
     required List<String> replacedSessionIds,
+    List<String> pendingRecoveryIds = const [],
   }) async {
+    lastPendingRecoveryIds = pendingRecoveryIds;
     final error = nextError;
     nextError = null;
     if (error != null) throw error;
@@ -513,6 +521,26 @@ class FakeSessionRepository implements SessionRepository {
 
   /// For checks in tests.
   StudySession byId(String id) => _byId(id);
+
+  /// The sessions an accepted recovery creates (the same batch in
+  /// Firestore): planned, linked to the proposal and their sources (O-2).
+  void addRecovered(String recoveryId, List<RecoveryItem> items) {
+    for (final item in items) {
+      sessions.add(
+        StudySession(
+          id: 'session-${_nextId++}',
+          examId: item.examId,
+          topicId: item.topicId,
+          plannedStart: item.start,
+          plannedMinutes: item.plannedMinutes,
+          status: SessionStatus.planned,
+          recoveryId: recoveryId,
+          recoveredFromSessionIds: item.sourceSessionIds,
+        ),
+      );
+    }
+    _changes.add(null);
+  }
 }
 
 class FakePreferencesRepository implements PreferencesRepository {
@@ -532,5 +560,115 @@ class FakePreferencesRepository implements PreferencesRepository {
     this.mode = mode;
     _changes.add(null);
     return const WriteOutcome(id: 'preferences');
+  }
+}
+
+
+/// In-memory recovery proposals (M24). Accept adds the new sessions to
+/// [sessions] when given, as Firestore's single batch would.
+class FakeRecoveryRepository implements RecoveryRepository {
+  FakeRecoveryRepository({List<RecoveryProposal>? proposals, this.sessions})
+    : proposals = [...?proposals];
+
+  final List<RecoveryProposal> proposals;
+  final FakeSessionRepository? sessions;
+  final _changes = StreamController<void>.broadcast();
+  var _nextId = 1;
+
+  /// Set to make the next write fail with this error.
+  DataException? nextError;
+
+  void _failIfSet() {
+    final error = nextError;
+    nextError = null;
+    if (error != null) throw error;
+  }
+
+  RecoveryProposal byId(String id) => proposals.firstWhere((p) => p.id == id);
+
+  @override
+  Stream<List<RecoveryProposal>> watchProposals() async* {
+    final changes = StreamController<void>();
+    final subscription = _changes.stream.listen(changes.add);
+    try {
+      yield [...proposals.reversed];
+      yield* changes.stream.map((_) => [...proposals.reversed]);
+    } finally {
+      unawaited(subscription.cancel());
+    }
+  }
+
+  void _replace(String id, RecoveryProposal Function(RecoveryProposal) f) {
+    final i = proposals.indexWhere((p) => p.id == id);
+    proposals[i] = f(proposals[i]);
+  }
+
+  RecoveryProposal _with(
+    RecoveryProposal p, {
+    RecoveryStatus? status,
+    List<ProposalItem>? items,
+  }) => RecoveryProposal(
+    id: p.id,
+    status: status ?? p.status,
+    items: items ?? p.items,
+    unfit: p.unfit,
+    sourceSessionIds: p.sourceSessionIds,
+    createdAt: p.createdAt,
+    decidedAt: status == null ? p.decidedAt : DateTime(2026, 12, 4, 9),
+    replacesRecoveryId: p.replacesRecoveryId,
+    changeReason: p.changeReason,
+  );
+
+  @override
+  Future<WriteOutcome> createProposal({
+    required RecoveryPlan plan,
+    required List<String> sourceSessionIds,
+    String? replaces,
+    String? changeReason,
+  }) async {
+    _failIfSet();
+    final id = 'recovery-${_nextId++}';
+    if (replaces != null) {
+      _replace(replaces, (p) => _with(p, status: RecoveryStatus.superseded));
+    }
+    proposals.add(
+      RecoveryProposal(
+        id: id,
+        status: RecoveryStatus.pending,
+        items: [for (final item in plan.items) ProposalItem(item: item)],
+        unfit: plan.unfit,
+        sourceSessionIds: sourceSessionIds,
+        createdAt: DateTime(2026, 12, 4, 9),
+        replacesRecoveryId: replaces,
+        changeReason: changeReason,
+      ),
+    );
+    _changes.add(null);
+    return WriteOutcome(id: id);
+  }
+
+  @override
+  Future<WriteOutcome> accept(String recoveryId, List<ProposalItem> items) async {
+    _failIfSet();
+    final modified = items.any((i) => i.changed);
+    _replace(
+      recoveryId,
+      (p) => _with(
+        p,
+        status: modified ? RecoveryStatus.modified : RecoveryStatus.accepted,
+        items: items,
+      ),
+    );
+    sessions?.addRecovered(recoveryId, [for (final i in items) i.item]);
+    _changes.add(null);
+    return WriteOutcome(id: recoveryId);
+  }
+
+  @override
+  Future<WriteOutcome> reject(String recoveryId) async {
+    _failIfSet();
+    _replace(recoveryId, (p) => _with(p, status: RecoveryStatus.rejected));
+    _changes.add(null);
+    return WriteOutcome(id: recoveryId);
   }
 }

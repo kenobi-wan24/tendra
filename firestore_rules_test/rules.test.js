@@ -624,6 +624,134 @@ describe('Passed sessions (missed sessions, M16)', () => {
   });
 });
 
+const recoveryPath = 'users/maya/recoveries/r1';
+
+/** A proposal exactly as RecoveryFirestoreService.createProposal writes it. */
+function newRecovery(extra = {}) {
+  return {
+    status: 'pending',
+    items: [{
+      examId: 'bio',
+      topicId: 't1',
+      sourceSessionIds: ['s1'],
+      start: Timestamp.fromDate(new Date('2026-12-10T08:00:00Z')),
+      plannedMinutes: 30,
+      unfinishedMinutes: 30,
+      changed: false,
+    }],
+    unfit: [],
+    sourceSessionIds: ['s1'],
+    createdAt: serverTimestamp(),
+    updatedAt: serverTimestamp(),
+    ...extra,
+  };
+}
+
+async function seedRecovery(data) {
+  await env.withSecurityRulesDisabled(async (ctx) => {
+    await setDoc(doc(ctx.firestore(), recoveryPath), {
+      ...newRecovery(),
+      createdAt: new Date(),
+      updatedAt: new Date(),
+      ...data,
+    });
+  });
+}
+
+const decided = (status, extra = {}) => ({
+  status,
+  decidedAt: serverTimestamp(),
+  updatedAt: serverTimestamp(),
+  ...extra,
+});
+
+describe('Recovery proposals (M19, M24)', () => {
+  test('a pending proposal can be stored, and a stale one replaced in the same batch', async () => {
+    const maya = db(MAYA);
+    await assertSucceeds(setDoc(doc(maya, recoveryPath), newRecovery()));
+    const batch = writeBatch(maya);
+    batch.set(doc(maya, 'users/maya/recoveries/r2'),
+      newRecovery({ replacesRecoveryId: 'r1', changeReason: 'timesChanged' }));
+    batch.update(doc(maya, recoveryPath), decided('superseded', { replacedByRecoveryId: 'r2' }));
+    await assertSucceeds(batch.commit());
+  });
+
+  test('a new proposal must start as pending, with known fields only', async () => {
+    const maya = db(MAYA);
+    await assertFails(setDoc(doc(maya, recoveryPath), newRecovery({ status: 'accepted' })));
+    await assertFails(setDoc(doc(maya, recoveryPath), newRecovery({ extra: 1 })));
+    await assertFails(setDoc(doc(maya, recoveryPath), newRecovery({ changeReason: 'because' })));
+    await assertFails(setDoc(doc(maya, recoveryPath), newRecovery({ sourceSessionIds: [] })));
+  });
+
+  test('accept: new sessions linked to the proposal save in one batch with it', async () => {
+    await seedRecovery({});
+    const maya = db(MAYA);
+    const ok = writeBatch(maya);
+    const { planId, ...withoutPlan } = newSession();
+    ok.set(doc(maya, 'users/maya/sessions/n1'), {
+      ...withoutPlan,
+      recoveryId: 'r1',
+      recoveredFromSessionIds: ['s1'],
+    });
+    ok.update(doc(maya, recoveryPath), decided('accepted'));
+    await assertSucceeds(ok.commit());
+  });
+
+  test('a recovered session needs its links, and cannot also claim a plan', async () => {
+    const maya = db(MAYA);
+    const { planId, ...withoutPlan } = newSession();
+    await assertFails(setDoc(doc(maya, 'users/maya/sessions/n1'),
+      { ...withoutPlan, recoveryId: 'r1', recoveredFromSessionIds: [] }));
+    await assertFails(setDoc(doc(maya, 'users/maya/sessions/n1'),
+      newSession({ recoveryId: 'r1', recoveredFromSessionIds: ['s1'] })));
+  });
+
+  test('accepting as proposed cannot change the items; modified can', async () => {
+    await seedRecovery({});
+    const maya = db(MAYA);
+    const moved = newRecovery().items.map((i) => ({ ...i, changed: true }));
+    await assertFails(updateDoc(doc(maya, recoveryPath), decided('accepted', { items: moved })));
+    await assertSucceeds(updateDoc(doc(maya, recoveryPath), decided('modified', { items: moved })));
+  });
+
+  test('reject changes only the status', async () => {
+    await seedRecovery({});
+    const maya = db(MAYA);
+    await assertFails(updateDoc(doc(maya, recoveryPath), decided('rejected', { items: [] })));
+    await assertSucceeds(updateDoc(doc(maya, recoveryPath), decided('rejected')));
+  });
+
+  test('a new plan can supersede a pending proposal (O-3)', async () => {
+    await seedRecovery({});
+    await assertSucceeds(updateDoc(doc(db(MAYA), recoveryPath),
+      decided('superseded', { supersededByPlanId: 'p2' })));
+  });
+
+  test('a decided proposal never changes again, and nothing is deleted', async () => {
+    await seedRecovery({ status: 'rejected', decidedAt: new Date() });
+    const maya = db(MAYA);
+    await assertFails(updateDoc(doc(maya, recoveryPath), decided('accepted')));
+    await assertFails(deleteDoc(doc(maya, recoveryPath)));
+  });
+
+  test('decidedAt must be the server time', async () => {
+    await seedRecovery({});
+    await assertFails(updateDoc(doc(db(MAYA), recoveryPath), {
+      status: 'rejected',
+      decidedAt: new Date(),
+      updatedAt: serverTimestamp(),
+    }));
+  });
+
+  test('another student cannot read or change Maya\'s proposals', async () => {
+    await seedRecovery({});
+    const other = db(OTHER);
+    await assertFails(getDoc(doc(other, recoveryPath)));
+    await assertFails(updateDoc(doc(other, recoveryPath), decided('rejected')));
+  });
+});
+
 describe('Preferences', () => {
   const prefsPath = 'users/maya/settings/preferences';
 

@@ -6,6 +6,7 @@ import 'package:tendra/data/repositories/auth_repository.dart';
 import 'package:tendra/data/repositories/availability_repository.dart';
 import 'package:tendra/data/repositories/exam_repository.dart';
 import 'package:tendra/data/repositories/preferences_repository.dart';
+import 'package:tendra/data/repositories/recovery_repository.dart';
 import 'package:tendra/data/repositories/session_repository.dart';
 import 'package:tendra/data/repositories/topic_repository.dart';
 import 'package:tendra/utils/clock.dart';
@@ -27,6 +28,7 @@ Future<void> pumpTendraApp(
   FakeAvailabilityRepository? availability,
   FakeSessionRepository? sessions,
   FakePreferencesRepository? preferences,
+  FakeRecoveryRepository? recoveries,
   DateTime Function()? clock,
   bool googleSignIn = false,
 }) async {
@@ -54,6 +56,9 @@ Future<void> pumpTendraApp(
         ),
         preferencesRepositoryProvider.overrideWithValue(
           preferences ?? FakePreferencesRepository(),
+        ),
+        recoveryRepositoryProvider.overrideWithValue(
+          recoveries ?? FakeRecoveryRepository(sessions: sessions),
         ),
       ],
       child: const TendraApp(),
