@@ -24,7 +24,7 @@
 | 1.0 | 17 Nov 2026 | Initial decision register; only PD-001 recorded as approved. | Superseded |
 | 1.1 | 19 Nov 2026 | Records approvals PD-002–PD-008 and associated MVP clarifications M1–M10; retains PD-009/010 as deferred. | Approved baseline (current) |
 | 1.2 | 6–7 Dec 2026 | Adds approved MVP clarifications M11–M22 (4 Dec and 6 Dec 2026 owner decisions). Records the outcome of every product-behavior working decision: H6 → M18, H10 → M16, H11 → M19, H12 → M17 (approved); H7, H8 and H9 superseded. Adds the reconciliation decisions D1–D8 (Annex A): clarifications to M12, M13, M14 and M15, and new M20–M22. Incorporates O-1 to O-3 (7 Dec 2026) into M20, with matching notes in M17 and M19. Each affected decision notes how it differs from the submitted Chapters 1 and 2, without implying that the submitted document was revised. Lists technical/process working decisions that belong in ARCH-001 and CHG-001. PD-001–PD-010 and M1–M10 are carried over without wording changes. | Superseded by 1.3 (kept, never approved) |
-| 1.3 | 9 Dec 2026 | Adds **M23 — Leaves** (Project Owner decision, 9 Dec 2026): one completed session with at least 15 confirmed focused minutes grows exactly one leaf. M23 replaces the earlier leaf rule ("one leaf per 30 credited focused minutes, leftovers carry over"), which was a design-stage rule recorded in `CLAUDE.md` and the design handoff (D4, 8 Dec 2026) and never entered this log. Everything else is carried over from v1.2 without wording changes, except §6's table, §12 and §13. | Working Draft |
+| 1.3 | 9 Dec 2026 | Adds **M23 — Leaves** (Project Owner decision, 9 Dec 2026): one completed session with at least 15 confirmed focused minutes grows exactly one leaf. M23 replaces the earlier leaf rule ("one leaf per 30 credited focused minutes, leftovers carry over"), which was a design-stage rule recorded in `CLAUDE.md` and the design handoff (D4, 8 Dec 2026) and never entered this log. Everything else is carried over from v1.2 without wording changes, except §6's table, §12 and §13. Same-day update (still v1.3, not yet reviewed): adds **M24 — Recovery proposal lifecycle and review screen** (Project Owner decisions, 9 Dec 2026), which details M19 without changing its wording. | Working Draft |
 
 ---
 
@@ -106,7 +106,7 @@ The Project Owner is the final decision authority. AI assistants may analyze opt
 
 ---
 
-## 6. MVP Clarifications M11 – M23 (M11–M22 new in v1.2; M23 new in v1.3)
+## 6. MVP Clarifications M11 – M24 (M11–M22 new in v1.2; M23–M24 new in v1.3)
 
 Each entry below was explicitly approved by the Project Owner on the date shown. The approval itself is recorded in this draft; the document version that contains them is still a Working Draft until v1.2 is approved as a whole.
 
@@ -125,6 +125,7 @@ Each entry below was explicitly approved by the Project Owner on the date shown.
 | M21 | Settings and appearance | Approved | 6 Dec 2026 | Reconciliation decision D7 (Annex A, R-05c) |
 | M22 | Exam time | Approved | 6 Dec 2026 | Reconciliation decision D8 (Annex A, R-05b) |
 | M23 | Leaves (study-tree growth) | Approved | 9 Dec 2026 | Replaces the 30-minute leaf rule and design decision D4 (new in v1.3) |
+| M24 | Recovery proposal lifecycle and review screen | Approved | 9 Dec 2026 | Details M19, O-2 and O-3; M19's wording unchanged (new in v1.3) |
 
 *Clarifications added on 6 Dec 2026 from the reconciliation review (Annex A):* M12 (D1, optional confidence), M13 (D3, exam-level readiness), M14 (D8, field details), M15 (D4, multiple windows per day). Each also carries a note on how it differs from the submitted Chapters 1 and 2 (D2).
 
@@ -414,6 +415,35 @@ Leaf count is **never** used to calculate preparation progress or exam readiness
 
 *Supersedes:* the 30-minute leaf rule (`CLAUDE.md`, 8 Dec 2026) and design decision D4. *Relates to:* PD-002, PD-005, M8, M12, M13, M16, M18, M20.
 
+### M24 — Recovery proposal lifecycle and review screen
+
+Approved by the Project Owner on 9 December 2026. New in v1.3. M24 details how M19 works; M19's approved wording is unchanged.
+
+**1. When a proposal is stored.** A recovery proposal is stored the **first time the student opens the recovery review**. Before that, Home may show a reminder of the unfinished minutes worked out on the device, without storing anything.
+
+**2. Statuses.** A stored proposal is `pending` until it becomes `accepted`, `modified` (accepted after the student changed at least one proposed time), `rejected` or `superseded`. Proposals are never deleted; the outcome is kept in recovery history.
+
+**3. What moves.** Only the unfinished minutes of sessions the student confirmed as missed (full planned duration) or partly done (planned minus focused minutes), as M19 states. Same-topic leftovers are combined first; if the combined remainder is still under 15 minutes, Tendra may plan a 15-minute session when a valid time exists. The 15 minutes is only the planned length; only confirmed focused minutes are credited (M13, M23), and no minutes are ever invented. Work that cannot fit before its exam stays waiting and is shown as such; it is never dropped.
+
+**4. Accept.** Accept applies the proposed times. Before applying, Tendra **rechecks every proposed time and conflict**. If any time is no longer valid (for example study times changed or a slot is now taken), the old proposal is marked `superseded`, a fresh proposal is generated and stored as `pending`, the student is told why it changed and is asked to review again. Invalid times are never applied. New sessions are stored as `planned`, linked to the proposal and to the sessions they recover, and show the display label "Moved" (O-2). The missed and partly done sessions stay in history unchanged.
+
+**5. Not now.** "Not now, keep my plan" is **not** a rejection. The plan stays unchanged, the proposal stays `pending`, and Home keeps a visible entry so the student can review it later. Unfinished work never silently disappears.
+
+**6. Reject.** Rejection is a separate, quiet action, **"Don't move these sessions"**, shown under "Not now". It always asks for confirmation:
+- Title: *Keep your current plan?*
+- Message: *Tendra won't move these sessions. Your current schedule will stay as it is, and the unfinished work will remain in your plan.*
+- Actions: **Keep current plan** (confirms the rejection) and **Go back** (closes the dialog, changes nothing).
+
+After confirmation the proposal is marked `rejected` and kept in history. The schedule is unchanged; no session is deleted, discarded or silently rescheduled. Tendra does **not** automatically offer the same recovery again for those exact sessions; their unfinished minutes stay in each topic's remaining workload, so the next plan generation (M17) includes them. Tendra avoids repeatedly prompting the student.
+
+**7. New plan.** Generating a new plan supersedes a pending proposal (O-3).
+
+**8. Review screen (H13 design approval).** Concept A, "The bend", from the Figma page "Recovery Redesign Exploration – Tendra", with these refinements: schedule changes stay the main focus; the path drawing supports the story without overpowering it; original and proposed times are easy to compare; work that cannot fit has its own visual state; the number of affected sessions and minutes is easy to read; no decorative elements are added. Approved copy includes "Your week, gently rearranged.", the minutes summary and "Don't move these sessions". The sample figures (63 and 30 minutes) are illustrative; the app computes them from the student's data.
+
+**No further recovery behaviour** is added without the Project Owner's approval.
+
+*Details:* M19. *Relates to:* PD-005, M13, M17, M18, M20 (O-2, O-3), M23.
+
 ---
 
 ## 7. Reviewed Working Decisions (product behavior)
@@ -480,7 +510,7 @@ The following items from `CLAUDE.md` §4 and §6 are **implementation and proces
 
 Any change to an approved decision requires a clear proposal, impact assessment, and explicit Project Owner approval. The decision log must record the changed outcome, reason, date, and downstream documents affected. Changes are also logged in TENDRA-CHG-001.
 
-**Current decision status (v1.3 draft):** PD-001 through PD-008 are approved. PD-009 and PD-010 are deferred. M1–M23 are approved, including the complete session status model in M20 (O-1 to O-3 approved 7 Dec 2026) and the leaf rule in M23 (9 Dec 2026). The reconciliation with the submitted Chapters 1 and 2 is recorded in Annex A. No product-behavior working decision remains pending: H6, H10, H11 and H12 are confirmed as M18, M16, M19 and M17; H7, H8 and H9 are superseded. H1–H5 and H13 are technical/process working decisions recorded in CHG-001 (§9). This document as a whole remains a Working Draft until the Project Owner approves it (now v1.3).
+**Current decision status (v1.3 draft):** PD-001 through PD-008 are approved. PD-009 and PD-010 are deferred. M1–M24 are approved, including the complete session status model in M20 (O-1 to O-3 approved 7 Dec 2026) the leaf rule in M23 and the recovery proposal lifecycle in M24 (9 Dec 2026). The reconciliation with the submitted Chapters 1 and 2 is recorded in Annex A. No product-behavior working decision remains pending: H6, H10, H11 and H12 are confirmed as M18, M16, M19 and M17; H7, H8 and H9 are superseded. H1–H5 and H13 are technical/process working decisions recorded in CHG-001 (§9). This document as a whole remains a Working Draft until the Project Owner approves it (now v1.3).
 
 ## 13. Project Owner Review
 

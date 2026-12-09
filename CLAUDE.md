@@ -196,8 +196,8 @@ When the owner confirms or changes an item, update this table (Status: Approved)
 | — | Study times (availability, M15) and plan generation (engine, review, save) | 4–5 | Done (`feature/08-availability-plan`) |
 | 1 | Schedule views: Today's focus on Home, Plan tab day and week, session details; exams move to "Your exams" | 6 | Done (`feature/09-schedule-views`) |
 | 2 | Focus session: timer, pause/resume, end early, finish, interrupted, mark topic complete, leaves; credited minutes reduce re-planning | 7–8 | Built (`feature/10-focus-session`); full test run and rules deploy to confirm |
-| 3 | Missed sessions: "needs confirmation", then missed / partly done / done | 9 | Next (`feature/11-missed-sessions`) |
-| 4 | Recovery: proposal, accept / choose another slot / reject | 10–11 | |
+| 3 | Missed sessions: "needs confirmation", then missed / partly done / done | 9 | Done (`feature/11-missed-sessions`, with M23) |
+| 4 | Recovery: proposal, accept / choose another slot / reject | 10–11 | Next (`feature/12-recovery`); decisions in DEC-001 M24 |
 | 5 | Progress and history | 12 | |
 | 6+ | Exam edit/archive/restore/delete and exam time; settings (M21); notifications (M5); offline and sync states; QA; APK and demo | — | |
 
@@ -261,4 +261,13 @@ Working decisions for the schedule views (8 Dec 2026): the Plan tab is the sched
   - A session never grows more than one leaf, including after retries, reopening, sync or duplicate saves (leaves are counted per session id; only a running session can be finished; completed sessions never change in the rules).
   - Measures stay separate: leaves = qualifying completed sessions; focused minutes = confirmed study time; preparation progress = credited minutes ÷ estimate; confidence = self-rating. Leaves never feed progress or readiness.
   - Wording: "Finish a session, grow a leaf.", "Your Biology tree grew a leaf.", "12 sessions completed.", "95 of 240 minutes studied." No "next leaf in X minutes" and no leftover minutes.
-- **Next task:** test module 3 and M23, then module 4 (recovery).
+- 9 Dec 2026: module 3 and M23 committed on `feature/11-missed-sessions` (203 tests passed); `feature/12-recovery` created from it.
+- 9 Dec 2026: **recovery decisions approved (DEC-001 M24, CHG-001 C-027/C-028).**
+  - Design: Concept A "The bend" (Figma page "Recovery Redesign Exploration – Tendra", frames A1–A5) approved under H13. Keep schedule changes the main focus; the path drawing supports, never overpowers; old vs new times easy to compare; waiting work has its own state; counts easy to read; no extra decoration. Copy as approved ("Your week, gently rearranged.", minutes summary, "Don't move these sessions"); sample numbers are illustrative, computed in the app.
+  - Storage: `users/{uid}/recoveries/{id}`, stored the first time the review is opened (Home may show a calculated reminder before that). Status `pending` → `accepted` | `modified` | `rejected` | `superseded`; never deleted.
+  - Accept rechecks every time and conflict; if any is invalid, supersede, generate a fresh pending proposal, explain why, ask again. Never apply invalid times.
+  - "Not now" is not rejection: proposal stays pending, plan unchanged, Home entry stays.
+  - Reject = quiet link "Don't move these sessions" + dialog "Keep your current plan?" (Keep current plan / Go back). Afterwards: status rejected, kept in history, nothing moved or deleted, the same sessions are not offered again automatically, their minutes stay in the topic's remaining work for the next plan.
+  - A new plan supersedes a pending proposal (O-3). Leftovers: same-topic first; under 15 combined may be planned as 15; only focused minutes are credited.
+  - No other recovery behaviour without the owner's approval.
+- **Next task:** module 4 (recovery): engine and tests first, then data and rules, then the A1–A5 screens.

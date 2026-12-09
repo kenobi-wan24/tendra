@@ -206,6 +206,25 @@ abstract final class PlanGenerator {
     return PlanResult(sessions: sessions, unfit: unfit.values.toList());
   }
 
+  /// The free study time left on [day]: its study times (M15), minus time
+  /// already passed today and minus [busy] time. Earliest first. Used by
+  /// recovery (M19, M24) to offer other times. Empty for a day before today.
+  static List<TimeWindow> freeWindows({
+    required DateTime day,
+    required DateTime now,
+    required WeeklyAvailability weekly,
+    List<AvailabilityException> exceptions = const [],
+    List<BusyTime> busy = const [],
+  }) {
+    final date = DateKey.dateOnly(day);
+    final today = DateKey.dateOnly(now);
+    if (date.isBefore(today)) return const [];
+    return [
+      for (final gap in _freeTime(date, now, today, weekly, exceptions, busy))
+        TimeWindow(gap.start, gap.end),
+    ];
+  }
+
   /// Every calendar day from [today] up to (not including) [lastExamDay].
   static List<DateTime> _days(DateTime today, DateTime lastExamDay) => [
     for (
