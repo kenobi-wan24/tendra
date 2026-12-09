@@ -16,7 +16,7 @@ void main() {
   ) async {
     await pumpTendraApp(tester, auth: FakeAuthRepository());
 
-    expect(find.text('TENDRA'), findsOneWidget);
+    expect(find.text('Tendra'), findsOneWidget);
     expect(find.text('Grow at your\nown pace.'), findsOneWidget);
     expect(find.text('ADAPTIVE STUDY PLANNING'), findsOneWidget);
     expect(

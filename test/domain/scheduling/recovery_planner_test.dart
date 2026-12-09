@@ -185,7 +185,10 @@ void main() {
         excludedSessionIds: {'cell', 'photo1'},
       );
       expect(left.any((w) => w.topicId == 'cells'), isFalse);
-      expect(left.singleWhere((w) => w.topicId == 'photo').unfinishedMinutes, 5);
+      expect(
+        left.singleWhere((w) => w.topicId == 'photo').unfinishedMinutes,
+        5,
+      );
     });
 
     test('work for an exam that is already over is never re-planned', () {
@@ -334,10 +337,7 @@ void main() {
 
     test('two proposed sessions at the same time are invalid', () {
       final plan = proposeAll();
-      final clash = [
-        plan.items[0],
-        plan.items[1].movedTo(plan.items[0].start),
-      ];
+      final clash = [plan.items[0], plan.items[1].movedTo(plan.items[0].start)];
       final invalid = RecoveryPlanner.invalidItems(
         now: now,
         items: clash,

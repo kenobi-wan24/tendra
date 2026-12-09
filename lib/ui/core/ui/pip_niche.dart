@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 import 'package:tendra/ui/core/themes/tendra_colors.dart';
+import 'package:tendra/ui/core/ui/pip.dart';
 
 /// Pip's poses (Figma: "Pip / Pose"). Each is an SVG exported from Figma.
 enum PipPose {
@@ -20,7 +20,18 @@ enum PipPose {
 
   const PipPose(this.asset);
 
+  /// The first Pip's drawing (before the 10 Dec 2026 redesign). Kept for
+  /// reference; the niche now draws the new Pip ([PipFigure]).
   final String asset;
+
+  /// How the new Pip looks and moves in this pose. Waving and celebrating
+  /// are drawn; the other poses use the calm look until their own drawings
+  /// come after the demo.
+  (PipLook, PipAction) get motion => switch (this) {
+    PipPose.greeting => (PipLook.waving, PipAction.wave),
+    PipPose.celebrating => (PipLook.celebrating, PipAction.hop),
+    _ => (PipLook.calm, PipAction.pop),
+  };
 }
 
 /// The three sizes of Pip's window.
@@ -84,9 +95,14 @@ class PipNiche extends StatelessWidget {
               Positioned(
                 left: (size.width - pipWidth) / 2,
                 bottom: -pipWidth * 0.07,
-                // Only the width is set, so each pose keeps its own
-                // proportions (the celebrating pose is a little taller).
-                child: SvgPicture.asset(pose.asset, width: pipWidth),
+                child: PipFigure(
+                  // A new pose restarts Pip's action.
+                  key: ValueKey(pose),
+                  width: pipWidth,
+                  look: pose.motion.$1,
+                  action: pose.motion.$2,
+                  showShadow: false,
+                ),
               ),
               // The ground line is drawn last, on top of Pip's feet.
               Positioned(

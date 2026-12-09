@@ -45,9 +45,10 @@ class _TendraSquishState extends State<TendraSquish>
   void _down(PointerDownEvent _) {
     if (!_active) return;
     _play(
-      Tween<double>(begin: _scale.value, end: widget.pressedScale).animate(
-        CurvedAnimation(parent: _controller, curve: Curves.easeOut),
-      ),
+      Tween<double>(
+        begin: _scale.value,
+        end: widget.pressedScale,
+      ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOut)),
       TendraMotion.press,
     );
   }

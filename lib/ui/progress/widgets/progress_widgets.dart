@@ -74,10 +74,14 @@ class BigFigure extends StatelessWidget {
     required this.value,
     required this.unit,
     required this.line,
+    this.onDark = false,
   });
 
   final String value;
   final String unit;
+
+  /// Draw in light colours, for a forest card.
+  final bool onDark;
 
   /// One sentence under the number.
   final String line;
@@ -95,17 +99,31 @@ class BigFigure extends StatelessWidget {
             crossAxisAlignment: WrapCrossAlignment.end,
             spacing: TendraSpace.s8,
             children: [
-              Text(value, style: TendraText.numeralXL),
+              Text(
+                value,
+                style: onDark
+                    ? TendraText.numeralXL.copyWith(color: TendraColors.onDark)
+                    : TendraText.numeralXL,
+              ),
               Padding(
                 padding: const EdgeInsets.only(bottom: 12),
                 child: Text(
                   unit,
-                  style: TendraText.body.copyWith(color: TendraColors.muted),
+                  style: TendraText.body.copyWith(
+                    color: onDark
+                        ? TendraColors.onDarkMuted
+                        : TendraColors.muted,
+                  ),
                 ),
               ),
             ],
           ),
-          Text(line, style: TendraText.bodyS),
+          Text(
+            line,
+            style: onDark
+                ? TendraText.bodyS.copyWith(color: TendraColors.onDark)
+                : TendraText.bodyS,
+          ),
         ],
       ),
     );
@@ -114,10 +132,41 @@ class BigFigure extends StatelessWidget {
 
 /// "What do these mean?": opens the guide to Tendra's words.
 class GuideLink extends StatelessWidget {
-  const GuideLink({super.key});
+  const GuideLink({super.key, this.onDark = false});
+
+  /// Draw as a light underlined link, for a forest card.
+  final bool onDark;
 
   @override
   Widget build(BuildContext context) {
+    if (onDark) {
+      return Align(
+        alignment: Alignment.centerLeft,
+        child: Semantics(
+          button: true,
+          child: InkWell(
+            borderRadius: BorderRadius.circular(8),
+            onTap: () => showProgressGuide(context),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: TendraSize.minTouch),
+              child: Align(
+                alignment: Alignment.centerLeft,
+                widthFactor: 1,
+                child: Text(
+                  'What do these mean?',
+                  style: TendraText.label.copyWith(
+                    color: TendraColors.onDark,
+                    fontWeight: FontWeight.w700,
+                    decoration: TextDecoration.underline,
+                    decorationColor: TendraColors.onDark,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
     return Align(
       alignment: Alignment.centerLeft,
       child: TendraQuietButton(
@@ -209,7 +258,11 @@ class ExamSwitch extends StatelessWidget {
     required this.exams,
     required this.selected,
     required this.onChoose,
+    this.onDark = false,
   });
+
+  /// Draw in light colours, for a forest card.
+  final bool onDark;
 
   final List<ExamProgress> exams;
   final ExamProgress selected;
@@ -219,7 +272,9 @@ class ExamSwitch extends StatelessWidget {
   Widget build(BuildContext context) {
     final title = Text(
       selected.item.exam.title,
-      style: TendraText.titleS,
+      style: onDark
+          ? TendraText.titleS.copyWith(color: TendraColors.onDark)
+          : TendraText.titleS,
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
     );
@@ -238,9 +293,9 @@ class ExamSwitch extends StatelessWidget {
             children: [
               Flexible(child: title),
               const SizedBox(width: TendraSpace.s4),
-              const Icon(
+              Icon(
                 Icons.keyboard_arrow_down_rounded,
-                color: TendraColors.forest,
+                color: onDark ? TendraColors.onDark : TendraColors.forest,
               ),
             ],
           ),

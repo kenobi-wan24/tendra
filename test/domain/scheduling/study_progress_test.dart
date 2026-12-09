@@ -98,18 +98,17 @@ void main() {
       );
       expect(leaves([interrupted]), 0);
 
-      StudySession confirmed(SessionStatus status, int minutes) =>
-          StudySession(
-            id: 'i',
-            examId: 'bio',
-            topicId: 'cells',
-            plannedStart: interrupted.plannedStart,
-            plannedMinutes: 30,
-            status: status,
-            focusedMinutes: minutes,
-            interruptedAt: interrupted.interruptedAt,
-            endedAt: DateTime(2026, 12, 4, 17, 5),
-          );
+      StudySession confirmed(SessionStatus status, int minutes) => StudySession(
+        id: 'i',
+        examId: 'bio',
+        topicId: 'cells',
+        plannedStart: interrupted.plannedStart,
+        plannedMinutes: 30,
+        status: status,
+        focusedMinutes: minutes,
+        interruptedAt: interrupted.interruptedAt,
+        endedAt: DateTime(2026, 12, 4, 17, 5),
+      );
       expect(leaves([confirmed(SessionStatus.completed, 20)]), 1);
       expect(leaves([confirmed(SessionStatus.completed, 10)]), 0);
       expect(leaves([confirmed(SessionStatus.partial, 25)]), 0);
@@ -242,21 +241,44 @@ void main() {
       );
 
       final byDay = StudyProgress.creditedByDay([
-        on('a', DateTime(2026, 12, 1, 16), SessionStatus.completed,
-            focused: 30, started: DateTime(2026, 12, 1, 16)),
+        on(
+          'a',
+          DateTime(2026, 12, 1, 16),
+          SessionStatus.completed,
+          focused: 30,
+          started: DateTime(2026, 12, 1, 16),
+        ),
         // Started a day early: it counts on the day it was studied.
-        on('b', DateTime(2026, 12, 3, 16), SessionStatus.partial,
-            focused: 20, started: DateTime(2026, 12, 2, 19)),
+        on(
+          'b',
+          DateTime(2026, 12, 3, 16),
+          SessionStatus.partial,
+          focused: 20,
+          started: DateTime(2026, 12, 2, 19),
+        ),
         // Confirmed done without the timer: its planned day.
-        on('c', DateTime(2026, 12, 2, 16), SessionStatus.completed,
-            focused: 25),
+        on(
+          'c',
+          DateTime(2026, 12, 2, 16),
+          SessionStatus.completed,
+          focused: 25,
+        ),
         // Never credited.
         on('d', DateTime(2026, 12, 2, 17), SessionStatus.missed),
-        on('e', DateTime(2026, 12, 2, 18), SessionStatus.interrupted,
-            focused: 10),
+        on(
+          'e',
+          DateTime(2026, 12, 2, 18),
+          SessionStatus.interrupted,
+          focused: 10,
+        ),
         // The same session twice (a sync) counts once.
-        on('a', DateTime(2026, 12, 1, 16), SessionStatus.completed,
-            focused: 30, started: DateTime(2026, 12, 1, 16)),
+        on(
+          'a',
+          DateTime(2026, 12, 1, 16),
+          SessionStatus.completed,
+          focused: 30,
+          started: DateTime(2026, 12, 1, 16),
+        ),
       ]);
       expect(byDay, {DateTime(2026, 12, 1): 30, DateTime(2026, 12, 2): 45});
     });
@@ -286,18 +308,29 @@ void main() {
       done('b', 'cells', DateTime(2026, 12, 1, 16)),
       done('c', 'cells', DateTime(2026, 12, 4, 9)), // today
       done('d', 'cells', DateTime(2026, 12, 3, 9), focused: 10), // too short
-      done('e', 'gen', DateTime(2026, 12, 2, 9),
-          status: SessionStatus.partial, focused: 20), // partly done
+      done(
+        'e',
+        'gen',
+        DateTime(2026, 12, 2, 9),
+        status: SessionStatus.partial,
+        focused: 20,
+      ), // partly done
       done('f', 'gen', DateTime(2026, 12, 2, 16)),
     ];
 
     test('a topic counts its own leaves and today\'s', () {
-      expect(StudyProgress.leavesForTopic(sessions, 'cells', now),
-          (total: 3, today: 1));
-      expect(StudyProgress.leavesForTopic(sessions, 'gen', now),
-          (total: 1, today: 0));
-      expect(StudyProgress.leavesForTopic(sessions, 'none', now),
-          (total: 0, today: 0));
+      expect(StudyProgress.leavesForTopic(sessions, 'cells', now), (
+        total: 3,
+        today: 1,
+      ));
+      expect(StudyProgress.leavesForTopic(sessions, 'gen', now), (
+        total: 1,
+        today: 0,
+      ));
+      expect(StudyProgress.leavesForTopic(sessions, 'none', now), (
+        total: 0,
+        today: 0,
+      ));
     });
 
     test('leaves between two days count only that week', () {

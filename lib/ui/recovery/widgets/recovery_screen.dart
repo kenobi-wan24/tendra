@@ -141,10 +141,10 @@ String _minutes(int m) => '$m min';
   List<String> sourceIds,
   int unfinished,
 ) {
-  final sources = [
-    for (final id in sourceIds) ?data.sessionById(id),
-  ]..sort((a, b) => a.plannedStart.compareTo(b.plannedStart));
-  final missed = sources.isNotEmpty &&
+  final sources = [for (final id in sourceIds) ?data.sessionById(id)]
+    ..sort((a, b) => a.plannedStart.compareTo(b.plannedStart));
+  final missed =
+      sources.isNotEmpty &&
       sources.every((s) => s.status == SessionStatus.missed);
   final anyMissed = sources.any((s) => s.status == SessionStatus.missed);
   final String when;
@@ -212,9 +212,7 @@ class _ReviewView extends ConsumerWidget {
       ..sort((a, b) => items[a].item.start.compareTo(items[b].item.start));
     final byDay = <DateTime, List<int>>{};
     for (final i in order) {
-      byDay
-          .putIfAbsent(DateKey.dateOnly(items[i].item.start), () => [])
-          .add(i);
+      byDay.putIfAbsent(DateKey.dateOnly(items[i].item.start), () => []).add(i);
     }
 
     final sentence = [
@@ -398,7 +396,11 @@ class _UpdatedNotice extends StatelessWidget {
 
 /// The week path drawing (A1), summarised for screen readers.
 class _WeekPath extends StatelessWidget {
-  const _WeekPath({required this.data, required this.plan, this.settled = false});
+  const _WeekPath({
+    required this.data,
+    required this.plan,
+    this.settled = false,
+  });
 
   final RecoveryData data;
   final RecoveryPlan plan;
@@ -537,9 +539,7 @@ class _Legend extends StatelessWidget {
             const SizedBox(
               width: 14,
               height: 14,
-              child: CustomPaint(
-                painter: DashedBorderPainter(radius: 7),
-              ),
+              child: CustomPaint(painter: DashedBorderPainter(radius: 7)),
             ),
             'Can\'t fit yet',
           ),
@@ -1117,7 +1117,11 @@ class _DayTrack extends StatelessWidget {
                 TendraColors.forest,
                 'This session',
               ),
-              _key(TendraColors.mint, TendraColors.forestLight, 'Already planned'),
+              _key(
+                TendraColors.mint,
+                TendraColors.forestLight,
+                'Already planned',
+              ),
             ],
           ),
         ],
@@ -1245,7 +1249,9 @@ class _AcceptedView extends StatelessWidget {
                 Expanded(
                   child: Text(
                     data.topicName(entry.item.topicId),
-                    style: TendraText.label.copyWith(color: TendraColors.forest),
+                    style: TendraText.label.copyWith(
+                      color: TendraColors.forest,
+                    ),
                   ),
                 ),
                 Text(

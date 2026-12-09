@@ -31,6 +31,8 @@ abstract final class TendraColors {
   static const body = Color(0xFF3F4A44); // regular text
   static const muted = Color(0xFF5F6A62); // captions, helper text
   static const onDark = Color(0xFFF7F2E8); // text on a forest fill
+  static const onDarkMuted = Color(0xFFBFD0C2); // captions on a forest fill
+  static const onDarkTrack = Color(0xFF2C5A4D); // empty bar on a forest fill
   static const line = Color(0xFFDADDD4); // hairlines
 
   // Feedback

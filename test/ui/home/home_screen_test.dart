@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tendra/domain/models/topic.dart';
 import 'package:tendra/ui/core/ui/exam_tree.dart';
@@ -65,7 +64,7 @@ void main() {
 
     expect(find.text('Tell Tendra when you can study'), findsOneWidget);
     expect(find.text('3 topics, 4 h 30 min to study.'), findsOneWidget);
-    expect(find.text('0% of planned study time done'), findsOneWidget);
+    expect(find.text('0% prepared'), findsOneWidget);
     expect(
       find.text('3 topic branches. Finish a session, grow a leaf.'),
       findsOneWidget,
@@ -79,7 +78,7 @@ void main() {
   testWidgets('the week is empty until a plan exists', (tester) async {
     await pumpTendraApp(tester, auth: FakeAuthRepository(user: testUser));
 
-    await tester.ensureVisible(find.text('Your week'));
+    await tester.ensureVisible(find.text('THIS WEEK'));
     await tester.pumpAndSettle();
     expect(
       find.text('Your week fills in once you generate a study plan.'),

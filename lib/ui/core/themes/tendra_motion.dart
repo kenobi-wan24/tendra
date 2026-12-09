@@ -42,6 +42,13 @@ abstract final class TendraMotion {
   /// in or bounce back, never for whole screens.
   static const Curve pop = Curves.easeOutBack;
 
+  /// Pip's idle loop (breathing, blinking). Widget tests switch it off
+  /// (test/flutter_test_config.dart) so "wait until nothing moves" ends.
+  static bool loopsEnabled = true;
+
+  /// The startup animation over the first screen. Off in widget tests.
+  static bool startupEnabled = true;
+
   /// True when the phone asks for less motion.
   static bool reduced(BuildContext context) =>
       MediaQuery.disableAnimationsOf(context);

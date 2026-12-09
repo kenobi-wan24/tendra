@@ -43,13 +43,17 @@ void main() {
     expect(count(SessionStatus.planned), 1);
 
     // Every session is in the past; the plan is generated live in the demo.
-    expect(sessions.sessions.every((s) => s.plannedStart.isBefore(testNow)),
-        isTrue);
+    expect(
+      sessions.sessions.every((s) => s.plannedStart.isBefore(testNow)),
+      isTrue,
+    );
 
     // Five leaves: four for Biology, one for Chemistry (M23).
     final bio = exams.exams.first.id;
-    expect(StudyProgress.leavesForExam(sessions.sessions, bio, testNow).total,
-        4);
+    expect(
+      StudyProgress.leavesForExam(sessions.sessions, bio, testNow).total,
+      4,
+    );
   });
 
   test('never mixes demo data into an account that has exams', () async {

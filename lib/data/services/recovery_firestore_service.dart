@@ -92,8 +92,8 @@ class RecoveryFirestoreService {
       });
     }
     batch.update(_paths.recoveries(uid).doc(recoveryId), {
-      'status': (modified ? RecoveryStatus.modified : RecoveryStatus.accepted)
-          .name,
+      'status':
+          (modified ? RecoveryStatus.modified : RecoveryStatus.accepted).name,
       'items': [for (final i in items) _itemForStorage(i)],
       'decidedAt': FieldValue.serverTimestamp(),
       'updatedAt': FieldValue.serverTimestamp(),
@@ -113,10 +113,7 @@ class RecoveryFirestoreService {
 
   static Map<String, Object> _itemForStorage(ProposalItem item) {
     final map = item.toMap();
-    return {
-      ...map,
-      'start': Timestamp.fromDate(map['start']! as DateTime),
-    };
+    return {...map, 'start': Timestamp.fromDate(map['start']! as DateTime)};
   }
 
   /// Like [readDocument], but also turns the Timestamps inside the stored

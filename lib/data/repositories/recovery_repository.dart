@@ -72,11 +72,7 @@ class FirestoreRecoveryRepository implements RecoveryRepository {
       replaces: replaces,
       changeReason: changeReason,
     );
-    return awaitFirestoreWrite(
-      saved.id,
-      saved.write,
-      failureMessage: _failure,
-    );
+    return awaitFirestoreWrite(saved.id, saved.write, failureMessage: _failure);
   }
 
   @override

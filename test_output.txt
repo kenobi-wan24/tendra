@@ -1,0 +1,415 @@
+00:00 +0: loading C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart
+00:00 +0: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/data/auth_messages_test.dart: authExceptionFor never says whether the email or the password was wrong
+00:00 +1: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:00 +2: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:00 +3: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:00 +4: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:00 +5: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:00 +6: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:00 +7: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:00 +8: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:00 +9: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:00 +10: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:00 +11: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:00 +12: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:00 +13: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:00 +14: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:00 +15: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:00 +16: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:00 +17: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:00 +18: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:00 +19: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:00 +20: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:00 +21: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:01 +22: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:01 +23: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:01 +24: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:01 +25: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:03 +26: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:03 +27: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:03 +28: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:03 +29: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:03 +30: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:03 +31: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:03 +32: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:03 +33: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:03 +34: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:03 +35: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:03 +36: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: a signed-out student sees Welcome
+00:05 +37: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signing in opens Home with the student's name
+00:05 +38: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signing in opens Home with the student's name
+00:05 +39: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signing in opens Home with the student's name
+00:05 +40: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signing in opens Home with the student's name
+00:05 +41: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signing in opens Home with the student's name
+00:05 +42: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signing in opens Home with the student's name
+00:05 +43: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signing in opens Home with the student's name
+00:09 +44: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/domain/scheduling/plan_generator_test.dart: splitting a topic into sessions (M18) 30-minute sessions, with short remainders handled
+00:09 +45: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/domain/scheduling/recovery_planner_test.dart: unfinished minutes (M19) missed: the full planned length
+00:09 +46: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signed-in Home greets by first name and shows the next exam
+00:09 +47: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signed-in Home greets by first name and shows the next exam
+00:09 +48: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signed-in Home greets by first name and shows the next exam
+00:09 +49: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signed-in Home greets by first name and shows the next exam
+00:09 +50: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signed-in Home greets by first name and shows the next exam
+00:09 +51: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signed-in Home greets by first name and shows the next exam
+00:09 +52: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signed-in Home greets by first name and shows the next exam
+00:09 +53: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signed-in Home greets by first name and shows the next exam
+00:09 +54: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signed-in Home greets by first name and shows the next exam
+00:09 +55: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signed-in Home greets by first name and shows the next exam
+00:09 +56: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signed-in Home greets by first name and shows the next exam
+00:09 +57: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signed-in Home greets by first name and shows the next exam
+00:09 +58: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signed-in Home greets by first name and shows the next exam
+00:09 +59: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signed-in Home greets by first name and shows the next exam
+00:09 +60: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signed-in Home greets by first name and shows the next exam
+00:09 +61: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signed-in Home greets by first name and shows the next exam
+00:09 +62: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signed-in Home greets by first name and shows the next exam
+00:09 +63: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signed-in Home greets by first name and shows the next exam
+00:09 +64: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signed-in Home greets by first name and shows the next exam
+00:09 +65: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signed-in Home greets by first name and shows the next exam
+00:09 +66: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signed-in Home greets by first name and shows the next exam
+00:09 +67: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signed-in Home greets by first name and shows the next exam
+00:09 +68: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signed-in Home greets by first name and shows the next exam
+00:09 +69: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signed-in Home greets by first name and shows the next exam
+00:09 +70: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signed-in Home greets by first name and shows the next exam
+00:09 +71: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signed-in Home greets by first name and shows the next exam
+00:09 +72: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signed-in Home greets by first name and shows the next exam
+00:10 +73: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signed-in Home greets by first name and shows the next exam
+00:10 +74: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signed-in Home greets by first name and shows the next exam
+00:10 +75: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signed-in Home greets by first name and shows the next exam
+00:10 +76: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: bottom navigation switches between the four tabs
+00:13 +77: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signing out returns to Welcome
+00:14 +78: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signing out returns to Welcome
+00:14 +79: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signing out returns to Welcome
+00:14 +80: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signing out returns to Welcome
+00:14 +81: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signing out returns to Welcome
+00:14 +82: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signing out returns to Welcome
+00:14 +83: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signing out returns to Welcome
+00:14 +84: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: signing out returns to Welcome
+00:14 +85: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: Create opens the quick-create sheet
+00:16 +86: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: Create opens the quick-create sheet
+00:16 +87: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: Create opens the quick-create sheet
+00:16 +88: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: Create opens the quick-create sheet
+00:16 +89: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: Create opens the quick-create sheet
+00:16 +90: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: Create opens the quick-create sheet
+00:16 +91: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: Create opens the quick-create sheet
+00:16 +92: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: Create opens the quick-create sheet
+00:16 +93: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: Create opens the quick-create sheet
+00:16 +94: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: Create opens the quick-create sheet
+00:16 +95: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: Create opens the quick-create sheet
+00:16 +96: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: Create opens the quick-create sheet
+00:16 +97: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: Create opens the quick-create sheet
+00:16 +98: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: Create opens the quick-create sheet
+00:16 +99: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: Create opens the quick-create sheet
+00:16 +100: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: Create opens the quick-create sheet
+00:16 +101: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: Create opens the quick-create sheet
+00:16 +102: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: Create opens the quick-create sheet
+00:16 +103: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: Create opens the quick-create sheet
+00:16 +104: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: Create opens the quick-create sheet
+00:16 +105: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/app_smoke_test.dart: Create opens the quick-create sheet
+00:17 +106: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/forgot_password_test.dart: keeps the email typed on Sign in and sends the link
+00:41 +107: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/sign_in_test.dart: field errors appear on submit, then update while typing
+00:52 +108: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/sign_up_test.dart: shows the password rule before anything is typed
+00:52 +109: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/sign_up_test.dart: shows the password rule before anything is typed
+00:55 +110: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/auth/sign_up_test.dart: shows the password rule before anything is typed
+00:55 +111: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
+00:56 +112: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
+00:56 +113: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
+00:59 +114: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
+01:01 +115: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
+01:01 +116: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
+01:03 +117: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
+01:04 +118: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
+01:05 +119: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
+01:05 +120: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
+01:05 +121: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
+01:06 +122: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
+01:07 +123: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
+01:08 +124: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
+01:08 +125: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
+01:08 +126: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
+01:10 +127: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
+01:10 +128: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
+01:10 +129: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
+01:10 +130: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
+01:11 +131: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
+01:11 +132: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
+01:12 +133: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
+01:12 +134: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
+01:12 +135: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
+01:13 +136: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
+01:13 +137: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
+01:14 +138: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
+01:17 +139: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
+01:17 +140: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
+01:17 +141: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
+01:18 +142: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
+01:18 +143: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
+01:18 +144: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
+01:19 +145: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: Home's next step opens Study times
+01:19 +146: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/core/plan_components_test.dart: the prep branch draws one segment per topic
+01:19 +147: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/core/plan_components_test.dart: the prep branch draws one segment per topic
+01:20 +148: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/core/plan_components_test.dart: the prep branch draws one segment per topic
+01:21 +149: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: starts empty, with nothing to save
+01:21 +150: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: starts empty, with nothing to save
+01:21 +151: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/core/status_and_session_row_test.dart: a status label shows the mark and the words together
+01:21 +152: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/core/status_and_session_row_test.dart: a status label shows the mark and the words together
+01:22 +153: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/core/status_and_session_row_test.dart: a status label shows the mark and the words together
+01:22 +154: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/core/status_and_session_row_test.dart: a status label shows the mark and the words together
+01:22 +155: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/core/status_and_session_row_test.dart: a status label shows the mark and the words together
+01:22 +156: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/core/status_and_session_row_test.dart: a status label shows the mark and the words together
+01:23 +157: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/core/status_and_session_row_test.dart: a status label shows the mark and the words together
+01:23 +158: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/core/status_and_session_row_test.dart: a status label shows the mark and the words together
+01:23 +159: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/core/status_and_session_row_test.dart: a status label shows the mark and the words together
+unhandled element <metadata/>; Picture key: Svg loader
+01:24 +160: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/dev/component_gallery_test.dart: every component lays out at the default text size
+01:24 +161: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/dev/component_gallery_test.dart: every component lays out at the default text size
+01:24 +162: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/dev/component_gallery_test.dart: every component lays out at the default text size
+01:25 +163: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/dev/component_gallery_test.dart: every component lays out at the default text size
+01:25 +164: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/dev/component_gallery_test.dart: every component lays out at the default text size
+01:25 +165: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/dev/component_gallery_test.dart: every component lays out at the default text size
+01:25 +166: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/dev/component_gallery_test.dart: every component lays out at the default text size
+01:25 +167: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/dev/component_gallery_test.dart: every component lays out at the default text size
+01:25 +168: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/dev/component_gallery_test.dart: every component lays out at the default text size
+01:26 +169: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/dev/component_gallery_test.dart: every component lays out at the default text size
+01:26 +170: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/dev/component_gallery_test.dart: every component lays out at the default text size
+unhandled element <metadata/>; Picture key: Svg loader
+01:27 +171: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: a date change marks one date as a day off
+01:29 +172: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/availability/availability_flow_test.dart: a date change marks one date as a day off
+01:30 +173: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/exams/exam_flow_test.dart: "Your exams" on the Plan tab lists exams with days left
+01:30 +174: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/exams/exam_flow_test.dart: "Your exams" on the Plan tab lists exams with days left
+01:31 +175: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/exams/exam_flow_test.dart: "Your exams" on the Plan tab lists exams with days left
+01:31 +176: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/exams/exam_flow_test.dart: "Your exams" on the Plan tab lists exams with days left
+01:31 +177: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/exams/exam_flow_test.dart: "Your exams" on the Plan tab lists exams with days left
+01:31 +178: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/exams/exam_flow_test.dart: "Your exams" on the Plan tab lists exams with days left
+01:31 +179: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/exams/exam_flow_test.dart: "Your exams" on the Plan tab lists exams with days left
+01:31 +180: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/exams/exam_flow_test.dart: "Your exams" on the Plan tab lists exams with days left
+01:32 +181: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/exams/exam_flow_test.dart: "Your exams" on the Plan tab lists exams with days left
+01:32 +182: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/exams/exam_flow_test.dart: "Your exams" on the Plan tab lists exams with days left
+01:32 +183: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/exams/exam_flow_test.dart: "Your exams" on the Plan tab lists exams with days left
+01:32 +184: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/exams/exam_flow_test.dart: "Your exams" on the Plan tab lists exams with days left
+01:32 +185: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/exams/exam_flow_test.dart: "Your exams" on the Plan tab lists exams with days left
+01:33 +186: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/home/home_screen_test.dart: with no exam, Home asks for one
+01:33 +187: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/home/home_screen_test.dart: with no exam, Home asks for one
+01:34 +188: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/home/home_screen_test.dart: with no exam, Home asks for one
+01:35 +189: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/generate_plan_flow_test.dart: Home leads to a reviewed plan that is saved in one batch
+01:36 +190: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/generate_plan_flow_test.dart: Home leads to a reviewed plan that is saved in one batch
+01:36 +191: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/generate_plan_flow_test.dart: Home leads to a reviewed plan that is saved in one batch
+01:36 +192: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/generate_plan_flow_test.dart: Home leads to a reviewed plan that is saved in one batch
+01:37 +193: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/generate_plan_flow_test.dart: Home leads to a reviewed plan that is saved in one batch
+01:38 +194: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/generate_plan_flow_test.dart: Home leads to a reviewed plan that is saved in one batch
+01:39 +195: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/generate_plan_flow_test.dart: Home leads to a reviewed plan that is saved in one batch
+01:39 +196: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/generate_plan_flow_test.dart: Home leads to a reviewed plan that is saved in one batch
+01:39 +197: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/generate_plan_flow_test.dart: Home leads to a reviewed plan that is saved in one batch
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _TextWidgetFinder:<Found 0 widgets with text "TODAY'S FOCUS": []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/generate_plan_flow_test.dart:88:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/generate_plan_flow_test.dart line 88
+The test description was:
+  Home leads to a reviewed plan that is saved in one batch
+════════════════════════════════════════════════════════════════════════════════════════════════════
+01:41 +197 -1: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/schedule_views_test.dart: Home shows Today's focus with the up-next session
+01:41 +197 -1: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/generate_plan_flow_test.dart: Home leads to a reviewed plan that is saved in one batch [E]
+  Test failed. See exception logs above.
+  The test description was: Home leads to a reviewed plan that is saved in one batch
+  
+01:43 +197 -1: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/generate_plan_flow_test.dart: a new plan replaces upcoming planned sessions but keeps finished ones (M17)
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following StateError was thrown running a test:
+Bad state: No element
+
+When the exception was thrown, this was the stack:
+#0      Iterable.single (dart:core/iterable.dart:694:25)
+#1      WidgetController.element (package:flutter_test/src/controller.dart:888:30)
+#2      WidgetController.ensureVisible (package:flutter_test/src/controller.dart:2389:32)
+#3      tapVisible (file:///C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/helpers/pump_app.dart:75:16)
+#4      main.<anonymous closure> (file:///C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/generate_plan_flow_test.dart:118:11)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  a new plan replaces upcoming planned sessions but keeps finished ones (M17)
+════════════════════════════════════════════════════════════════════════════════════════════════════
+01:43 +197 -2: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/schedule_views_test.dart: Home shows Today's focus with the up-next session
+01:43 +197 -2: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/generate_plan_flow_test.dart: a new plan replaces upcoming planned sessions but keeps finished ones (M17) [E]
+  Test failed. See exception logs above.
+  The test description was: a new plan replaces upcoming planned sessions but keeps finished ones (M17)
+  
+01:44 +197 -2: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/schedule_views_test.dart: Home shows Today's focus with the up-next session
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _TextWidgetFinder:<Found 0 widgets with text "TODAY'S FOCUS": []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/schedule_views_test.dart:70:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/schedule_views_test.dart line 70
+The test description was:
+  Home shows Today's focus with the up-next session
+════════════════════════════════════════════════════════════════════════════════════════════════════
+01:44 +197 -3: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/profile/profile_hub_test.dart: Exams and topics opens the exam list, and back returns
+01:44 +197 -3: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/schedule_views_test.dart: Home shows Today's focus with the up-next session [E]
+  Test failed. See exception logs above.
+  The test description was: Home shows Today's focus with the up-next session
+  
+01:44 +198 -3: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/profile/profile_hub_test.dart: Exams and topics opens the exam list, and back returns
+01:45 +198 -3: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/schedule_views_test.dart: with nothing today, Home shows the next day's session
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _TextWidgetFinder:<Found 0 widgets with text "UP NEXT": []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/schedule_views_test.dart:92:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/schedule_views_test.dart line 92
+The test description was:
+  with nothing today, Home shows the next day's session
+════════════════════════════════════════════════════════════════════════════════════════════════════
+01:45 +198 -4: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/profile/profile_hub_test.dart: Exams and topics opens the exam list, and back returns
+01:45 +198 -4: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/schedule_views_test.dart: with nothing today, Home shows the next day's session [E]
+  Test failed. See exception logs above.
+  The test description was: with nothing today, Home shows the next day's session
+  
+01:46 +199 -4: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/profile/profile_hub_test.dart: Exams and topics opens the exam list, and back returns
+01:47 +200 -4: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/profile/profile_hub_test.dart: Exams and topics opens the exam list, and back returns
+01:48 +201 -4: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/progress/progress_screen_test.dart: Overview: "X% prepared" from confirmed minutes only, and a topic list with leaves and the student's own completion
+01:49 +202 -4: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/progress/progress_screen_test.dart: Overview: "X% prepared" from confirmed minutes only, and a topic list with leaves and the student's own completion
+01:49 +203 -4: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/progress/progress_screen_test.dart: Overview: "X% prepared" from confirmed minutes only, and a topic list with leaves and the student's own completion
+01:50 +203 -4: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/profile/profile_hub_test.dart: How to read your progress opens the guide
+unhandled element <metadata/>; Picture key: Svg loader
+01:50 +204 -4: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/progress/progress_screen_test.dart: Overview: "X% prepared" from confirmed minutes only, and a topic list with leaves and the student's own completion
+01:51 +205 -4: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/progress/progress_screen_test.dart: Overview: "X% prepared" from confirmed minutes only, and a topic list with leaves and the student's own completion
+01:51 +206 -4: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/progress/progress_screen_test.dart: Overview: "X% prepared" from confirmed minutes only, and a topic list with leaves and the student's own completion
+01:52 +207 -4: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/recovery/recovery_flow_test.dart: Home reminds without storing; opening the review stores one pending proposal; "Not now" keeps it pending; Accept adds the moved session
+01:53 +208 -4: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/recovery/recovery_flow_test.dart: Home reminds without storing; opening the review stores one pending proposal; "Not now" keeps it pending; Accept adds the moved session
+01:54 +208 -4: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/progress/progress_screen_test.dart: "What do these mean?" explains Tendra's words
+unhandled element <metadata/>; Picture key: Svg loader
+01:55 +209 -4: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/recovery/recovery_flow_test.dart: Home reminds without storing; opening the review stores one pending proposal; "Not now" keeps it pending; Accept adds the moved session
+01:55 +209 -4: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/schedule_views_test.dart: a home week day opens that day on the Plan tab
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _TextWidgetFinder:<Found 0 widgets with text "2 sessions this week. Days with a bar have
+study planned; tap one to see it.": []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/schedule_views_test.dart:157:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/schedule_views_test.dart line 157
+The test description was:
+  a home week day opens that day on the Plan tab
+════════════════════════════════════════════════════════════════════════════════════════════════════
+01:55 +209 -5: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/recovery/recovery_flow_test.dart: Home reminds without storing; opening the review stores one pending proposal; "Not now" keeps it pending; Accept adds the moved session
+01:55 +209 -5: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/schedule_views_test.dart: a home week day opens that day on the Plan tab [E]
+  Test failed. See exception logs above.
+  The test description was: a home week day opens that day on the Plan tab
+  
+01:57 +210 -5: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/recovery/recovery_flow_test.dart: Home reminds without storing; opening the review stores one pending proposal; "Not now" keeps it pending; Accept adds the moved session
+unhandled element <metadata/>; Picture key: Svg loader
+01:58 +211 -5: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/session/focus_session_test.dart: start, pause, resume, then the time-up pause and Finish
+01:59 +212 -5: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/session/focus_session_test.dart: start, pause, resume, then the time-up pause and Finish
+01:59 +213 -5: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/session/missed_sessions_test.dart: Home says which sessions need you; "Mark all as missed" asks first and changes only those sessions
+02:01 +214 -5: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/session/missed_sessions_test.dart: Home says which sessions need you; "Mark all as missed" asks first and changes only those sessions
+02:01 +215 -5: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/topics/topic_crud_flow_test.dart: READ: empty state, then topics of the selected exam
+02:01 +216 -5: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/topics/topic_crud_flow_test.dart: READ: empty state, then topics of the selected exam
+02:01 +217 -5: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/topics/topic_crud_flow_test.dart: READ: empty state, then topics of the selected exam
+02:01 +218 -5: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/topics/topic_crud_flow_test.dart: READ: empty state, then topics of the selected exam
+02:01 +219 -5: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/topics/topic_crud_flow_test.dart: READ: empty state, then topics of the selected exam
+02:02 +220 -5: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/topics/topic_crud_flow_test.dart: READ: empty state, then topics of the selected exam
+02:02 +221 -5: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/topics/topic_crud_flow_test.dart: READ: empty state, then topics of the selected exam
+02:02 +222 -5: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/topics/topic_crud_flow_test.dart: READ: empty state, then topics of the selected exam
+02:02 +223 -5: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/topics/topic_crud_flow_test.dart: READ: empty state, then topics of the selected exam
+02:02 +224 -5: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/topics/topic_crud_flow_test.dart: READ: empty state, then topics of the selected exam
+02:02 +225 -5: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/topics/topic_crud_flow_test.dart: READ: empty state, then topics of the selected exam
+02:02 +226 -5: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/topics/topic_crud_flow_test.dart: READ: empty state, then topics of the selected exam
+02:03 +227 -5: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/topics/topic_crud_flow_test.dart: READ: empty state, then topics of the selected exam
+02:03 +228 -5: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/topics/topic_crud_flow_test.dart: READ: empty state, then topics of the selected exam
+02:04 +229 -5: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/session/focus_session_test.dart: a session left running when the app closed is interrupted, and the student confirms what happened
+02:05 +230 -5: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/session/focus_session_test.dart: a session left running when the app closed is interrupted, and the student confirms what happened
+02:05 +231 -5: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/session/focus_session_test.dart: a session left running when the app closed is interrupted, and the student confirms what happened
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following StateError was thrown running a test:
+Bad state: No element
+
+When the exception was thrown, this was the stack:
+#0      Iterable.single (dart:core/iterable.dart:694:25)
+#1      WidgetController.element (package:flutter_test/src/controller.dart:888:30)
+#2      WidgetController.ensureVisible (package:flutter_test/src/controller.dart:2389:32)
+#3      tapVisible (file:///C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/helpers/pump_app.dart:75:16)
+#4      main.<anonymous closure> (file:///C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/session/focus_session_test.dart:230:11)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  a session left running when the app closed is interrupted, and the student confirms what happened
+════════════════════════════════════════════════════════════════════════════════════════════════════
+02:05 +231 -6: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/topics/topic_crud_flow_test.dart: CREATE: validation, then save to the parent exam
+02:05 +231 -6: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/session/focus_session_test.dart: a session left running when the app closed is interrupted, and the student confirms what happened [E]
+  Test failed. See exception logs above.
+  The test description was: a session left running when the app closed is interrupted, and the student confirms what happened
+  
+02:07 +232 -6: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/topics/topic_crud_flow_test.dart: CREATE: no confidence is pre-selected; saving unrated works
+02:09 +233 -6: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/topics/topic_crud_flow_test.dart: CREATE: a failed save keeps the form open with a message
+02:10 +234 -6: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/topics/topic_crud_flow_test.dart: UPDATE: the form is pre-filled and saves changes
+02:11 +235 -6: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/topics/topic_crud_flow_test.dart: UPDATE: tapping the chosen rating again clears it
+02:12 +236 -6: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/topics/topic_crud_flow_test.dart: DELETE: asks first; Cancel keeps the topic, Delete removes it
+02:13 +237 -6: C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/topics/topic_crud_flow_test.dart: DELETE: a failure is reported and the topic stays
+02:14 +238 -6: Some tests failed.
+
+Failing tests:
+  C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/generate_plan_flow_test.dart: Home leads to a reviewed plan that is saved in one batch
+  C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/generate_plan_flow_test.dart: a new plan replaces upcoming planned sessions but keeps finished ones (M17)
+  C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/schedule_views_test.dart: Home shows Today's focus with the up-next session
+  C:/Users/Kenneth/Documents/FlutterProjects/tendra_app/test/ui/plan/schedule_views_test.dart: a home week day opens that day on the Plan tab
+  ... and 2 more

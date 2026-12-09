@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import 'package:tendra/domain/models/availability.dart';
-import 'package:tendra/ui/availability/view_models/availability_view_model.dart';
 import 'package:tendra/ui/availability/widgets/availability_format.dart';
 import 'package:tendra/ui/availability/widgets/time_windows_editor.dart';
 import 'package:tendra/ui/core/themes/tendra_colors.dart';

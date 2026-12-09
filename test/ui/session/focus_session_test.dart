@@ -93,7 +93,7 @@ void main() {
 
     // Today's sessions may start early (approved 8 Dec 2026).
     await tapNow(tester, find.text('Begin focus session'));
-    expect(find.text('FOCUS SESSION'), findsOneWidget);
+    expect(find.byTooltip('Timer settings'), findsOneWidget);
     expect(find.text('30:00'), findsOneWidget);
     expect(find.text('30 minutes planned'), findsOneWidget);
 
@@ -135,7 +135,7 @@ void main() {
 
     await tapNow(tester, find.text('Done'));
     await tester.pumpAndSettle();
-    expect(find.text('FOCUS SESSION'), findsNothing);
+    expect(find.byTooltip('Timer settings'), findsNothing);
   });
 
   testWidgets('"Keep going" counts past the planned time; End early saves '

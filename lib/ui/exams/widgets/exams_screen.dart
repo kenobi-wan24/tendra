@@ -41,7 +41,7 @@ class ExamsScreen extends ConsumerWidget {
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
             child: Text(
-              'Exams anchor your study plan. TENDRA grows sessions backward '
+              'Exams anchor your study plan. Tendra grows sessions backward '
               'from each date.',
               style: Theme.of(context).textTheme.bodyMedium,
             ),
@@ -67,7 +67,7 @@ class ExamsScreen extends ConsumerWidget {
                       title: 'No exams yet',
                       message:
                           'Add your first exam, then break it into topics. '
-                          'TENDRA will shape a study plan around the time '
+                          'Tendra will shape a study plan around the time '
                           'you have.',
                       action: TendraPrimaryButton(
                         label: 'Add an exam',

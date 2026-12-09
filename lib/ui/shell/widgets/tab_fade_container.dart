@@ -30,7 +30,10 @@ class _TabFadeContainerState extends State<TabFadeContainer>
     duration: TendraMotion.fade,
     value: 1,
   );
-  late final _fade = CurvedAnimation(parent: _controller, curve: Curves.easeOut);
+  late final _fade = CurvedAnimation(
+    parent: _controller,
+    curve: Curves.easeOut,
+  );
   late final _rise = Tween<Offset>(
     begin: const Offset(0, 0.012),
     end: Offset.zero,

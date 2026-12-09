@@ -563,7 +563,6 @@ class FakePreferencesRepository implements PreferencesRepository {
   }
 }
 
-
 /// In-memory recovery proposals (M24). Accept adds the new sessions to
 /// [sessions] when given, as Firestore's single batch would.
 class FakeRecoveryRepository implements RecoveryRepository {
@@ -648,7 +647,10 @@ class FakeRecoveryRepository implements RecoveryRepository {
   }
 
   @override
-  Future<WriteOutcome> accept(String recoveryId, List<ProposalItem> items) async {
+  Future<WriteOutcome> accept(
+    String recoveryId,
+    List<ProposalItem> items,
+  ) async {
     _failIfSet();
     final modified = items.any((i) => i.changed);
     _replace(

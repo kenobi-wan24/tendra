@@ -65,7 +65,11 @@ class DemoDataSeeder {
       ),
     )).id;
     final chem = (await exams.createExam(
-      ExamInput(title: 'Chemistry Quiz', subject: 'Chemistry', examDate: day(13)),
+      ExamInput(
+        title: 'Chemistry Quiz',
+        subject: 'Chemistry',
+        examDate: day(13),
+      ),
     )).id;
 
     // Topics.
@@ -136,13 +140,43 @@ class DemoDataSeeder {
         : DateTime(d.year, d.month, d.day, 16, slot == 0 ? 0 : 45);
 
     final past = <_PastSession>[
-      _PastSession(bio, cells, at(studyDays[0], 0), _Outcome.finished(30)),
-      _PastSession(bio, cells, at(studyDays[1], 0), _Outcome.finished(30)),
-      _PastSession(bio, cells, at(studyDays[2], 0), _Outcome.finished(30)),
-      _PastSession(bio, division, at(studyDays[2], 1), _Outcome.finished(25)),
-      _PastSession(chem, stoich, at(studyDays[3], 0), _Outcome.endedEarly(15)),
+      _PastSession(
+        bio,
+        cells,
+        at(studyDays[0], 0),
+        const _Outcome.finished(30),
+      ),
+      _PastSession(
+        bio,
+        cells,
+        at(studyDays[1], 0),
+        const _Outcome.finished(30),
+      ),
+      _PastSession(
+        bio,
+        cells,
+        at(studyDays[2], 0),
+        const _Outcome.finished(30),
+      ),
+      _PastSession(
+        bio,
+        division,
+        at(studyDays[2], 1),
+        const _Outcome.finished(25),
+      ),
+      _PastSession(
+        chem,
+        stoich,
+        at(studyDays[3], 0),
+        const _Outcome.endedEarly(15),
+      ),
       _PastSession(bio, genetics, at(studyDays[3], 1), _Outcome.missed),
-      _PastSession(chem, mole, at(studyDays[4], 0), _Outcome.finished(30)),
+      _PastSession(
+        chem,
+        mole,
+        at(studyDays[4], 0),
+        const _Outcome.finished(30),
+      ),
       _PastSession(bio, division, at(studyDays[4], 1), _Outcome.interrupted),
       _PastSession(bio, genetics, at(studyDays[5], 0), _Outcome.leftPlanned),
     ];
@@ -205,13 +239,13 @@ class DemoDataSeeder {
 enum _Kind { finished, endedEarly, missed, interrupted, leftPlanned }
 
 class _Outcome {
-  const _Outcome(this.kind, [this.minutes = 0]);
+  const _Outcome(this.kind, this.minutes);
   const _Outcome.finished(int minutes) : this(_Kind.finished, minutes);
   const _Outcome.endedEarly(int minutes) : this(_Kind.endedEarly, minutes);
 
-  static const missed = _Outcome(_Kind.missed);
-  static const interrupted = _Outcome(_Kind.interrupted);
-  static const leftPlanned = _Outcome(_Kind.leftPlanned);
+  static const missed = _Outcome(_Kind.missed, 0);
+  static const interrupted = _Outcome(_Kind.interrupted, 0);
+  static const leftPlanned = _Outcome(_Kind.leftPlanned, 0);
 
   final _Kind kind;
   final int minutes;

@@ -50,7 +50,7 @@ void main() {
       exams: FakeExamRepository([biologyExam]),
     );
 
-    expect(find.text('TENDRA'), findsOneWidget);
+    expect(find.text('Tendra'), findsOneWidget);
     expect(find.text('Good morning, Maya.'), findsOneWidget);
     expect(find.text('NEXT EXAM'), findsOneWidget);
     expect(find.text('Biology Unit Test'), findsOneWidget);

@@ -47,7 +47,9 @@ void main() {
 
     test('a rejected proposal leaves its sessions out of new proposals', () {
       final h = RecoveryHistory.handled([
-        proposal(RecoveryStatus.rejected, [item(['c'], 30)]),
+        proposal(RecoveryStatus.rejected, [
+          item(['c'], 30),
+        ]),
       ], unfinished);
       expect(h.excluded, {'c'});
       expect(h.moved, isEmpty);
@@ -56,7 +58,9 @@ void main() {
     test('an accepted proposal counts the minutes it moved, per session, '
         'so they are never moved twice', () {
       final h = RecoveryHistory.handled([
-        proposal(RecoveryStatus.accepted, [item(['a', 'b'], 13, planned: 15)]),
+        proposal(RecoveryStatus.accepted, [
+          item(['a', 'b'], 13, planned: 15),
+        ]),
       ], unfinished);
       expect(h.moved, {'a': 8, 'b': 5});
       expect(h.excluded, isEmpty);
@@ -64,7 +68,9 @@ void main() {
 
     test('part of a session moved: only the rest can be proposed again', () {
       final h = RecoveryHistory.handled([
-        proposal(RecoveryStatus.modified, [item(['c'], 20)]),
+        proposal(RecoveryStatus.modified, [
+          item(['c'], 20),
+        ]),
       ], unfinished);
       expect(h.moved, {'c': 20});
       final session = StudySession(
@@ -87,8 +93,12 @@ void main() {
 
     test('pending and superseded proposals handle nothing', () {
       final h = RecoveryHistory.handled([
-        proposal(RecoveryStatus.pending, [item(['a'], 8)]),
-        proposal(RecoveryStatus.superseded, [item(['b'], 5)]),
+        proposal(RecoveryStatus.pending, [
+          item(['a'], 8),
+        ]),
+        proposal(RecoveryStatus.superseded, [
+          item(['b'], 5),
+        ]),
       ], unfinished);
       expect(h.excluded, isEmpty);
       expect(h.moved, isEmpty);

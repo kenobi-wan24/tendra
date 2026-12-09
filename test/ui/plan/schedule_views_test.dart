@@ -67,10 +67,11 @@ void main() {
   ) async {
     await pumpWith(tester, todaysPlan);
 
-    expect(find.text('TODAY\'S FOCUS'), findsOneWidget);
-    expect(find.text('2 sessions today'), findsOneWidget);
-    expect(find.text('1 h of study planned for today.'), findsOneWidget);
-    expect(find.text('Planned, up next'), findsOneWidget);
+    // The up-next card, then the rest of today (redesign, 10 Dec 2026).
+    expect(find.text('Up next at 4:00 PM'), findsOneWidget);
+    expect(find.text('0 min of 1 h studied today.'), findsOneWidget);
+    expect(find.text('LATER TODAY'), findsOneWidget);
+    expect(find.text('Genetics'), findsOneWidget);
     // "Your next step" is gone once a plan exists.
     expect(find.text('YOUR NEXT STEP'), findsNothing);
 
@@ -80,7 +81,7 @@ void main() {
     await tester.tap(find.text('Begin focus session'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
-    expect(find.text('FOCUS SESSION'), findsOneWidget);
+    expect(find.byTooltip('Timer settings'), findsOneWidget);
     expect(find.text('Start focus'), findsOneWidget);
   });
 
@@ -89,12 +90,7 @@ void main() {
   ) async {
     await pumpWith(tester, [session('s3', 'cells', DateTime(2026, 12, 7, 16))]);
 
-    expect(find.text('UP NEXT'), findsOneWidget);
-    expect(find.text('Nothing planned today'), findsOneWidget);
-    expect(
-      find.text('Your next session is on Monday, 7 December.'),
-      findsOneWidget,
-    );
+    expect(find.text('Up next on Monday, 7 December'), findsOneWidget);
     // Future sessions start on their day (approved 8 Dec 2026).
     expect(find.text('Starts Monday'), findsOneWidget);
   });
@@ -156,8 +152,7 @@ void main() {
 
     expect(
       find.text(
-        '2 sessions this week. Days with a bar have study planned; tap one '
-        'to see it.',
+        '2 sessions this week. Tap a day to see it.',
       ),
       findsOneWidget,
     );

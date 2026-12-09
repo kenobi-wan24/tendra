@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Behind Pip on the app icon (Mint). -->
+    <color name="ic_launcher_background">#E9EFE4</color>
+    <!-- The launch screen and the window behind the app (Paper). -->
+    <color name="splash_background">#F7F2E8</color>
+</resources>

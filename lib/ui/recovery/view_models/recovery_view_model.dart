@@ -113,8 +113,8 @@ final recoveryDataProvider = Provider.autoDispose<RecoveryData?>((ref) {
   ];
   final topicNames = <String, String>{};
   for (final examId in {for (final s in active) s.examId}) {
-    for (final topic in ref.watch(topicsViewModelProvider(examId)).value ??
-        const []) {
+    for (final topic
+        in ref.watch(topicsViewModelProvider(examId)).value ?? const []) {
       topicNames[topic.id] = topic.name;
     }
   }
@@ -259,9 +259,7 @@ class RecoveryReviewViewModel extends Notifier<RecoveryReviewState> {
     try {
       final saved = await _repo.createProposal(
         plan: data.propose(work),
-        sourceSessionIds: [
-          for (final w in work) ...w.sourceSessionIds,
-        ],
+        sourceSessionIds: [for (final w in work) ...w.sourceSessionIds],
       );
       if (!ref.mounted) return;
       state = state.copyWith(isOpening: false, proposalId: () => saved.id);

@@ -172,7 +172,7 @@ class _ExamFormScreenState extends ConsumerState<ExamFormScreen> {
                     const InfoNote(
                       icon: Icons.spa_outlined,
                       text:
-                          'TENDRA will adapt the schedule without changing '
+                          'Tendra will adapt the schedule without changing '
                           'completed sessions.',
                     ),
                     const SizedBox(height: 20),

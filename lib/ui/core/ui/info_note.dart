@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:tendra/ui/core/themes/tendra_colors.dart';
 
-/// Soft mint note with an icon, e.g. "TENDRA will adapt the schedule
+/// Soft mint note with an icon, e.g. "Tendra will adapt the schedule
 /// without changing completed sessions." (Figma S14, S17).
 class InfoNote extends StatelessWidget {
   const InfoNote({super.key, required this.text, this.icon = Icons.eco});

@@ -108,20 +108,32 @@ class _Overview extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        ExamSwitch(
-          exams: data.exams,
-          selected: exam,
-          onChoose: ref.read(progressExamProvider.notifier).choose,
+        _SummaryCard(
+          children: [
+            ExamSwitch(
+              exams: data.exams,
+              selected: exam,
+              onChoose: ref.read(progressExamProvider.notifier).choose,
+              onDark: true,
+            ),
+            BigFigure(
+              onDark: true,
+              value: percent == null ? '–' : '$percent%',
+              unit: 'prepared',
+              line: percent == null
+                  ? 'Add topics with estimated minutes to see this. $when'
+                  : '${formatStudyTime(exam.studiedMinutes)} of '
+                        '${formatStudyTime(exam.estimatedMinutes)} studied. '
+                        '$when',
+            ),
+            if (percent != null) ...[
+              const SizedBox(height: TendraSpace.s12),
+              _PreparedBar(fraction: percent / 100),
+            ],
+            const SizedBox(height: TendraSpace.s4),
+            const GuideLink(onDark: true),
+          ],
         ),
-        BigFigure(
-          value: percent == null ? '–' : '$percent%',
-          unit: 'prepared',
-          line: percent == null
-              ? 'Add topics with estimated minutes to see this. $when'
-              : '${formatStudyTime(exam.studiedMinutes)} of '
-                    '${formatStudyTime(exam.estimatedMinutes)} studied. $when',
-        ),
-        const GuideLink(),
         if (exam.topics.isEmpty) ...[
           const SizedBox(height: TendraSpace.s16),
           const Text(
@@ -148,6 +160,76 @@ class _Overview extends ConsumerWidget {
           for (final topic in exam.topics) _TopicLine(topic: topic),
         ],
       ],
+    );
+  }
+}
+
+/// The forest card around the exam summary (owner request, 10 Dec 2026).
+/// One corner is rounder than the others so it reads as drawn by hand.
+/// No shadow.
+class _SummaryCard extends StatelessWidget {
+  const _SummaryCard({required this.children});
+
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    // Material (not a Container) so the taps inside show their ripple.
+    return Material(
+      color: TendraColors.forest,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(TendraRadius.chip),
+          topRight: Radius.circular(TendraRadius.chip),
+          bottomLeft: Radius.circular(TendraRadius.chip),
+          bottomRight: Radius.circular(TendraRadius.sheet),
+        ),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(
+          TendraSpace.s16,
+          TendraSpace.s12,
+          TendraSpace.s16,
+          TendraSpace.s8,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: children,
+        ),
+      ),
+    );
+  }
+}
+
+/// Slim sage bar for "X% prepared". Decorative: the number above says it.
+class _PreparedBar extends StatelessWidget {
+  const _PreparedBar({required this.fraction});
+
+  final double fraction;
+
+  @override
+  Widget build(BuildContext context) {
+    return ExcludeSemantics(
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(3),
+        child: SizedBox(
+          height: 6,
+          child: Stack(
+            children: [
+              const Positioned.fill(
+                child: ColoredBox(color: TendraColors.onDarkTrack),
+              ),
+              FractionallySizedBox(
+                alignment: Alignment.centerLeft,
+                widthFactor: fraction.clamp(0.0, 1.0),
+                heightFactor: 1,
+                child: const ColoredBox(color: TendraColors.sage),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

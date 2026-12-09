@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -11,24 +12,30 @@ import 'package:tendra/routing/routes.dart';
 import 'package:tendra/ui/core/themes/tendra_colors.dart';
 import 'package:tendra/ui/core/themes/tendra_theme.dart';
 import 'package:tendra/ui/core/themes/tendra_tokens.dart';
+import 'package:tendra/ui/core/ui/focus_ring.dart';
 import 'package:tendra/ui/core/ui/form_widgets.dart';
 import 'package:tendra/ui/core/ui/tendra_button.dart';
 import 'package:tendra/ui/core/ui/tendra_page_header.dart';
 import 'package:tendra/ui/plan/view_models/schedule_view_model.dart';
-import 'package:tendra/ui/plan/widgets/schedule_widgets.dart';
 import 'package:tendra/ui/session/view_models/focus_session_view_model.dart';
 import 'package:tendra/utils/clock.dart';
 
-/// Focus session (SES-01, M8).
+/// Focus session (SES-01, M8), redesigned 10 Dec 2026 (owner request:
+/// "less is more, simple and calming"): a forest screen with one ring.
 ///
-///   FOCUS SESSION
-///   *Cells*
-///   For Biology Unit Test. Planned 4:00–4:30 PM.
-///            24:31
-///      left of 30 minutes
-///   [=========-----]     focused time (sage: growth)
-///   WHEN THE PLANNED TIME IS UP  (Stop and ask) (Keep going)
-///   [ Pause ]  [ Finish ]  End early
+///   (<)  Cells                               (timer settings)
+///        Biology Unit Test
+///
+///            ╭───────────╮
+///            │   24:31   │   the ring fills with focused time (sage)
+///            │ left of 30│   the words inside say the state
+///            ╰───────────╯
+///                ( ❚❚ )
+///                Pause
+///
+///      End early                     Finish
+///
+/// "When the planned time is up" moved behind the settings button.
 ///
 /// The clock counts only focused time: pauses never count. Finish saves the
 /// session as done, End early as partly done; both keep the actual focused
@@ -110,48 +117,60 @@ class _FocusSessionScreenState extends ConsumerState<FocusSessionScreen> {
         .where((i) => i.session.id == widget.sessionId)
         .firstOrNull;
 
-    return Scaffold(
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(
-            TendraSpace.page,
-            TendraSpace.s16,
-            TendraSpace.page,
-            TendraSpace.s24,
+    final timing = item != null && state.summary == null;
+
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: timing ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
+      child: Scaffold(
+        backgroundColor: timing ? TendraColors.forest : TendraColors.ivory,
+        body: SafeArea(
+          child: LayoutBuilder(
+            builder: (context, box) => SingleChildScrollView(
+              padding: EdgeInsets.fromLTRB(
+                timing ? TendraSpace.s12 : TendraSpace.page,
+                timing ? TendraSpace.s8 : TendraSpace.s16,
+                timing ? TendraSpace.s12 : TendraSpace.page,
+                TendraSpace.s24,
+              ),
+              child: item == null
+                  ? TendraPageHeader(
+                      overline: 'FOCUS SESSION',
+                      title: 'Session not',
+                      titleAccent: 'found',
+                      subtitle:
+                          'It may have been replaced by a newer plan. Open your '
+                          'plan to pick another session.',
+                      onBack: _leave,
+                    )
+                  : state.summary != null
+                  ? _SavedView(
+                      item: item,
+                      state: state,
+                      onMarkComplete: _viewModel.markTopicComplete,
+                      onDone: _leave,
+                    )
+                  : _TimerView(
+                      // Fills the screen so the controls sit low and calm;
+                      // still scrolls with large system text.
+                      minHeight:
+                          box.maxHeight - TendraSpace.s8 - TendraSpace.s24,
+                      item: item,
+                      state: state,
+                      mode: mode,
+                      now: now,
+                      onBack: _leave,
+                      onStart: _viewModel.start,
+                      onPause: _viewModel.pause,
+                      onResume: _viewModel.resume,
+                      onKeepGoing: _viewModel.keepGoing,
+                      onFinish: () => _viewModel.end(completed: true),
+                      onEndEarly: () => _confirmEndEarly(
+                        item.session.focusedSecondsAt(now) ~/ 60,
+                      ),
+                      onMode: _viewModel.setTimerMode,
+                    ),
+            ),
           ),
-          child: item == null
-              ? TendraPageHeader(
-                  overline: 'FOCUS SESSION',
-                  title: 'Session not',
-                  titleAccent: 'found',
-                  subtitle:
-                      'It may have been replaced by a newer plan. Open your '
-                      'plan to pick another session.',
-                  onBack: _leave,
-                )
-              : state.summary != null
-              ? _SavedView(
-                  item: item,
-                  state: state,
-                  onMarkComplete: _viewModel.markTopicComplete,
-                  onDone: _leave,
-                )
-              : _TimerView(
-                  item: item,
-                  state: state,
-                  mode: mode,
-                  now: now,
-                  onBack: _leave,
-                  onStart: _viewModel.start,
-                  onPause: _viewModel.pause,
-                  onResume: _viewModel.resume,
-                  onKeepGoing: _viewModel.keepGoing,
-                  onFinish: () => _viewModel.end(completed: true),
-                  onEndEarly: () => _confirmEndEarly(
-                    item.session.focusedSecondsAt(now) ~/ 60,
-                  ),
-                  onMode: _viewModel.setTimerMode,
-                ),
         ),
       ),
     );
@@ -167,6 +186,7 @@ String _clock(int seconds) {
 
 class _TimerView extends StatelessWidget {
   const _TimerView({
+    required this.minHeight,
     required this.item,
     required this.state,
     required this.mode,
@@ -181,6 +201,7 @@ class _TimerView extends StatelessWidget {
     required this.onMode,
   });
 
+  final double minHeight;
   final ScheduleItem item;
   final FocusSessionState state;
   final TimerMode mode;
@@ -215,6 +236,9 @@ class _TimerView extends StatelessWidget {
     if (notStarted) {
       clock = _clock(planned);
       words = '${session.plannedMinutes} minutes planned';
+    } else if (!running) {
+      clock = _clock(focused);
+      words = item.statusText;
     } else if (over) {
       clock = '+${_clock(focused - planned)}';
       words = 'over your planned ${session.plannedMinutes} minutes';
@@ -225,132 +249,356 @@ class _TimerView extends StatelessWidget {
           : 'left of ${session.plannedMinutes} minutes';
     }
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        TendraPageHeader(
-          overline: 'FOCUS SESSION',
-          title: item.topicName,
-          subtitle: 'For ${item.examTitle}. Planned ${sessionTimeRange(item)}.',
-          onBack: onBack,
-        ),
-        const SizedBox(height: TendraSpace.s32),
-        Semantics(
-          liveRegion: false,
-          label: '$clock, $words',
-          excludeSemantics: true,
-          child: Column(
-            children: [
-              Text(
-                clock,
-                textAlign: TextAlign.center,
-                style: TendraText.numeralXL.copyWith(
-                  fontFeatures: const [FontFeature.tabularFigures()],
+    final muted = TendraText.bodyS.copyWith(color: TendraColors.onDarkMuted);
+    final ringSize = (MediaQuery.sizeOf(context).width * 0.68).clamp(
+      200.0,
+      280.0,
+    );
+
+    return ConstrainedBox(
+      constraints: BoxConstraints(minHeight: minHeight),
+      child: IntrinsicHeight(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _DarkHeader(
+              item: item,
+              onBack: onBack,
+              onSettings: () => _showTimerSettings(context, mode, onMode),
+            ),
+            const Spacer(),
+            Center(
+              child: Semantics(
+                label: '$clock, $words',
+                excludeSemantics: true,
+                child: FocusRing(
+                  progress: planned == 0 ? 0 : focused / planned,
+                  size: ringSize,
+                  stroke: 10,
+                  showHead: !notStarted,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        clock,
+                        style: TendraText.numeralXL.copyWith(
+                          color: TendraColors.onDark,
+                          fontSize: 60,
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                        ),
+                      ),
+                      const SizedBox(height: TendraSpace.s8),
+                      SizedBox(
+                        width: ringSize * 0.66,
+                        child: Text(
+                          words,
+                          textAlign: TextAlign.center,
+                          style: muted,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
+            ),
+            const SizedBox(height: TendraSpace.s32),
+            if (error != null)
+              Container(
+                margin: const EdgeInsets.only(bottom: TendraSpace.s12),
+                padding: const EdgeInsets.all(TendraSpace.s12),
+                decoration: BoxDecoration(
+                  color: TendraColors.onDark,
+                  borderRadius: BorderRadius.circular(TendraRadius.input),
+                ),
+                child: FormErrorMessage(message: error),
+              ),
+            if (timeUp)
+              _TimeUpPanel(
+                minutes: session.plannedMinutes,
+                isWorking: state.isWorking,
+                onFinish: onFinish,
+                onKeepGoing: onKeepGoing,
+              )
+            else if (notStarted) ...[
+              _RoundControl(
+                icon: Icons.play_arrow_rounded,
+                label: 'Start focus',
+                isLoading: state.isWorking,
+                onPressed: item.canStart ? onStart : null,
+              ),
+              if (!item.canStart) ...[
+                const SizedBox(height: TendraSpace.s8),
+                Text(
+                  'You can start this session on its day.',
+                  textAlign: TextAlign.center,
+                  style: muted,
+                ),
+              ],
+            ] else if (running)
+              _RoundControl(
+                icon: session.isPaused
+                    ? Icons.play_arrow_rounded
+                    : Icons.pause_rounded,
+                label: session.isPaused ? 'Resume' : 'Pause',
+                onPressed: state.isWorking
+                    ? null
+                    : (session.isPaused ? onResume : onPause),
+              ),
+            const Spacer(),
+            if (running && !timeUp)
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  _QuietLight(
+                    label: 'End early',
+                    onPressed: state.isWorking ? null : onEndEarly,
+                  ),
+                  _QuietLight(
+                    label: 'Finish',
+                    icon: Icons.check_rounded,
+                    strong: true,
+                    onPressed: state.isWorking ? null : onFinish,
+                  ),
+                ],
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Timer settings: what happens when the planned time is up.
+Future<void> _showTimerSettings(
+  BuildContext context,
+  TimerMode mode,
+  ValueChanged<TimerMode> onMode,
+) {
+  return showModalBottomSheet<void>(
+    context: context,
+    builder: (sheetContext) {
+      Widget option(String title, String body, TimerMode value) {
+        final selected = mode == value;
+        return ListTile(
+          contentPadding: EdgeInsets.zero,
+          minTileHeight: TendraSize.minTouch,
+          leading: Icon(
+            selected
+                ? Icons.radio_button_checked_rounded
+                : Icons.radio_button_off_rounded,
+            color: TendraColors.forest,
+          ),
+          title: Text(title, style: TendraText.titleS),
+          subtitle: Text(body, style: TendraText.caption),
+          selected: selected,
+          onTap: () {
+            onMode(value);
+            Navigator.pop(sheetContext);
+          },
+        );
+      }
+
+      return SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(
+            TendraSpace.page,
+            0,
+            TendraSpace.page,
+            TendraSpace.s16,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const Text(
+                'When the planned time is up',
+                style: TendraText.section,
+              ),
               const SizedBox(height: TendraSpace.s8),
-              Text(words, textAlign: TextAlign.center, style: TendraText.body),
+              option(
+                'Stop and ask me',
+                'The timer pauses so you can finish or keep going.',
+                TimerMode.stopAtPlanned,
+              ),
+              option(
+                'Keep going',
+                'The timer counts on until you finish.',
+                TimerMode.keepGoing,
+              ),
             ],
           ),
         ),
-        const SizedBox(height: TendraSpace.s16),
-        // Focused time as a growing line (sage: growth only).
-        ExcludeSemantics(
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(3),
-            child: SizedBox(
-              height: 6,
-              child: ColoredBox(
-                color: TendraColors.line,
-                child: FractionallySizedBox(
-                  alignment: Alignment.centerLeft,
-                  widthFactor: planned == 0
-                      ? 0
-                      : (focused / planned).clamp(0.0, 1.0),
-                  child: const ColoredBox(color: TendraColors.sage),
+      );
+    },
+  );
+}
+
+/// Back, the topic and its exam, and the timer settings button.
+class _DarkHeader extends StatelessWidget {
+  const _DarkHeader({
+    required this.item,
+    required this.onBack,
+    required this.onSettings,
+  });
+
+  final ScheduleItem item;
+  final VoidCallback onBack;
+  final VoidCallback onSettings;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        IconButton(
+          tooltip: 'Back',
+          onPressed: onBack,
+          color: TendraColors.onDark,
+          icon: const Icon(Icons.chevron_left),
+        ),
+        const SizedBox(width: TendraSpace.s4),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Semantics(
+                header: true,
+                child: Text(
+                  item.topicName,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TendraText.titleS.copyWith(color: TendraColors.onDark),
                 ),
               ),
-            ),
+              Text(
+                item.examTitle,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TendraText.caption.copyWith(
+                  color: TendraColors.onDarkMuted,
+                ),
+              ),
+            ],
           ),
         ),
-        const SizedBox(height: TendraSpace.s8),
-        Text(
-          '${focused ~/ 60} focused '
-          '${focused ~/ 60 == 1 ? 'minute' : 'minutes'} so far.',
-          textAlign: TextAlign.center,
-          style: TendraText.caption,
+        IconButton(
+          tooltip: 'Timer settings',
+          onPressed: onSettings,
+          color: TendraColors.onDarkMuted,
+          icon: const Icon(Icons.tune_rounded),
         ),
-        const SizedBox(height: TendraSpace.s24),
-        const Text('WHEN THE PLANNED TIME IS UP', style: TendraText.overline),
-        const SizedBox(height: TendraSpace.s8),
-        Wrap(
-          spacing: TendraSpace.s8,
-          children: [
-            ChoiceChip(
-              label: const Text('Stop and ask me'),
-              selected: mode == TimerMode.stopAtPlanned,
-              onSelected: (_) => onMode(TimerMode.stopAtPlanned),
-            ),
-            ChoiceChip(
-              label: const Text('Keep going'),
-              selected: mode == TimerMode.keepGoing,
-              onSelected: (_) => onMode(TimerMode.keepGoing),
-            ),
-          ],
-        ),
-        const SizedBox(height: TendraSpace.s32),
-        if (error != null) FormErrorMessage(message: error),
-        if (timeUp)
-          _TimeUpPanel(
-            minutes: session.plannedMinutes,
-            isWorking: state.isWorking,
-            onFinish: onFinish,
-            onKeepGoing: onKeepGoing,
-          )
-        else if (notStarted) ...[
-          TendraPrimaryButton(
-            label: 'Start focus',
-            icon: Icons.play_arrow_rounded,
-            isLoading: state.isWorking,
-            onPressed: item.canStart ? onStart : null,
-          ),
-          if (!item.canStart) ...[
-            const SizedBox(height: TendraSpace.s8),
-            const Text(
-              'You can start this session on its day.',
-              textAlign: TextAlign.center,
-              style: TendraText.caption,
-            ),
-          ],
-        ] else if (running) ...[
-          TendraPrimaryButton(
-            label: session.isPaused ? 'Resume' : 'Pause',
-            icon: session.isPaused
-                ? Icons.play_arrow_rounded
-                : Icons.pause_rounded,
-            onPressed: state.isWorking
-                ? null
-                : (session.isPaused ? onResume : onPause),
-          ),
-          const SizedBox(height: TendraSpace.s12),
-          TendraSecondaryButton(
-            label: 'Finish',
-            onPressed: state.isWorking ? null : onFinish,
-          ),
-          const SizedBox(height: TendraSpace.s8),
-          Center(
-            child: TendraQuietButton(
-              label: 'End early',
-              onPressed: state.isWorking ? null : onEndEarly,
-            ),
-          ),
-        ] else
-          Text(
-            item.statusText,
-            textAlign: TextAlign.center,
-            style: TendraText.body,
-          ),
       ],
+    );
+  }
+}
+
+/// A quiet text button on forest.
+class _QuietLight extends StatelessWidget {
+  const _QuietLight({
+    required this.label,
+    required this.onPressed,
+    this.icon,
+    this.strong = false,
+  });
+
+  final String label;
+  final VoidCallback? onPressed;
+  final IconData? icon;
+  final bool strong;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = strong ? TendraColors.onDark : TendraColors.onDarkMuted;
+    return TextButton(
+      onPressed: onPressed,
+      style: TextButton.styleFrom(
+        foregroundColor: color,
+        minimumSize: const Size(TendraSize.minTouch, TendraSize.minTouch),
+        padding: const EdgeInsets.symmetric(horizontal: TendraSpace.s12),
+        textStyle: TendraText.button.copyWith(
+          fontWeight: strong ? FontWeight.w700 : FontWeight.w600,
+        ),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (icon != null) ...[Icon(icon, size: 18), const SizedBox(width: 6)],
+          Text(label),
+        ],
+      ),
+    );
+  }
+}
+
+/// The round play / pause button with its word under it. The word is
+/// part of the button, so tapping either works.
+class _RoundControl extends StatelessWidget {
+  const _RoundControl({
+    required this.icon,
+    required this.label,
+    required this.onPressed,
+    this.isLoading = false,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback? onPressed;
+  final bool isLoading;
+
+  @override
+  Widget build(BuildContext context) {
+    final enabled = onPressed != null && !isLoading;
+    return Center(
+      child: Semantics(
+        button: true,
+        enabled: enabled,
+        label: label,
+        excludeSemantics: true,
+        child: InkWell(
+          onTap: enabled ? onPressed : null,
+          customBorder: const CircleBorder(),
+          child: Padding(
+            padding: const EdgeInsets.all(TendraSpace.s8),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                AnimatedContainer(
+                  duration: const Duration(milliseconds: 200),
+                  width: 68,
+                  height: 68,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: enabled || isLoading
+                        ? TendraColors.onDark
+                        : TendraColors.onDarkTrack,
+                  ),
+                  child: isLoading
+                      ? const Padding(
+                          padding: EdgeInsets.all(23),
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2.4,
+                            color: TendraColors.forest,
+                          ),
+                        )
+                      : Icon(
+                          icon,
+                          size: 32,
+                          color: enabled
+                              ? TendraColors.forest
+                              : TendraColors.onDarkMuted,
+                        ),
+                ),
+                const SizedBox(height: TendraSpace.s8),
+                Text(
+                  label,
+                  style: TendraText.label.copyWith(
+                    color: TendraColors.onDarkMuted,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 }
@@ -376,7 +624,7 @@ class _TimeUpPanel extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(TendraSpace.s16),
         decoration: BoxDecoration(
-          color: TendraColors.mint,
+          color: TendraColors.onDark,
           borderRadius: BorderRadius.circular(TendraRadius.card),
         ),
         child: Column(

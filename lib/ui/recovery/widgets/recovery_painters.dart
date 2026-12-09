@@ -90,9 +90,7 @@ class WeekPathPainter extends CustomPainter {
       final landed = x2 != null;
       final endX = x2 ?? size.width - 22;
       final width = (endX - x1).abs();
-      final height = landed
-          ? math.min(span - 8, 18 + width * 0.42)
-          : span - 6;
+      final height = landed ? math.min(span - 8, 18 + width * 0.42) : span - 6;
       final path = Path()..moveTo(x1, baseline - 6);
       if (landed) {
         path.cubicTo(

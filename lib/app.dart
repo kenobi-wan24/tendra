@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:tendra/routing/router.dart';
 import 'package:tendra/ui/core/themes/tendra_theme.dart';
+import 'package:tendra/ui/shell/widgets/startup_overlay.dart';
 
 /// Root widget: applies the Tendra theme and the router.
 class TendraApp extends ConsumerWidget {
@@ -48,6 +49,9 @@ class TendraApp extends ConsumerWidget {
       debugShowCheckedModeBanner: false,
       theme: buildTendraTheme(),
       routerConfig: ref.watch(routerProvider),
+      // The startup animation plays once over the first screen.
+      builder: (context, child) =>
+          StartupOverlay(child: child ?? const SizedBox.shrink()),
     );
   }
 }

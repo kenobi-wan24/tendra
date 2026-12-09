@@ -16,13 +16,18 @@ class _OnboardingPage {
     required this.overline,
     required this.asset,
     required this.title,
+    required this.accent,
     required this.body,
   });
 
   /// Short spaced capitals above the title, as on Welcome.
   final String overline;
   final String asset;
+
+  /// The upright start of the title, then its last words in italic bark,
+  /// like "Grow at your *own pace.*" on Welcome.
   final String title;
+  final String accent;
   final String body;
 }
 
@@ -30,7 +35,8 @@ const _pages = [
   _OnboardingPage(
     overline: 'YOUR EXAMS',
     asset: 'assets/onboarding/exam_tree.svg',
-    title: 'Every exam grows its own tree',
+    title: 'Every exam grows its ',
+    accent: 'own tree',
     body:
         'Add an exam and its topics. Each topic becomes a branch. Finish a '
         'session, grow a leaf.',
@@ -38,7 +44,8 @@ const _pages = [
   _OnboardingPage(
     overline: 'YOUR TIME',
     asset: 'assets/onboarding/study_time.svg',
-    title: 'Plan around the time you have',
+    title: 'Plan around the ',
+    accent: 'time you have',
     body:
         'Tell Tendra when you can study each week. Your plan fits inside '
         'those times and never goes past your exam date.',
@@ -46,7 +53,8 @@ const _pages = [
   _OnboardingPage(
     overline: 'YOUR PLAN',
     asset: 'assets/onboarding/recovery.svg',
-    title: 'Missed a session? Your plan can grow around it',
+    title: 'Missed a session? Your plan can ',
+    accent: 'grow around it',
     body:
         'You review every change before it happens. Finished work always '
         'stays.',
@@ -294,8 +302,9 @@ class _Segment extends StatelessWidget {
   }
 }
 
-/// One page: the drawing on the page itself (no box: boxes are only for
-/// things the student taps), then a centred overline, title and paragraph.
+/// One page (polished 10 Dec 2026, owner request): the drawing in a mint
+/// window with one rounder corner, where the branch grows in from the left
+/// when the page opens; then a centred overline, title and paragraph.
 class _OnboardingPageView extends StatelessWidget {
   const _OnboardingPageView({required this.page, required this.offset});
 
@@ -313,9 +322,9 @@ class _OnboardingPageView extends StatelessWidget {
 
     return LayoutBuilder(
       builder: (context, box) {
-        // The drawing takes up to about half the page height, and less on
+        // The window takes up to about half the page height, and less on
         // short screens or with large system text.
-        final drawingHeight = (box.maxHeight * 0.48).clamp(140.0, 280.0);
+        final windowHeight = (box.maxHeight * 0.5).clamp(160.0, 300.0);
 
         // Scrolls when the text is too tall (large system text, small
         // phones); otherwise the content sits in the middle of the page.
@@ -328,15 +337,29 @@ class _OnboardingPageView extends StatelessWidget {
               children: [
                 // The drawing is decoration: the words say the same.
                 ExcludeSemantics(
-                  child: SizedBox(
-                    height: drawingHeight,
+                  child: Container(
+                    height: windowHeight,
+                    decoration: const BoxDecoration(
+                      color: TendraColors.mint,
+                      borderRadius: BorderRadius.only(
+                        topLeft: Radius.circular(TendraRadius.sheet),
+                        topRight: Radius.circular(TendraRadius.sheet),
+                        bottomLeft: Radius.circular(TendraRadius.chip),
+                        bottomRight: Radius.circular(TendraRadius.sheet * 2),
+                      ),
+                    ),
+                    clipBehavior: Clip.antiAlias,
+                    padding: const EdgeInsets.all(TendraSpace.s24),
                     // Depth: the drawing lags behind the page while
                     // swiping and shrinks slightly as it leaves.
                     child: Transform.translate(
-                      offset: Offset(offset * width * 0.35, 0),
+                      offset: Offset(offset * width * 0.25, 0),
                       child: Transform.scale(
                         scale: 1 - distance * 0.1,
-                        child: SvgPicture.asset(page.asset),
+                        child: _GrowingDrawing(
+                          asset: page.asset,
+                          active: distance < 0.5,
+                        ),
                       ),
                     ),
                   ),
@@ -357,11 +380,22 @@ class _OnboardingPageView extends StatelessWidget {
                         const SizedBox(height: TendraSpace.s12),
                         Semantics(
                           header: true,
-                          child: Text(
-                            page.title,
+                          child: Text.rich(
+                            TextSpan(
+                              text: page.title,
+                              children: [
+                                TextSpan(
+                                  text: page.accent,
+                                  style: const TextStyle(
+                                    fontStyle: FontStyle.italic,
+                                    color: TendraColors.bark,
+                                  ),
+                                ),
+                              ],
+                            ),
                             style: TendraText.section.copyWith(
-                              fontSize: 28,
-                              height: 34 / 28,
+                              fontSize: 30,
+                              height: 36 / 30,
                             ),
                             textAlign: TextAlign.center,
                           ),
@@ -369,7 +403,9 @@ class _OnboardingPageView extends StatelessWidget {
                         const SizedBox(height: TendraSpace.s12),
                         Text(
                           page.body,
-                          style: TendraText.body,
+                          style: TendraText.body.copyWith(
+                            color: TendraColors.muted,
+                          ),
                           textAlign: TextAlign.center,
                         ),
                       ],
@@ -383,4 +419,79 @@ class _OnboardingPageView extends StatelessWidget {
       },
     );
   }
+}
+
+/// The page's drawing, revealed from left to right the first time its page
+/// is shown, so the branch seems to grow and its leaves open in turn.
+/// With "reduce motion" on it is simply there.
+class _GrowingDrawing extends StatefulWidget {
+  const _GrowingDrawing({required this.asset, required this.active});
+
+  final String asset;
+
+  /// True while this page is (mostly) on screen.
+  final bool active;
+
+  @override
+  State<_GrowingDrawing> createState() => _GrowingDrawingState();
+}
+
+class _GrowingDrawingState extends State<_GrowingDrawing>
+    with SingleTickerProviderStateMixin {
+  late final _grow = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1100),
+  );
+  late final _curve = CurvedAnimation(
+    parent: _grow,
+    curve: Curves.easeInOutCubic,
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (TendraMotion.reduced(context)) _grow.value = 1;
+    _maybeStart();
+  }
+
+  @override
+  void didUpdateWidget(_GrowingDrawing old) {
+    super.didUpdateWidget(old);
+    _maybeStart();
+  }
+
+  void _maybeStart() {
+    if (widget.active && _grow.isDismissed) _grow.forward();
+  }
+
+  @override
+  void dispose() {
+    _curve.dispose();
+    _grow.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: _curve,
+      builder: (context, child) =>
+          ClipRect(clipper: _RevealClipper(_curve.value), child: child),
+      child: SvgPicture.asset(widget.asset),
+    );
+  }
+}
+
+/// Shows the left [fraction] of its child.
+class _RevealClipper extends CustomClipper<Rect> {
+  const _RevealClipper(this.fraction);
+
+  final double fraction;
+
+  @override
+  Rect getClip(Size size) =>
+      Rect.fromLTWH(0, 0, size.width * fraction, size.height);
+
+  @override
+  bool shouldReclip(_RevealClipper old) => old.fraction != fraction;
 }

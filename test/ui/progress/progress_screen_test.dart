@@ -47,19 +47,27 @@ void main() {
 
   final sessions = [
     // Monday: done, 30 min (one leaf).
-    session('s1', 'cells', DateTime(2026, 11, 30, 16), SessionStatus.completed,
-        focused: 30),
+    session(
+      's1',
+      'cells',
+      DateTime(2026, 11, 30, 16),
+      SessionStatus.completed,
+      focused: 30,
+    ),
     // Wednesday: partly done, 20 min (no leaf).
-    session('s2', 'genetics', DateTime(2026, 12, 2, 16), SessionStatus.partial,
-        focused: 20),
+    session(
+      's2',
+      'genetics',
+      DateTime(2026, 12, 2, 16),
+      SessionStatus.partial,
+      focused: 20,
+    ),
     // Thursday: missed, then a planned one whose time passed.
     session('s3', 'cells', DateTime(2026, 12, 3, 16), SessionStatus.missed),
     session('s4', 'genetics', DateTime(2026, 12, 3, 17), SessionStatus.planned),
     // Replaced by a newer plan, and one still to come: not history.
-    session('s5', 'cells', DateTime(2026, 12, 3, 18),
-        SessionStatus.superseded),
-    session('s6', 'genetics', DateTime(2026, 12, 4, 16),
-        SessionStatus.planned),
+    session('s5', 'cells', DateTime(2026, 12, 3, 18), SessionStatus.superseded),
+    session('s6', 'genetics', DateTime(2026, 12, 4, 16), SessionStatus.planned),
   ];
 
   Future<void> openProgress(
@@ -87,10 +95,7 @@ void main() {
     // 50 of 180 estimated minutes (missed and planned minutes never count).
     expect(find.text('27%'), findsOneWidget);
     expect(find.text('prepared'), findsOneWidget);
-    expect(
-      find.text('50 min of 3 h studied. Exam in 8 days.'),
-      findsOneWidget,
-    );
+    expect(find.text('50 min of 3 h studied. Exam in 8 days.'), findsOneWidget);
 
     // The topic list says the same as the tree, in words.
     await tester.ensureVisible(find.text('1 leaf. Marked complete.'));
@@ -98,12 +103,9 @@ void main() {
     expect(find.text('No leaves yet. 1 session planned.'), findsOneWidget);
     expect(find.text('33%'), findsWidgets); // Cells: 30 of 90
     expect(find.text('22%'), findsWidgets); // Genetics: 20 of 90
-
   });
 
-  testWidgets('"What do these mean?" explains Tendra\'s words', (
-    tester,
-  ) async {
+  testWidgets('"What do these mean?" explains Tendra\'s words', (tester) async {
     await openProgress(tester);
 
     await tapVisible(tester, find.text('What do these mean?'));
@@ -136,8 +138,10 @@ void main() {
     await tester.tap(find.text('Chemistry Quiz'));
     await tester.pumpAndSettle();
     expect(find.text('Chemistry Quiz'), findsOneWidget);
-    expect(find.text('No topics yet. Each topic you add grows one branch.'),
-        findsOneWidget);
+    expect(
+      find.text('No topics yet. Each topic you add grows one branch.'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('History: this week\'s minutes, newest first, upcoming and '
@@ -151,12 +155,7 @@ void main() {
     expect(find.text('2 sessions studied. 1 leaf grown.'), findsOneWidget);
 
     // Four past sessions; s5 (replaced) and s6 (upcoming) are not listed.
-    final words = [
-      'Confirm',
-      'Missed',
-      'Partly done, 20 min',
-      'Done, 30 min',
-    ];
+    final words = ['Confirm', 'Missed', 'Partly done, 20 min', 'Done, 30 min'];
     for (final word in words) {
       await tester.ensureVisible(find.text(word));
       expect(find.text(word), findsOneWidget);

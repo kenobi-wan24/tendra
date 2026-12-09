@@ -107,10 +107,8 @@ class RecoveryProposal {
   /// Changed at Accept because a time was no longer valid.
   static const reasonTimesChanged = 'timesChanged';
 
-  RecoveryPlan get plan => RecoveryPlan(
-    items: [for (final i in items) i.item],
-    unfit: unfit,
-  );
+  RecoveryPlan get plan =>
+      RecoveryPlan(items: [for (final i in items) i.item], unfit: unfit);
 
   bool get anyChanged => items.any((i) => i.changed);
 
@@ -180,8 +178,7 @@ abstract final class RecoveryHistory {
             var left = entry.item.unfinishedMinutes;
             for (final id in entry.item.sourceSessionIds) {
               if (left <= 0) break;
-              final room =
-                  (unfinishedBySession[id] ?? 0) - (moved[id] ?? 0);
+              final room = (unfinishedBySession[id] ?? 0) - (moved[id] ?? 0);
               if (room <= 0) continue;
               final take = room < left ? room : left;
               moved[id] = (moved[id] ?? 0) + take;

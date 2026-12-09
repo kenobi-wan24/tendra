@@ -84,10 +84,10 @@ void main() {
       sessions.sessions.every((s) => s.status == SessionStatus.planned),
       isTrue,
     );
-    // Back on Home, Today's focus shows what to study now.
-    expect(find.text('TODAY\'S FOCUS'), findsOneWidget);
-    expect(find.text('4 sessions today'), findsOneWidget);
-    expect(find.text('Planned, up next'), findsOneWidget);
+    // Back on Home, the up-next card shows what to study now, and the
+    // rest of today follows below it.
+    expect(find.text('Begin focus session'), findsOneWidget);
+    expect(find.text('LATER TODAY'), findsOneWidget);
   });
 
   testWidgets('a new plan replaces upcoming planned sessions but keeps '
@@ -114,8 +114,9 @@ void main() {
     ]);
     await pumpHome(tester);
 
-    // With a plan, Home's "New plan" link starts a new one.
-    await tapVisible(tester, find.text('New plan'));
+    // With a plan, Quick Create starts a new one.
+    await tapVisible(tester, find.byTooltip('Create'));
+    await tapVisible(tester, find.text('Generate study plan'));
     await tapVisible(tester, find.text('Create my plan'));
     expect(
       find.text(
