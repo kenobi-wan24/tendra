@@ -8,6 +8,7 @@ import 'package:tendra/data/repositories/topic_repository.dart';
 import 'package:tendra/domain/models/exam.dart';
 import 'package:tendra/domain/models/study_session.dart';
 import 'package:tendra/domain/scheduling/plan_generator.dart';
+import 'package:tendra/domain/scheduling/study_progress.dart';
 import 'package:tendra/utils/clock.dart';
 
 /// Plan scope meaning "every upcoming exam" (PD-001's default).
@@ -167,6 +168,9 @@ class GeneratePlanViewModel extends Notifier<GeneratePlanState> {
         .watchSessions()
         .first;
 
+    // Minutes already studied count against each estimate (M3).
+    final credited = StudyProgress.creditedByTopic(sessions);
+
     final topicNames = <String, String>{};
     final planExams = <PlanExam>[];
     final examsWithoutTopics = <Exam>[];
@@ -196,10 +200,12 @@ class GeneratePlanViewModel extends Notifier<GeneratePlanState> {
               PlanTopic(
                 topicId: topic.id,
                 name: topic.name,
-                // Credited study time arrives with the timer (Feature
-                // Group 7). Until then nothing has been studied, so the
-                // whole estimate remains (M3).
-                remainingMinutes: topic.estimatedMinutes,
+                // Only what is still to study is planned (M3): the
+                // estimate minus focused minutes already credited.
+                remainingMinutes: StudyProgress.remainingMinutes(
+                  topic.estimatedMinutes,
+                  credited[topic.id] ?? 0,
+                ),
               ),
           ],
         ),

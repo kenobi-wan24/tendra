@@ -1,17 +1,21 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import 'package:tendra/domain/models/study_session.dart';
 import 'package:tendra/routing/routes.dart';
 import 'package:tendra/ui/availability/widgets/availability_format.dart';
 import 'package:tendra/ui/core/themes/tendra_colors.dart';
 import 'package:tendra/ui/core/themes/tendra_theme.dart';
 import 'package:tendra/ui/core/themes/tendra_tokens.dart';
+import 'package:tendra/ui/core/ui/form_widgets.dart';
 import 'package:tendra/ui/core/ui/session_row.dart';
 import 'package:tendra/ui/core/ui/tendra_button.dart';
 import 'package:tendra/ui/core/ui/tendra_status_mark.dart';
 import 'package:tendra/ui/plan/view_models/schedule_view_model.dart';
-import 'package:tendra/utils/not_ready.dart';
+import 'package:tendra/ui/session/view_models/focus_session_view_model.dart';
+import 'package:tendra/utils/clock.dart';
 
 /// "4:00 PM" for a session start.
 String sessionTime(ScheduleItem item) => formatClock(
@@ -26,10 +30,10 @@ String sessionTimeRange(ScheduleItem item) {
       '${formatClock(start + item.session.plannedMinutes)}';
 }
 
-/// Begins a focus session. The timer is the next module (Feature Group 7);
-/// until it exists this says so instead of pretending.
+/// Opens the focus timer for a session: to start it, or to continue one
+/// that is already running (M8).
 void beginFocusSession(BuildContext context, ScheduleItem item) =>
-    showNotReadyYet(context, 'The focus timer');
+    context.push(Routes.focusSession(item.session.id));
 
 /// A schedule session as a [SessionRow]. Tapping it opens its details. The
 /// up-next session holds the screen's one primary button.
@@ -58,10 +62,12 @@ class ScheduleSessionRow extends StatelessWidget {
             : item.statusText,
         isUpNext: isUpNext,
         // A disabled button says why: future sessions start on their day.
-        startLabel: item.canStart
+        startLabel: item.canContinue
+            ? 'Continue session'
+            : item.canStart
             ? 'Begin focus session'
             : 'Starts ${DateFormat('EEEE').format(item.session.plannedStart)}',
-        onStart: isUpNext && item.canStart
+        onStart: isUpNext && (item.canStart || item.canContinue)
             ? () => beginFocusSession(context, item)
             : null,
       ),
@@ -122,21 +128,33 @@ Future<void> showSessionDetails(BuildContext context, ScheduleItem item) {
               ],
             ),
             const SizedBox(height: TendraSpace.s24),
-            if (item.canStart)
+            if (item.canStart || item.canContinue)
               TendraPrimaryButton(
-                label: 'Begin focus session',
+                label: item.canContinue
+                    ? 'Continue session'
+                    : 'Begin focus session',
                 icon: Icons.play_arrow_rounded,
                 onPressed: () {
                   Navigator.of(sheetContext).pop();
                   beginFocusSession(context, item);
                 },
               )
+            else if (item.needsInterruptionConfirm)
+              _InterruptionConfirm(
+                item: item,
+                onSaved: () => Navigator.of(sheetContext).pop(),
+              )
             else
               Text(
-                item.status == TendraStatus.planned
-                    ? 'You can begin this session on its day.'
-                    : 'Confirming what happened arrives with missed-session '
-                          'checks.',
+                switch (item.status) {
+                  TendraStatus.planned
+                      when item.session.status == SessionStatus.planned =>
+                    'You can begin this session on its day.',
+                  TendraStatus.needsConfirmation =>
+                    'Confirming what happened arrives with missed-session '
+                        'checks.',
+                  _ => 'This session is saved in your history.',
+                },
                 style: TendraText.caption,
               ),
           ],
@@ -144,6 +162,104 @@ Future<void> showSessionDetails(BuildContext context, ScheduleItem item) {
       ),
     ),
   );
+}
+
+/// The app closed during this session (interrupted, M8). The student says
+/// what happened and how many minutes they focused (O-1). The time
+/// already on the timer is the starting guess, never more than planned.
+class _InterruptionConfirm extends ConsumerStatefulWidget {
+  const _InterruptionConfirm({required this.item, required this.onSaved});
+
+  final ScheduleItem item;
+  final VoidCallback onSaved;
+
+  @override
+  ConsumerState<_InterruptionConfirm> createState() =>
+      _InterruptionConfirmState();
+}
+
+class _InterruptionConfirmState extends ConsumerState<_InterruptionConfirm> {
+  static const _step = 5;
+  static const _max = 600; // the limit in firestore.rules
+  late int _minutes;
+
+  @override
+  void initState() {
+    super.initState();
+    final session = widget.item.session;
+    final until = session.interruptedAt ?? ref.read(clockProvider)();
+    final timed = session.focusedSecondsAt(until) ~/ 60;
+    _minutes = timed.clamp(0, session.plannedMinutes);
+  }
+
+  void _change(int by) =>
+      setState(() => _minutes = (_minutes + by).clamp(0, _max));
+
+  Future<void> _save({required bool completed}) async {
+    final saved = await ref
+        .read(confirmInterruptionViewModelProvider.notifier)
+        .confirm(
+          widget.item.session.id,
+          completed: completed,
+          focusedMinutes: _minutes,
+        );
+    if (saved && mounted) widget.onSaved();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final state = ref.watch(confirmInterruptionViewModelProvider);
+    final error = state.errorMessage;
+    final busy = state.isWorking;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const Text(
+          'Tendra closed while this session was running. Say what '
+          'happened and how long you focused. The interruption stays in '
+          'your history.',
+          style: TendraText.body,
+        ),
+        const SizedBox(height: TendraSpace.s16),
+        const Text('FOCUSED MINUTES', style: TendraText.overline),
+        Row(
+          children: [
+            IconButton(
+              tooltip: 'Five minutes less',
+              onPressed: busy || _minutes == 0 ? null : () => _change(-_step),
+              icon: const Icon(Icons.remove),
+            ),
+            Expanded(
+              child: Text(
+                '$_minutes ${_minutes == 1 ? 'minute' : 'minutes'}',
+                textAlign: TextAlign.center,
+                style: TendraText.titleS,
+              ),
+            ),
+            IconButton(
+              tooltip: 'Five minutes more',
+              onPressed: busy || _minutes >= _max
+                  ? null
+                  : () => _change(_step),
+              icon: const Icon(Icons.add),
+            ),
+          ],
+        ),
+        const SizedBox(height: TendraSpace.s16),
+        if (error != null) FormErrorMessage(message: error),
+        TendraPrimaryButton(
+          label: 'I finished it',
+          isLoading: busy,
+          onPressed: () => _save(completed: true),
+        ),
+        const SizedBox(height: TendraSpace.s12),
+        TendraSecondaryButton(
+          label: 'I did part of it',
+          onPressed: busy ? null : () => _save(completed: false),
+        ),
+      ],
+    );
+  }
 }
 
 class _DetailLine extends StatelessWidget {

@@ -22,6 +22,13 @@ class ScheduleItem {
     required this.canStart,
   });
 
+  /// The session's timer was started and not finished: it can be reopened.
+  bool get canContinue => session.status == SessionStatus.inProgress;
+
+  /// The app closed mid-session: the student confirms what happened (O-1).
+  bool get needsInterruptionConfirm =>
+      session.status == SessionStatus.interrupted;
+
   final StudySession session;
   final String topicName;
   final String examTitle;
@@ -67,8 +74,12 @@ class ScheduleData {
     ];
   }
 
-  /// The next planned session that has not ended yet: Today's focus.
+  /// Today's focus: a session already running comes first, then the next
+  /// planned session that has not ended yet.
   ScheduleItem? get upNext {
+    for (final item in items) {
+      if (item.canContinue) return item;
+    }
     for (final item in items) {
       if (item.session.isUpcoming(now)) return item;
     }
@@ -206,8 +217,16 @@ class ScheduleSelectionNotifier extends Notifier<ScheduleSelection> {
   @override
   ScheduleSelection build() => const ScheduleSelection();
 
+  /// Opens [day] in the day view.
   void selectDay(DateTime day) =>
       state = ScheduleSelection(day: DateKey.dateOnly(day));
+
+  /// Moves to [day] (previous, next or this week) and keeps the current
+  /// view: the week view stays the week view.
+  void moveTo(DateTime day) => state = ScheduleSelection(
+    day: DateKey.dateOnly(day),
+    showWeek: state.showWeek,
+  );
 
   void showWeek(bool week) =>
       state = ScheduleSelection(day: state.day, showWeek: week);

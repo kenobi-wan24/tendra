@@ -5,6 +5,7 @@ import 'package:tendra/app.dart';
 import 'package:tendra/data/repositories/auth_repository.dart';
 import 'package:tendra/data/repositories/availability_repository.dart';
 import 'package:tendra/data/repositories/exam_repository.dart';
+import 'package:tendra/data/repositories/preferences_repository.dart';
 import 'package:tendra/data/repositories/session_repository.dart';
 import 'package:tendra/data/repositories/topic_repository.dart';
 import 'package:tendra/utils/clock.dart';
@@ -25,6 +26,8 @@ Future<void> pumpTendraApp(
   FakeTopicRepository? topics,
   FakeAvailabilityRepository? availability,
   FakeSessionRepository? sessions,
+  FakePreferencesRepository? preferences,
+  DateTime Function()? clock,
   bool googleSignIn = false,
 }) async {
   // A phone-sized screen, close to the Figma frames (402 x 874).
@@ -35,7 +38,8 @@ Future<void> pumpTendraApp(
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
-        clockProvider.overrideWithValue(() => testNow),
+        // Pass [clock] to move time forward in a test (the focus timer).
+        clockProvider.overrideWithValue(clock ?? () => testNow),
         googleSignInEnabledProvider.overrideWithValue(googleSignIn),
         authRepositoryProvider.overrideWithValue(auth),
         examRepositoryProvider.overrideWithValue(exams ?? FakeExamRepository()),
@@ -47,6 +51,9 @@ Future<void> pumpTendraApp(
         ),
         sessionRepositoryProvider.overrideWithValue(
           sessions ?? FakeSessionRepository(),
+        ),
+        preferencesRepositoryProvider.overrideWithValue(
+          preferences ?? FakePreferencesRepository(),
         ),
       ],
       child: const TendraApp(),

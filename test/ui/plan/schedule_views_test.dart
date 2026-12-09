@@ -64,12 +64,14 @@ void main() {
     // "Your next step" is gone once a plan exists.
     expect(find.text('YOUR NEXT STEP'), findsNothing);
 
-    // The timer is the next module; the button says so honestly.
-    await tapVisible(tester, find.text('Begin focus session'));
-    expect(
-      find.text('The focus timer is coming in a later build step.'),
-      findsOneWidget,
-    );
+    // The button opens the focus timer. The timer ticks every second, so
+    // pump() instead of pumpAndSettle() (focus_session_test.dart covers it).
+    await tester.ensureVisible(find.text('Begin focus session'));
+    await tester.tap(find.text('Begin focus session'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text('FOCUS SESSION'), findsOneWidget);
+    expect(find.text('Start focus'), findsOneWidget);
   });
 
   testWidgets('with nothing today, Home shows the next day\'s session', (

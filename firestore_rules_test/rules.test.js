@@ -448,3 +448,159 @@ describe('Study sessions and plans', () => {
     await assertFails(deleteDoc(doc(db(MAYA), 'users/maya/plans/p1')));
   });
 });
+
+// ---------- Focus timer transitions (M8, M20) and preferences (M21) ----------
+
+describe('Focus timer', () => {
+  const now = () => Timestamp.fromDate(new Date('2026-12-08T08:05:00Z'));
+
+  test('a planned session can be started', async () => {
+    await seedSession({ status: 'planned' });
+    await assertSucceeds(
+      updateDoc(doc(db(MAYA), sessionPath), {
+        status: 'in_progress',
+        startedAt: now(),
+        pausedSeconds: 0,
+        updatedAt: serverTimestamp(),
+      }),
+    );
+  });
+
+  test('a running session can be paused and resumed', async () => {
+    await seedSession({ status: 'in_progress', startedAt: new Date(), pausedSeconds: 0 });
+    await assertSucceeds(
+      updateDoc(doc(db(MAYA), sessionPath), { pausedAt: now(), updatedAt: serverTimestamp() }),
+    );
+    await assertSucceeds(
+      updateDoc(doc(db(MAYA), sessionPath), {
+        pausedAt: deleteField(),
+        pausedSeconds: 90,
+        updatedAt: serverTimestamp(),
+      }),
+    );
+  });
+
+  test('a running session can be finished or ended early with focused minutes', async () => {
+    await seedSession({ status: 'in_progress', startedAt: new Date(), pausedSeconds: 0 });
+    await assertSucceeds(
+      updateDoc(doc(db(MAYA), sessionPath), {
+        status: 'partial',
+        focusedMinutes: 12,
+        endedAt: now(),
+        updatedAt: serverTimestamp(),
+      }),
+    );
+  });
+
+  test('an interrupted session keeps its interruption when confirmed (O-1)', async () => {
+    await seedSession({ status: 'in_progress', startedAt: new Date(), pausedSeconds: 0 });
+    await assertSucceeds(
+      updateDoc(doc(db(MAYA), sessionPath), {
+        status: 'interrupted',
+        interruptedAt: now(),
+        updatedAt: serverTimestamp(),
+      }),
+    );
+    await assertSucceeds(
+      updateDoc(doc(db(MAYA), sessionPath), {
+        status: 'completed',
+        focusedMinutes: 30,
+        endedAt: now(),
+        updatedAt: serverTimestamp(),
+      }),
+    );
+    // Removing the interruption record is not allowed.
+    await seedSession({ status: 'interrupted', interruptedAt: new Date() });
+    await assertFails(
+      updateDoc(doc(db(MAYA), sessionPath), {
+        status: 'completed',
+        focusedMinutes: 30,
+        endedAt: now(),
+        interruptedAt: deleteField(),
+        updatedAt: serverTimestamp(),
+      }),
+    );
+  });
+
+  test('a completed session can never change again (PD-005)', async () => {
+    await seedSession({ status: 'completed', focusedMinutes: 30, endedAt: new Date() });
+    await assertFails(
+      updateDoc(doc(db(MAYA), sessionPath), { focusedMinutes: 90, updatedAt: serverTimestamp() }),
+    );
+    await assertFails(
+      updateDoc(doc(db(MAYA), sessionPath), {
+        status: 'in_progress',
+        startedAt: now(),
+        pausedSeconds: 0,
+        updatedAt: serverTimestamp(),
+      }),
+    );
+  });
+
+  test('a session cannot skip from planned straight to completed', async () => {
+    await seedSession({ status: 'planned' });
+    await assertFails(
+      updateDoc(doc(db(MAYA), sessionPath), {
+        status: 'completed',
+        focusedMinutes: 30,
+        endedAt: now(),
+        updatedAt: serverTimestamp(),
+      }),
+    );
+  });
+
+  test('focused minutes must be a sensible whole number', async () => {
+    await seedSession({ status: 'in_progress', startedAt: new Date(), pausedSeconds: 0 });
+    await assertFails(
+      updateDoc(doc(db(MAYA), sessionPath), {
+        status: 'completed',
+        focusedMinutes: -5,
+        endedAt: now(),
+        updatedAt: serverTimestamp(),
+      }),
+    );
+  });
+
+  test('another student cannot start Maya\'s session', async () => {
+    await seedSession({ status: 'planned' });
+    await assertFails(
+      updateDoc(doc(db(OTHER), sessionPath), {
+        status: 'in_progress',
+        startedAt: now(),
+        pausedSeconds: 0,
+        updatedAt: serverTimestamp(),
+      }),
+    );
+  });
+});
+
+describe('Preferences', () => {
+  const prefsPath = 'users/maya/settings/preferences';
+
+  test('Maya can choose her timer mode', async () => {
+    await assertSucceeds(
+      setDoc(doc(db(MAYA), prefsPath), { timerMode: 'continue', updatedAt: serverTimestamp() }),
+    );
+    await assertSucceeds(getDoc(doc(db(MAYA), prefsPath)));
+  });
+
+  test('only known timer modes and fields are accepted', async () => {
+    await assertFails(
+      setDoc(doc(db(MAYA), prefsPath), { timerMode: 'forever', updatedAt: serverTimestamp() }),
+    );
+    await assertFails(
+      setDoc(doc(db(MAYA), prefsPath), {
+        timerMode: 'stop',
+        theme: 'dark',
+        updatedAt: serverTimestamp(),
+      }),
+    );
+  });
+
+  test('another student cannot read or change it', async () => {
+    await assertFails(getDoc(doc(db(OTHER), prefsPath)));
+    await assertFails(
+      setDoc(doc(db(OTHER), prefsPath), { timerMode: 'stop', updatedAt: serverTimestamp() }),
+    );
+  });
+});

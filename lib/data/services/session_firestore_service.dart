@@ -74,4 +74,71 @@ class SessionFirestoreService {
     }
     return (id: plan.id, write: batch.commit());
   }
+
+  // ---- Focus timer (M8, M20 transitions) ----
+
+  DocumentReference<Map<String, dynamic>> _session(String uid, String id) =>
+      _paths.sessions(uid).doc(id);
+
+  /// planned -> in_progress.
+  Future<void> start(String uid, String id, DateTime at) =>
+      _session(uid, id).update({
+        'status': SessionStatus.inProgress.stored,
+        'startedAt': Timestamp.fromDate(at),
+        'pausedSeconds': 0,
+        'updatedAt': FieldValue.serverTimestamp(),
+      });
+
+  /// Pauses a running session.
+  Future<void> pause(String uid, String id, DateTime at) =>
+      _session(uid, id).update({
+        'pausedAt': Timestamp.fromDate(at),
+        'updatedAt': FieldValue.serverTimestamp(),
+      });
+
+  /// Resumes: the pause is added to [pausedSeconds].
+  Future<void> resume(String uid, String id, int pausedSeconds) =>
+      _session(uid, id).update({
+        'pausedAt': FieldValue.delete(),
+        'pausedSeconds': pausedSeconds,
+        'updatedAt': FieldValue.serverTimestamp(),
+      });
+
+  /// in_progress -> completed (Finish) or partial (End early).
+  Future<void> end(
+    String uid,
+    String id, {
+    required SessionStatus status,
+    required int focusedMinutes,
+    required DateTime at,
+  }) => _session(uid, id).update({
+    'status': status.stored,
+    'focusedMinutes': focusedMinutes,
+    'endedAt': Timestamp.fromDate(at),
+    'pausedAt': FieldValue.delete(),
+    'updatedAt': FieldValue.serverTimestamp(),
+  });
+
+  /// in_progress -> interrupted: the app closed while the timer ran.
+  Future<void> markInterrupted(String uid, String id, DateTime at) =>
+      _session(uid, id).update({
+        'status': SessionStatus.interrupted.stored,
+        'interruptedAt': Timestamp.fromDate(at),
+        'updatedAt': FieldValue.serverTimestamp(),
+      });
+
+  /// interrupted -> completed or partial, as the student confirms. The
+  /// interruption time stays in the history (O-1).
+  Future<void> confirmInterrupted(
+    String uid,
+    String id, {
+    required SessionStatus status,
+    required int focusedMinutes,
+    required DateTime at,
+  }) => _session(uid, id).update({
+    'status': status.stored,
+    'focusedMinutes': focusedMinutes,
+    'endedAt': Timestamp.fromDate(at),
+    'updatedAt': FieldValue.serverTimestamp(),
+  });
 }

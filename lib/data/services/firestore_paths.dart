@@ -47,4 +47,8 @@ class FirestorePaths {
   /// the plan that replaced them (M17, G4).
   CollectionReference<Map<String, dynamic>> plans(String uid) =>
       user(uid).collection('plans');
+
+  /// The student's preferences, e.g. the timer mode (M21).
+  DocumentReference<Map<String, dynamic>> preferences(String uid) =>
+      user(uid).collection('settings').doc('preferences');
 }

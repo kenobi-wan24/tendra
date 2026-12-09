@@ -194,9 +194,9 @@ When the owner confirms or changes an item, update this table (Status: Approved)
 | — | Foundation, auth and onboarding, first-time Home | 1 | Done |
 | — | Exams (create, list) and Study Topic CRUD | 2–3 | Done (basic) |
 | — | Study times (availability, M15) and plan generation (engine, review, save) | 4–5 | Done (`feature/08-availability-plan`) |
-| 1 | Schedule views: Today's focus on Home, Plan tab day and week, session details; exams move to "Your exams" | 6 | In progress (`feature/09-schedule-views`) |
-| 2 | Focus session: timer, pause/resume, end early, finish, interrupted, mark topic complete, leaves; credited minutes reduce re-planning | 7–8 | Next |
-| 3 | Missed sessions: "needs confirmation", then missed / partly done / done | 9 | |
+| 1 | Schedule views: Today's focus on Home, Plan tab day and week, session details; exams move to "Your exams" | 6 | Done (`feature/09-schedule-views`) |
+| 2 | Focus session: timer, pause/resume, end early, finish, interrupted, mark topic complete, leaves; credited minutes reduce re-planning | 7–8 | Built (`feature/10-focus-session`); full test run and rules deploy to confirm |
+| 3 | Missed sessions: "needs confirmation", then missed / partly done / done | 9 | Next (`feature/11-missed-sessions`) |
 | 4 | Recovery: proposal, accept / choose another slot / reject | 10–11 | |
 | 5 | Progress and history | 12 | |
 | 6+ | Exam edit/archive/restore/delete and exam time; settings (M21); notifications (M5); offline and sync states; QA; APK and demo | — | |
@@ -240,6 +240,13 @@ Working decisions for the schedule views (8 Dec 2026): the Plan tab is the sched
 - 8 Dec 2026 (`feature/07-home`): Welcome restored to the owner's earlier design (wordmark, sprout emblem, two-tone tagline; this replaces the large Pip niche on Welcome), new sign-in and onboarding look, motion tokens. Google Sign-In switched on: Google provider enabled, debug SHA-1 registered, `google-services.json` refreshed. First-time Home (HOME-02): next step panel, exam tree (`ExamTree`: brown branches per topic, green leaves, yellow for today's), empty week. D1 changed: Quick Create sits in the centre of the nav.
 - 8 Dec 2026 (`feature/08-availability-plan`): Study times (M15; screen proposed for O-7) and plan generation (pure-Dart engine in `lib/domain/scheduling/plan_generator.dart`, review before save, one batched write, superseded instead of deleted, M17). New Firestore paths `availability/weekly` (+ `exceptions/`), `sessions`, `plans` with security rules and emulator tests (passing). Settled here: at most 4 study times a day, 15 minutes minimum, date changes within a year; 30-minute sessions, a remainder under 15 minutes joins the previous session, topics take turns, at most 2 sessions of one topic a day, earliest exam first, today's remaining study time is used.
   - The security rules for the new paths must be deployed (with the owner's OK) before saving works on a phone.
-  - Credited study time is 0 until the focus timer exists, so re-planning uses each topic's full estimate.
-- 8 Dec 2026 (`feature/09-schedule-views`): roadmap reordered around the daily loop (§8).
-- **Next task:** finish module 1 (schedule views), then module 2 (focus session).
+  - Re-planning used each topic's full estimate until the focus timer existed; since module 2 it plans estimate minus credited minutes.
+- 8 Dec 2026 (`feature/09-schedule-views`): roadmap reordered around the daily loop (§8). Module 1 built: Today's focus on Home, the Plan tab as the schedule (day and week views, session details), exams behind "Your exams". Week navigation keeps the week view.
+- 8–9 Dec 2026 (`feature/10-focus-session`): module 2 built (M8). Owner decisions:
+  - Timer behaviour is a student setting (`users/{uid}/settings/preferences`, field `timerMode`: `stop` | `continue`, default `stop`). "Stop and ask" pauses at the planned time and offers Finish or Keep going; "Keep going" counts past it. A session is completed only by Finish.
+  - Leaf remainder rule (D4 closed): leaves = an exam's credited minutes ÷ 30, rounded down; leftovers carry over. Credited minutes = focused minutes of completed and partly done sessions only.
+  - "Mark topic complete?" is offered once a topic's credited minutes reach its estimate; never automatic (PD-002).
+  - Interrupted: a session still `in_progress` that was not opened in this app run is marked `interrupted` at app start; the student confirms "I finished it" or "I did part of it" with their focused minutes (5-minute steps, at most 600).
+  - Session fields added: `startedAt, pausedAt, pausedSeconds, focusedMinutes, endedAt, interruptedAt`. Security rules allow only the timer transitions; completed sessions never change.
+  - To confirm: full `flutter test` run, `npm test` for the rules, and deploying `firestore.rules` (owner's OK).
+- **Next task:** module 3 (missed sessions), after the owner approves its plan.

@@ -22,6 +22,7 @@ import 'package:tendra/ui/plan/widgets/generate_plan_screen.dart';
 import 'package:tendra/ui/plan/widgets/plan_screen.dart';
 import 'package:tendra/ui/profile/widgets/profile_screen.dart';
 import 'package:tendra/ui/progress/widgets/progress_screen.dart';
+import 'package:tendra/ui/session/widgets/focus_session_screen.dart';
 import 'package:tendra/ui/shell/widgets/app_shell.dart';
 import 'package:tendra/ui/topics/widgets/topic_form_screen.dart';
 import 'package:tendra/ui/topics/widgets/topics_screen.dart';
@@ -140,6 +141,12 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: Routes.generatePlan,
         parentNavigatorKey: _rootNavigatorKey,
         builder: (context, state) => const GeneratePlanScreen(),
+      ),
+      GoRoute(
+        path: '/session/:sessionId',
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) =>
+            FocusSessionScreen(sessionId: state.pathParameters['sessionId']!),
       ),
       GoRoute(
         path: Routes.exams,

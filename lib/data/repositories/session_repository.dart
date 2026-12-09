@@ -19,6 +19,30 @@ abstract class SessionRepository {
     required List<PlannedSession> sessions,
     required List<String> replacedSessionIds,
   });
+
+  // ---- Focus timer (M8). Each throws [DataException] on failure. ----
+
+  Future<WriteOutcome> startSession(String id, DateTime at);
+  Future<WriteOutcome> pauseSession(String id, DateTime at);
+  Future<WriteOutcome> resumeSession(String id, int pausedSeconds);
+
+  /// [status] is completed (Finish) or partial (End early).
+  Future<WriteOutcome> endSession(
+    String id, {
+    required SessionStatus status,
+    required int focusedMinutes,
+    required DateTime at,
+  });
+
+  Future<WriteOutcome> markInterrupted(String id, DateTime at);
+
+  /// [status] is completed or partial, as the student confirms.
+  Future<WriteOutcome> confirmInterrupted(
+    String id, {
+    required SessionStatus status,
+    required int focusedMinutes,
+    required DateTime at,
+  });
 }
 
 class FirestoreSessionRepository implements SessionRepository {
@@ -65,6 +89,62 @@ class FirestoreSessionRepository implements SessionRepository {
       failureMessage: 'Could not save your study plan.',
     );
   }
+  Future<WriteOutcome> _write(String id, Future<void> write) =>
+      awaitFirestoreWrite(
+        id,
+        write,
+        failureMessage: 'Could not save this session.',
+      );
+
+  @override
+  Future<WriteOutcome> startSession(String id, DateTime at) =>
+      _write(id, _service.start(_uid, id, at));
+
+  @override
+  Future<WriteOutcome> pauseSession(String id, DateTime at) =>
+      _write(id, _service.pause(_uid, id, at));
+
+  @override
+  Future<WriteOutcome> resumeSession(String id, int pausedSeconds) =>
+      _write(id, _service.resume(_uid, id, pausedSeconds));
+
+  @override
+  Future<WriteOutcome> endSession(
+    String id, {
+    required SessionStatus status,
+    required int focusedMinutes,
+    required DateTime at,
+  }) => _write(
+    id,
+    _service.end(
+      _uid,
+      id,
+      status: status,
+      focusedMinutes: focusedMinutes,
+      at: at,
+    ),
+  );
+
+  @override
+  Future<WriteOutcome> markInterrupted(String id, DateTime at) =>
+      _write(id, _service.markInterrupted(_uid, id, at));
+
+  @override
+  Future<WriteOutcome> confirmInterrupted(
+    String id, {
+    required SessionStatus status,
+    required int focusedMinutes,
+    required DateTime at,
+  }) => _write(
+    id,
+    _service.confirmInterrupted(
+      _uid,
+      id,
+      status: status,
+      focusedMinutes: focusedMinutes,
+      at: at,
+    ),
+  );
 }
 
 final sessionRepositoryProvider = Provider<SessionRepository>((ref) {

@@ -65,6 +65,19 @@ class TopicFirestoreService {
     });
   }
 
+  /// Marks a topic complete, or not, as the student chooses (PD-002).
+  Future<void> setCompletion(
+    String uid,
+    String examId,
+    String topicId,
+    bool complete,
+  ) {
+    return _paths.topics(uid, examId).doc(topicId).update({
+      'completionConfirmed': complete,
+      'updatedAt': FieldValue.serverTimestamp(),
+    });
+  }
+
   /// DELETE: removes the topic document.
   Future<void> deleteTopic(String uid, String examId, String topicId) {
     return _paths.topics(uid, examId).doc(topicId).delete();

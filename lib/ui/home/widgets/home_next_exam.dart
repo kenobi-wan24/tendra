@@ -95,9 +95,8 @@ class HomeNextExam extends StatelessWidget {
                     topics: [
                       for (final topic in topics)
                         PrepTopic(
-                          // Sessions arrive in Feature Group 7. Until then
-                          // no topic has studied minutes.
-                          studiedMinutes: 0,
+                          studiedMinutes:
+                              state.studiedByTopic[topic.id] ?? 0,
                           estimatedMinutes: topic.estimatedMinutes,
                         ),
                     ],

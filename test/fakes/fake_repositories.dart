@@ -4,6 +4,7 @@ import 'package:tendra/data/repositories/auth_repository.dart';
 import 'package:tendra/data/repositories/availability_repository.dart';
 import 'package:tendra/data/repositories/exam_repository.dart';
 import 'package:tendra/data/repositories/firestore_write.dart';
+import 'package:tendra/data/repositories/preferences_repository.dart';
 import 'package:tendra/data/repositories/session_repository.dart';
 import 'package:tendra/data/repositories/topic_repository.dart';
 import 'package:tendra/domain/models/app_user.dart';
@@ -216,6 +217,29 @@ class FakeTopicRepository implements TopicRepository {
     _changes.add(null);
     return WriteOutcome(id: topicId, queuedOffline: offline);
   }
+
+  @override
+  Future<WriteOutcome> setCompletion(
+    String examId,
+    String topicId, {
+    required bool complete,
+  }) async {
+    _throwIfFailing();
+    final index = topics.indexWhere((t) => t.id == topicId);
+    if (index < 0) throw const DataException('Could not update this topic.');
+    final old = topics[index];
+    topics[index] = Topic(
+      id: old.id,
+      examId: old.examId,
+      name: old.name,
+      note: old.note,
+      confidence: old.confidence,
+      estimatedMinutes: old.estimatedMinutes,
+      completionConfirmed: complete,
+    );
+    _changes.add(null);
+    return WriteOutcome(id: topicId, queuedOffline: offline);
+  }
 }
 
 class FakeAvailabilityRepository implements AvailabilityRepository {
@@ -287,10 +311,19 @@ class FakeSessionRepository implements SessionRepository {
   /// When set, the next save throws it (to test error handling).
   DataException? nextError;
 
+  /// Starts listening for changes before the first value, like a Firestore
+  /// snapshot stream, so a write made right after the first value (the
+  /// app-start interruption check) is never lost.
   @override
   Stream<List<StudySession>> watchSessions() async* {
-    yield _sorted();
-    yield* _changes.stream.map((_) => _sorted());
+    final changes = StreamController<void>();
+    final subscription = _changes.stream.listen(changes.add);
+    try {
+      yield _sorted();
+      yield* changes.stream.map((_) => _sorted());
+    } finally {
+      unawaited(subscription.cancel());
+    }
   }
 
   List<StudySession> _sorted() =>
@@ -337,5 +370,130 @@ class FakeSessionRepository implements SessionRepository {
     }
     _changes.add(null);
     return WriteOutcome(id: planId);
+  }
+
+  StudySession _byId(String id) => sessions.firstWhere((s) => s.id == id);
+
+  void _replace(
+    String id, {
+    SessionStatus? status,
+    DateTime? startedAt,
+    DateTime? Function()? pausedAt,
+    int? pausedSeconds,
+    int? focusedMinutes,
+    DateTime? endedAt,
+    DateTime? interruptedAt,
+  }) {
+    final index = sessions.indexWhere((s) => s.id == id);
+    final o = sessions[index];
+    sessions[index] = StudySession(
+      id: o.id,
+      examId: o.examId,
+      topicId: o.topicId,
+      plannedStart: o.plannedStart,
+      plannedMinutes: o.plannedMinutes,
+      status: status ?? o.status,
+      planId: o.planId,
+      supersededByPlanId: o.supersededByPlanId,
+      startedAt: startedAt ?? o.startedAt,
+      pausedAt: pausedAt == null ? o.pausedAt : pausedAt(),
+      pausedSeconds: pausedSeconds ?? o.pausedSeconds,
+      focusedMinutes: focusedMinutes ?? o.focusedMinutes,
+      endedAt: endedAt ?? o.endedAt,
+      interruptedAt: interruptedAt ?? o.interruptedAt,
+    );
+    _changes.add(null);
+  }
+
+  void _failIfSet() {
+    final error = nextError;
+    nextError = null;
+    if (error != null) throw error;
+  }
+
+  @override
+  Future<WriteOutcome> startSession(String id, DateTime at) async {
+    _failIfSet();
+    _replace(
+      id,
+      status: SessionStatus.inProgress,
+      startedAt: at,
+      pausedSeconds: 0,
+    );
+    return WriteOutcome(id: id);
+  }
+
+  @override
+  Future<WriteOutcome> pauseSession(String id, DateTime at) async {
+    _failIfSet();
+    _replace(id, pausedAt: () => at);
+    return WriteOutcome(id: id);
+  }
+
+  @override
+  Future<WriteOutcome> resumeSession(String id, int pausedSeconds) async {
+    _failIfSet();
+    _replace(id, pausedAt: () => null, pausedSeconds: pausedSeconds);
+    return WriteOutcome(id: id);
+  }
+
+  @override
+  Future<WriteOutcome> endSession(
+    String id, {
+    required SessionStatus status,
+    required int focusedMinutes,
+    required DateTime at,
+  }) async {
+    _failIfSet();
+    _replace(
+      id,
+      status: status,
+      focusedMinutes: focusedMinutes,
+      endedAt: at,
+      pausedAt: () => null,
+    );
+    return WriteOutcome(id: id);
+  }
+
+  @override
+  Future<WriteOutcome> markInterrupted(String id, DateTime at) async {
+    _failIfSet();
+    _replace(id, status: SessionStatus.interrupted, interruptedAt: at);
+    return WriteOutcome(id: id);
+  }
+
+  @override
+  Future<WriteOutcome> confirmInterrupted(
+    String id, {
+    required SessionStatus status,
+    required int focusedMinutes,
+    required DateTime at,
+  }) async {
+    _failIfSet();
+    _replace(id, status: status, focusedMinutes: focusedMinutes, endedAt: at);
+    return WriteOutcome(id: id);
+  }
+
+  /// For checks in tests.
+  StudySession byId(String id) => _byId(id);
+}
+
+class FakePreferencesRepository implements PreferencesRepository {
+  FakePreferencesRepository([this.mode = TimerMode.stopAtPlanned]);
+
+  TimerMode mode;
+  final _changes = StreamController<void>.broadcast();
+
+  @override
+  Stream<TimerMode> watchTimerMode() async* {
+    yield mode;
+    yield* _changes.stream.map((_) => mode);
+  }
+
+  @override
+  Future<WriteOutcome> setTimerMode(TimerMode mode) async {
+    this.mode = mode;
+    _changes.add(null);
+    return const WriteOutcome(id: 'preferences');
   }
 }

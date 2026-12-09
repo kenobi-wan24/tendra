@@ -24,6 +24,14 @@ abstract class TopicRepository {
 
   /// DELETE. Throws [DataException] on failure.
   Future<WriteOutcome> deleteTopic(String examId, String topicId);
+
+  /// Marks the topic complete (or not). Only the student does this, never
+  /// the app (PD-002). Throws [DataException] on failure.
+  Future<WriteOutcome> setCompletion(
+    String examId,
+    String topicId, {
+    required bool complete,
+  });
 }
 
 class FirestoreTopicRepository implements TopicRepository {
@@ -63,6 +71,19 @@ class FirestoreTopicRepository implements TopicRepository {
     return awaitFirestoreWrite(
       topicId,
       _service.updateTopic(_uid, examId, topicId, input),
+      failureMessage: 'Could not update this topic.',
+    );
+  }
+
+  @override
+  Future<WriteOutcome> setCompletion(
+    String examId,
+    String topicId, {
+    required bool complete,
+  }) {
+    return awaitFirestoreWrite(
+      topicId,
+      _service.setCompletion(_uid, examId, topicId, complete),
       failureMessage: 'Could not update this topic.',
     );
   }

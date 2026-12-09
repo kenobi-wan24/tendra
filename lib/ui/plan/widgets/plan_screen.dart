@@ -95,14 +95,14 @@ class PlanScreen extends ConsumerWidget {
               const SizedBox(height: TendraSpace.s16),
               _WeekNavigator(
                 week: week,
-                onPrevious: () => selectionNotifier.selectDay(
+                onPrevious: () => selectionNotifier.moveTo(
                   day.subtract(const Duration(days: 7)),
                 ),
                 onNext: () =>
-                    selectionNotifier.selectDay(day.add(const Duration(days: 7))),
+                    selectionNotifier.moveTo(day.add(const Duration(days: 7))),
                 onToday: day == schedule.today
                     ? null
-                    : () => selectionNotifier.selectDay(schedule.today),
+                    : () => selectionNotifier.moveTo(schedule.today),
               ),
               const SizedBox(height: TendraSpace.s8),
               if (selection.showWeek)

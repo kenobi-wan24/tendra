@@ -8,6 +8,7 @@ import 'package:tendra/domain/models/availability.dart';
 import 'package:tendra/domain/models/date_key.dart';
 import 'package:tendra/domain/models/study_session.dart';
 import 'package:tendra/domain/models/topic.dart';
+import 'package:tendra/domain/scheduling/study_progress.dart';
 import 'package:tendra/ui/exams/view_models/exams_view_model.dart';
 import 'package:tendra/ui/topics/view_models/topics_view_model.dart';
 import 'package:tendra/utils/clock.dart';
@@ -34,9 +35,9 @@ enum HomeNextStep {
 /// UI state is immutable: the ViewModel creates a new [HomeUiState] whenever
 /// something changes, and the View rebuilds.
 ///
-/// Every number here comes from real data. Study sessions do not exist yet
-/// (Feature Group 7), so studied minutes and leaves are 0 until they do.
-/// They are never estimated or invented.
+/// Every number here comes from real data: studied minutes and leaves come
+/// only from focused minutes of finished or partly done sessions. They are
+/// never estimated or invented.
 class HomeUiState {
   const HomeUiState({
     required this.greeting,
@@ -51,11 +52,13 @@ class HomeUiState {
     this.upcomingSessions = const [],
     this.examTitles = const {},
     this.studiedMinutes = 0,
+    this.studiedByTopic = const {},
     this.leaves = 0,
     this.leavesToday = 0,
   });
 
-  /// Planned sessions that have not ended yet, earliest first.
+  /// Sessions still to do, earliest first: planned ones that have not
+  /// ended yet, and any session running now.
   final List<StudySession> upcomingSessions;
 
   /// Exam id → title, for naming a session's exam.
@@ -99,11 +102,14 @@ class HomeUiState {
   final bool isLoadingExams;
   final bool isLoadingTopics;
 
-  /// Confirmed focused minutes for the next exam. 0 until sessions exist.
+  /// Credited focused minutes for the next exam (M3).
   final int studiedMinutes;
 
+  /// Credited focused minutes for each topic id.
+  final Map<String, int> studiedByTopic;
+
   /// Leaves earned for the next exam (one per 30 confirmed focused
-  /// minutes), and how many of them today. 0 until sessions exist.
+  /// minutes, leftovers carry over), and how many of them grew today.
   final int leaves;
   final int leavesToday;
 
@@ -167,6 +173,9 @@ class HomeViewModel extends Notifier<HomeUiState> {
     final topics = nextExam == null
         ? null
         : ref.watch(topicsViewModelProvider(nextExam.exam.id));
+    final leaves = nextExam == null
+        ? (total: 0, today: 0)
+        : StudyProgress.leavesForExam(sessions, nextExam.exam.id, now);
 
     return HomeUiState(
       greeting: greetingFor(now),
@@ -180,12 +189,20 @@ class HomeViewModel extends Notifier<HomeUiState> {
       weekly: weekly.value,
       upcomingSessions: [
         for (final session in sessions)
-          if (session.isUpcoming(now)) session,
+          if (session.isUpcoming(now) ||
+              session.status == SessionStatus.inProgress)
+            session,
       ],
       examTitles: {
         for (final item in exams.value ?? const <ExamListItem>[])
           item.exam.id: item.exam.title,
       },
+      studiedMinutes: nextExam == null
+          ? 0
+          : StudyProgress.creditedForExam(sessions, nextExam.exam.id),
+      studiedByTopic: StudyProgress.creditedByTopic(sessions),
+      leaves: leaves.total,
+      leavesToday: leaves.today,
     );
   }
 

@@ -112,9 +112,10 @@ service cloud.firestore {
       }
 
       // ---------- users/{uid}/sessions/{sessionId} (M20) ----------
-      // Sessions are never deleted. For now the only change allowed is a
-      // planned session being replaced by a newer plan (planned ->
-      // superseded). The timer and recovery (Groups 7-8) add more.
+      // Sessions are never deleted. Allowed changes follow the M20
+      // transitions: superseded by a new plan, and the focus timer's
+      // start, pause/resume, finish, end early and interruption.
+      // Missed-session confirmation and recovery add more later.
       match /sessions/{sessionId} {
         function validNewSession(data) {
           return data.keys().hasAll(['examId', 'topicId', 'plannedStart',
@@ -136,15 +137,92 @@ service cloud.firestore {
             && data.updatedAt == request.time;
         }
 
+        // The fields a change touches. Every change must touch only the
+        // fields its step needs (M20 transitions).
+        function changed() {
+          return request.resource.data.diff(resource.data).affectedKeys();
+        }
+
+        function from(status) { return resource.data.status == status; }
+        function to(status) { return request.resource.data.status == status; }
+
+        function validFocusedMinutes() {
+          return request.resource.data.focusedMinutes is int
+            && request.resource.data.focusedMinutes >= 0
+            && request.resource.data.focusedMinutes <= 600;
+        }
+
+        // planned -> superseded: replaced by a newer plan (M17).
+        function supersede() {
+          return from('planned') && to('superseded')
+            && isText(request.resource.data.supersededByPlanId, 1, 200)
+            && changed().hasOnly(['status', 'supersededByPlanId', 'updatedAt']);
+        }
+
+        // planned -> in_progress: the timer starts (M8).
+        function startTimer() {
+          return from('planned') && to('in_progress')
+            && request.resource.data.startedAt is timestamp
+            && request.resource.data.pausedSeconds == 0
+            && changed().hasOnly(['status', 'startedAt', 'pausedSeconds',
+                                  'updatedAt']);
+        }
+
+        // in_progress, paused or resumed.
+        function pauseOrResume() {
+          return from('in_progress') && to('in_progress')
+            && (!('pausedAt' in request.resource.data)
+                || request.resource.data.pausedAt is timestamp)
+            && request.resource.data.pausedSeconds is int
+            && request.resource.data.pausedSeconds >= 0
+            && changed().hasOnly(['pausedAt', 'pausedSeconds', 'updatedAt']);
+        }
+
+        // in_progress -> completed (Finish) or partial (End early).
+        function endTimer() {
+          return from('in_progress')
+            && (to('completed') || to('partial'))
+            && validFocusedMinutes()
+            && request.resource.data.endedAt is timestamp
+            && changed().hasOnly(['status', 'focusedMinutes', 'endedAt',
+                                  'pausedAt', 'pausedSeconds', 'updatedAt']);
+        }
+
+        // in_progress -> interrupted: the app closed mid-session (M8).
+        function interrupt() {
+          return from('in_progress') && to('interrupted')
+            && request.resource.data.interruptedAt is timestamp
+            && changed().hasOnly(['status', 'interruptedAt', 'updatedAt']);
+        }
+
+        // interrupted -> completed or partial, as the student confirms
+        // (O-1). interruptedAt stays.
+        function confirmInterruption() {
+          return from('interrupted')
+            && (to('completed') || to('partial'))
+            && validFocusedMinutes()
+            && request.resource.data.endedAt is timestamp
+            && changed().hasOnly(['status', 'focusedMinutes', 'endedAt',
+                                  'updatedAt']);
+        }
+
         allow read: if isOwner(uid);
         allow create: if isOwner(uid) && validNewSession(request.resource.data);
+        // A completed session is never changed again (PD-005).
         allow update: if isOwner(uid)
-          && resource.data.status == 'planned'
-          && request.resource.data.status == 'superseded'
-          && isText(request.resource.data.supersededByPlanId, 1, 200)
           && request.resource.data.updatedAt == request.time
-          && request.resource.data.diff(resource.data).affectedKeys()
-               .hasOnly(['status', 'supersededByPlanId', 'updatedAt']);
+          && (supersede() || startTimer() || pauseOrResume() || endTimer()
+              || interrupt() || confirmInterruption());
+        allow delete: if false;
+      }
+
+      // ---------- users/{uid}/settings/preferences (M21) ----------
+      match /settings/{docId} {
+        allow read: if isOwner(uid) && docId == 'preferences';
+        allow create, update: if isOwner(uid) && docId == 'preferences'
+          && request.resource.data.keys().hasOnly(['timerMode', 'updatedAt'])
+          && request.resource.data.timerMode in ['stop', 'continue']
+          && request.resource.data.updatedAt == request.time;
         allow delete: if false;
       }
 

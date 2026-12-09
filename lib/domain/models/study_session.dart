@@ -50,6 +50,12 @@ class StudySession {
     required this.status,
     this.planId,
     this.supersededByPlanId,
+    this.startedAt,
+    this.pausedAt,
+    this.pausedSeconds = 0,
+    this.focusedMinutes,
+    this.endedAt,
+    this.interruptedAt,
   });
 
   final String id;
@@ -71,6 +77,47 @@ class StudySession {
 
   /// Set when a newer plan replaced this session (M17, G4).
   final String? supersededByPlanId;
+
+  // ---- Focus timer (M8) ----
+
+  /// When the student started the timer.
+  final DateTime? startedAt;
+
+  /// Set while the timer is paused.
+  final DateTime? pausedAt;
+
+  /// Paused time from earlier pauses, in seconds. Never counted as focus.
+  final int pausedSeconds;
+
+  /// Actual focused minutes, kept separate from [plannedMinutes] (M8).
+  /// Set when the session is completed or partly done.
+  final int? focusedMinutes;
+
+  /// When the session was finished or ended early.
+  final DateTime? endedAt;
+
+  /// When the app found the session interrupted. Kept even after the
+  /// student confirms the outcome (O-1).
+  final DateTime? interruptedAt;
+
+  bool get isPaused => pausedAt != null;
+
+  /// Focused seconds so far: time since the start, minus every pause.
+  /// While paused, the clock stands still at the pause.
+  int focusedSecondsAt(DateTime now) {
+    final start = startedAt;
+    if (start == null) return 0;
+    final until = pausedAt ?? now;
+    final seconds = until.difference(start).inSeconds - pausedSeconds;
+    return seconds < 0 ? 0 : seconds;
+  }
+
+  /// Minutes that count as study (credited): only completed and partly
+  /// done sessions, never planned minutes (M3, M17).
+  int get creditedMinutes =>
+      status == SessionStatus.completed || status == SessionStatus.partial
+      ? (focusedMinutes ?? 0)
+      : 0;
 
   DateTime get plannedEnd => plannedStart.add(Duration(minutes: plannedMinutes));
 
@@ -99,6 +146,30 @@ class StudySession {
       status: status,
       planId: map['planId'] as String?,
       supersededByPlanId: map['supersededByPlanId'] as String?,
+      startedAt: (map['startedAt'] as DateTime?)?.toLocal(),
+      pausedAt: (map['pausedAt'] as DateTime?)?.toLocal(),
+      pausedSeconds: (map['pausedSeconds'] as num?)?.toInt() ?? 0,
+      focusedMinutes: (map['focusedMinutes'] as num?)?.toInt(),
+      endedAt: (map['endedAt'] as DateTime?)?.toLocal(),
+      interruptedAt: (map['interruptedAt'] as DateTime?)?.toLocal(),
     );
   }
+}
+
+/// How the focus timer behaves when the planned time is reached. The
+/// student chooses (approved 8 Dec 2026). Either way, a session is only
+/// completed when they press Finish (M8).
+enum TimerMode {
+  /// Pause at the planned time and ask: finish, or keep going.
+  stopAtPlanned('stop'),
+
+  /// Keep counting past the planned time until they finish.
+  keepGoing('continue');
+
+  const TimerMode(this.stored);
+
+  final String stored;
+
+  static TimerMode fromStored(Object? value) =>
+      value == keepGoing.stored ? keepGoing : stopAtPlanned;
 }
