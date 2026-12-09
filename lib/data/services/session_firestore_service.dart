@@ -141,4 +141,36 @@ class SessionFirestoreService {
     'endedAt': Timestamp.fromDate(at),
     'updatedAt': FieldValue.serverTimestamp(),
   });
+
+  // ---- Passed sessions (M16): the student confirms what happened ----
+
+  /// planned (time passed) -> missed, partial or completed, with the
+  /// focused minutes the student confirmed (0 for missed).
+  Future<void> confirmPassed(
+    String uid,
+    String id, {
+    required SessionStatus status,
+    required int focusedMinutes,
+    required DateTime at,
+  }) => _session(uid, id).update({
+    'status': status.stored,
+    'focusedMinutes': focusedMinutes,
+    'confirmedAt': Timestamp.fromDate(at),
+    'updatedAt': FieldValue.serverTimestamp(),
+  });
+
+  /// Marks every session in [ids] missed in ONE batched write, so the
+  /// bulk action is never half applied.
+  Future<void> markAllMissed(String uid, List<String> ids, DateTime at) {
+    final batch = _db.batch();
+    for (final id in ids) {
+      batch.update(_session(uid, id), {
+        'status': SessionStatus.missed.stored,
+        'focusedMinutes': 0,
+        'confirmedAt': Timestamp.fromDate(at),
+        'updatedAt': FieldValue.serverTimestamp(),
+      });
+    }
+    return batch.commit();
+  }
 }

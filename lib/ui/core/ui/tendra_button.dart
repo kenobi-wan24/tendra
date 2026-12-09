@@ -167,9 +167,7 @@ class TendraQuietButton extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 4),
         shape: _buttonShape,
         textStyle: underline
-            ? TendraText.button.copyWith(
-                decoration: TextDecoration.underline,
-              )
+            ? TendraText.button.copyWith(decoration: TextDecoration.underline)
             : TendraText.button,
       ),
       child: Text(label),

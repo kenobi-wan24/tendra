@@ -189,41 +189,41 @@ class _ChecklistRow extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: MergeSemantics(
-      child: Container(
-        padding: const EdgeInsets.symmetric(vertical: TendraSpace.s12),
-        decoration: const BoxDecoration(
-          border: Border(top: BorderSide(color: TendraColors.line)),
-        ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Icon(
-              ready ? Icons.check_circle : Icons.radio_button_unchecked,
-              size: 22,
-              color: ready ? TendraColors.sage : TendraColors.muted,
-            ),
-            const SizedBox(width: TendraSpace.s12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(label, style: TendraText.label),
-                  const SizedBox(height: 2),
-                  Text(detail, style: TendraText.caption),
-                ],
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: TendraSpace.s12),
+          decoration: const BoxDecoration(
+            border: Border(top: BorderSide(color: TendraColors.line)),
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(
+                ready ? Icons.check_circle : Icons.radio_button_unchecked,
+                size: 22,
+                color: ready ? TendraColors.sage : TendraColors.muted,
               ),
-            ),
-            const SizedBox(width: TendraSpace.s8),
-            // The state in words, so colour is never the only signal.
-            Text(
-              ready ? 'Ready' : 'To do',
-              style: TendraText.label.copyWith(
-                color: ready ? TendraColors.forest : TendraColors.muted,
+              const SizedBox(width: TendraSpace.s12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(label, style: TendraText.label),
+                    const SizedBox(height: 2),
+                    Text(detail, style: TendraText.caption),
+                  ],
+                ),
               ),
-            ),
-          ],
+              const SizedBox(width: TendraSpace.s8),
+              // The state in words, so colour is never the only signal.
+              Text(
+                ready ? 'Ready' : 'To do',
+                style: TendraText.label.copyWith(
+                  color: ready ? TendraColors.forest : TendraColors.muted,
+                ),
+              ),
+            ],
+          ),
         ),
-      ),
       ),
     );
   }

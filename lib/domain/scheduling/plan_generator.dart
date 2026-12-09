@@ -147,13 +147,14 @@ abstract final class PlanGenerator {
     List<BusyTime> busy = const [],
   }) {
     final today = DateKey.dateOnly(now);
-    final eligible = [
-      for (final exam in exams)
-        if (DateKey.dateOnly(exam.examDate).isAfter(today)) exam,
-    ]..sort((a, b) {
-        final byDate = a.examDate.compareTo(b.examDate);
-        return byDate != 0 ? byDate : a.title.compareTo(b.title);
-      });
+    final eligible =
+        [
+          for (final exam in exams)
+            if (DateKey.dateOnly(exam.examDate).isAfter(today)) exam,
+        ]..sort((a, b) {
+          final byDate = a.examDate.compareTo(b.examDate);
+          return byDate != 0 ? byDate : a.title.compareTo(b.title);
+        });
     if (eligible.isEmpty) return const PlanResult(sessions: [], unfit: []);
 
     final days = _days(today, DateKey.dateOnly(eligible.last.examDate));
@@ -244,9 +245,7 @@ abstract final class PlanGenerator {
       final start = taken.start.difference(day).inMinutes;
       final end = taken.end.difference(day).inMinutes;
       if (end <= 0 || start >= 24 * 60) continue; // another day
-      gaps = [
-        for (final gap in gaps) ...gap.without(start, end),
-      ];
+      gaps = [for (final gap in gaps) ...gap.without(start, end)];
     }
 
     return [
@@ -285,9 +284,6 @@ class _Gap {
   /// This gap with [from, to) taken out: zero, one or two pieces.
   List<_Gap> without(int from, int to) {
     if (to <= start || from >= end) return [this];
-    return [
-      if (from > start) _Gap(start, from),
-      if (to < end) _Gap(to, end),
-    ];
+    return [if (from > start) _Gap(start, from), if (to < end) _Gap(to, end)];
   }
 }

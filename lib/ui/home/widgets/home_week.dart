@@ -24,9 +24,7 @@ class HomeWeek extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final today = state.today;
     final schedule = ref.watch(scheduleProvider);
-    final weekSessions = [
-      for (final day in state.week) ...schedule.on(day),
-    ];
+    final weekSessions = [for (final day in state.week) ...schedule.on(day)];
 
     void openDay(DateTime day) {
       ref.read(scheduleSelectionProvider.notifier).selectDay(day);

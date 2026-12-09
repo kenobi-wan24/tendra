@@ -15,6 +15,7 @@ import 'package:tendra/ui/core/ui/tendra_button.dart';
 import 'package:tendra/ui/core/ui/tendra_status_mark.dart';
 import 'package:tendra/ui/plan/view_models/schedule_view_model.dart';
 import 'package:tendra/ui/session/view_models/focus_session_view_model.dart';
+import 'package:tendra/ui/session/widgets/confirm_passed_widgets.dart';
 import 'package:tendra/utils/clock.dart';
 
 /// "4:00 PM" for a session start.
@@ -144,17 +145,16 @@ Future<void> showSessionDetails(BuildContext context, ScheduleItem item) {
                 item: item,
                 onSaved: () => Navigator.of(sheetContext).pop(),
               )
+            else if (item.status == TendraStatus.needsConfirmation)
+              PassedConfirmForm(
+                item: item,
+                onSaved: () => Navigator.of(sheetContext).pop(),
+              )
             else
               Text(
-                switch (item.status) {
-                  TendraStatus.planned
-                      when item.session.status == SessionStatus.planned =>
-                    'You can begin this session on its day.',
-                  TendraStatus.needsConfirmation =>
-                    'Confirming what happened arrives with missed-session '
-                        'checks.',
-                  _ => 'This session is saved in your history.',
-                },
+                item.session.status == SessionStatus.planned
+                    ? 'You can begin this session on its day.'
+                    : 'This session is saved in your history.',
                 style: TendraText.caption,
               ),
           ],
@@ -238,9 +238,7 @@ class _InterruptionConfirmState extends ConsumerState<_InterruptionConfirm> {
             ),
             IconButton(
               tooltip: 'Five minutes more',
-              onPressed: busy || _minutes >= _max
-                  ? null
-                  : () => _change(_step),
+              onPressed: busy || _minutes >= _max ? null : () => _change(_step),
               icon: const Icon(Icons.add),
             ),
           ],

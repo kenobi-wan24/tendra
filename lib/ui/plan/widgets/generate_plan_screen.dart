@@ -358,7 +358,10 @@ class _ReviewStep extends StatelessWidget {
       byDay.putIfAbsent(DateKey.dateOnly(session.start), () => []).add(session);
     }
     final previewDays = byDay.keys.take(_previewDays).toList();
-    final previewCount = previewDays.fold(0, (sum, d) => sum + byDay[d]!.length);
+    final previewCount = previewDays.fold(
+      0,
+      (sum, d) => sum + byDay[d]!.length,
+    );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

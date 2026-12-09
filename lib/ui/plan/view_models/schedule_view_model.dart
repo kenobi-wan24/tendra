@@ -74,6 +74,13 @@ class ScheduleData {
     ];
   }
 
+  /// Planned sessions whose time passed without the timer, earliest
+  /// first: they need the student's confirmation (M16, H10).
+  List<ScheduleItem> get needingConfirmation => [
+    for (final item in items)
+      if (item.session.needsConfirmation(now)) item,
+  ];
+
   /// Today's focus: a session already running comes first, then the next
   /// planned session that has not ended yet.
   ScheduleItem? get upNext {
@@ -93,9 +100,11 @@ class ScheduleData {
   bool get hasAnySessions => items.isNotEmpty;
 
   /// The student's available minutes on [day] (M15, after date changes).
-  int availableMinutesOn(DateTime day) =>
-      windowsOnDate(day, weekly, exceptions)
-          .fold(0, (sum, window) => sum + window.minutes);
+  int availableMinutesOn(DateTime day) => windowsOnDate(
+    day,
+    weekly,
+    exceptions,
+  ).fold(0, (sum, window) => sum + window.minutes);
 
   /// Monday to Sunday of the week that contains [day].
   static List<DateTime> weekOf(DateTime day) {
@@ -137,7 +146,7 @@ class ScheduleData {
       status: TendraStatus.interrupted,
       text: 'Interrupted. Confirm what happened.',
     ),
-    SessionStatus.missed => (status: TendraStatus.planned, text: 'Missed'),
+    SessionStatus.missed => (status: TendraStatus.missed, text: 'Missed'),
     SessionStatus.superseded => (
       status: TendraStatus.planned,
       text: 'Replaced by a newer plan',
@@ -153,6 +162,7 @@ LoadState loadStateFor(TendraStatus status) => switch (status) {
   TendraStatus.needsConfirmation ||
   TendraStatus.interrupted => LoadState.needsConfirmation,
   TendraStatus.planned => LoadState.planned,
+  TendraStatus.missed => LoadState.missed,
 };
 
 /// The schedule, live: sessions joined with exam titles and topic names.

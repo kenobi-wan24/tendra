@@ -1,20 +1,26 @@
 import 'package:tendra/domain/models/date_key.dart';
 import 'package:tendra/domain/models/study_session.dart';
 
-/// Credited study time and leaves (M3, M13, D4). Pure Dart.
+/// Credited study time and leaves (M3, M13, M23). Pure Dart.
 ///
-/// - Only completed and partly done sessions credit minutes, and only their
-///   actual focused minutes, never planned minutes.
-/// - One leaf for every 30 credited minutes of an exam. Leftover minutes
-///   carry over to the next leaf; partly grown leaves are never shown
-///   (leaf remainder rule approved 8 Dec 2026; D4).
+/// Two separate measures, never mixed:
+/// - **Focused minutes**: only completed and partly done sessions credit
+///   minutes, and only their confirmed actual focused minutes, never
+///   planned minutes. Preparation progress uses these (M13).
+/// - **Leaves** (M23, approved 9 Dec 2026, replaces the 30-minute rule):
+///   one completed session with at least [minutesForLeaf] confirmed
+///   focused minutes grows exactly one leaf. Partly done, missed, moved
+///   (superseded), interrupted and still-to-confirm sessions grow none.
+///   Leaves are never used for progress or readiness.
 abstract final class StudyProgress {
-  static const minutesPerLeaf = 30;
+  /// The fewest confirmed focused minutes a completed session needs to
+  /// grow a leaf (the shortest session Tendra plans, M18).
+  static const minutesForLeaf = 15;
 
   /// Credited minutes for each topic id.
   static Map<String, int> creditedByTopic(Iterable<StudySession> sessions) {
     final totals = <String, int>{};
-    for (final session in sessions) {
+    for (final session in _distinct(sessions)) {
       final minutes = session.creditedMinutes;
       if (minutes <= 0) continue;
       totals[session.topicId] = (totals[session.topicId] ?? 0) + minutes;
@@ -24,35 +30,40 @@ abstract final class StudyProgress {
 
   /// Credited minutes for one exam.
   static int creditedForExam(Iterable<StudySession> sessions, String examId) =>
-      sessions
+      _distinct(sessions)
           .where((s) => s.examId == examId)
-          .fold(0, (sum, s) => sum + s.creditedMinutes);
+          .fold(0, (total, s) => total + s.creditedMinutes);
 
-  /// Leaves for [creditedMinutes].
-  static int leavesFor(int creditedMinutes) =>
-      creditedMinutes ~/ minutesPerLeaf;
+  /// Whether [session] grows a leaf: completed, with at least
+  /// [minutesForLeaf] confirmed focused minutes. At most one leaf, however
+  /// long it was planned or studied.
+  static bool growsLeaf(StudySession session) =>
+      session.status == SessionStatus.completed &&
+      (session.focusedMinutes ?? 0) >= minutesForLeaf;
 
-  /// Leaves for an exam, and how many of them grew today (sessions that
-  /// ended today).
+  /// Leaves for an exam, and how many of them grew today (the session was
+  /// finished or confirmed today).
   static ({int total, int today}) leavesForExam(
     Iterable<StudySession> sessions,
     String examId,
     DateTime now,
   ) {
     final today = DateKey.dateOnly(now);
-    var all = 0;
-    var beforeToday = 0;
-    for (final session in sessions.where((s) => s.examId == examId)) {
-      final minutes = session.creditedMinutes;
-      all += minutes;
-      final ended = session.endedAt;
-      if (ended == null || DateKey.dateOnly(ended).isBefore(today)) {
-        beforeToday += minutes;
-      }
+    var total = 0;
+    var grewToday = 0;
+    for (final session in _distinct(sessions)) {
+      if (session.examId != examId || !growsLeaf(session)) continue;
+      total++;
+      final earned = session.endedAt ?? session.confirmedAt;
+      if (earned != null && DateKey.dateOnly(earned) == today) grewToday++;
     }
-    final total = leavesFor(all);
-    return (total: total, today: total - leavesFor(beforeToday));
+    return (total: total, today: grewToday);
   }
+
+  /// One entry per session id (the last one wins), so a session counted
+  /// twice, for example after a retry or a sync, never counts twice.
+  static Iterable<StudySession> _distinct(Iterable<StudySession> sessions) =>
+      {for (final session in sessions) session.id: session}.values;
 
   /// What is still to study: the estimate minus credited minutes, never
   /// below zero (M3).

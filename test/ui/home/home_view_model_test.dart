@@ -100,12 +100,15 @@ void main() {
       expect(state.nextStep, HomeNextStep.addExam);
     });
 
-    test('with an exam but no topics, the next step is adding topics', () async {
-      final state = await settledState();
-      expect(state.nextExam?.exam.id, biologyExam.id);
-      expect(state.nextStep, HomeNextStep.addTopics);
-      expect(state.preparedPercent, isNull); // nothing estimated yet
-    });
+    test(
+      'with an exam but no topics, the next step is adding topics',
+      () async {
+        final state = await settledState();
+        expect(state.nextExam?.exam.id, biologyExam.id);
+        expect(state.nextStep, HomeNextStep.addTopics);
+        expect(state.preparedPercent, isNull); // nothing estimated yet
+      },
+    );
 
     test('with topics, the next step is setting study times', () async {
       final state = await settledState(

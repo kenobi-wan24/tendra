@@ -32,8 +32,8 @@ const _pages = [
     asset: 'assets/onboarding/exam_tree.svg',
     title: 'Every exam grows its own tree',
     body:
-        'Add an exam and its topics. Each topic becomes a branch, and your '
-        'finished study time grows leaves.',
+        'Add an exam and its topics. Each topic becomes a branch. Finish a '
+        'session, grow a leaf.',
   ),
   _OnboardingPage(
     overline: 'YOUR TIME',

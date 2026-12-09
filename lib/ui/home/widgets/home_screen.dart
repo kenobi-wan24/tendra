@@ -13,6 +13,7 @@ import 'package:tendra/ui/home/widgets/home_next_exam.dart';
 import 'package:tendra/ui/home/widgets/home_next_step.dart';
 import 'package:tendra/ui/home/widgets/home_today.dart';
 import 'package:tendra/ui/home/widgets/home_week.dart';
+import 'package:tendra/ui/session/widgets/confirm_passed_widgets.dart';
 import 'package:tendra/utils/not_ready.dart';
 
 /// Home tab View (HOME-02, first-time Home: no study plan yet).
@@ -112,6 +113,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                 child: Center(child: CircularProgressIndicator()),
               )
             else ...[
+              // Sessions whose time passed come first: they need the
+              // student before anything else (M16).
+              const NeedsYouPanel(),
               TendraReveal(
                 animation: _entrance,
                 begin: 0.15,

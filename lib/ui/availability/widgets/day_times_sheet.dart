@@ -53,10 +53,8 @@ class _DayTimesSheetState extends State<_DayTimesSheet> {
 
   void _done() {
     if (_problem != null) return;
-    Navigator.of(context).pop<DayTimesResult>((
-      windows: [..._windows]..sort(),
-      alsoOn: _alsoOn,
-    ));
+    Navigator.of(context)
+        .pop<DayTimesResult>((windows: [..._windows]..sort(), alsoOn: _alsoOn));
   }
 
   @override

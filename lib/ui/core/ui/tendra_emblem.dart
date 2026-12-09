@@ -61,7 +61,8 @@ class TendraEmblem extends StatelessWidget {
                           final scale = 0.2 + 0.8 * _grow.transform(v);
                           final s = _sway.transform(v);
                           // One and a half gentle swings that fade out.
-                          final angle = 0.08 * math.sin(s * math.pi * 3) * (1 - s);
+                          final angle =
+                              0.08 * math.sin(s * math.pi * 3) * (1 - s);
                           return Opacity(
                             opacity: _appear.transform(v),
                             child: Transform(

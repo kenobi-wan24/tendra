@@ -27,6 +27,11 @@ enum TendraStatus {
   /// A bark disc with an arrow.
   moved('Moved', 'assets/status/moved.svg'),
 
+  /// A bark ring with a small diagonal slash: the session's time passed
+  /// and the student confirmed it did not happen (approved 9 Dec 2026).
+  /// Not the interrupted mark: an interrupted session was started.
+  missed('Missed', 'assets/status/missed.svg'),
+
   /// A sunlight disc with "?".
   needsConfirmation(
     'Confirm what happened',
@@ -44,7 +49,9 @@ enum TendraStatus {
 
   /// Colour of the status words.
   Color get wordColor => switch (this) {
-    TendraStatus.interrupted || TendraStatus.moved => TendraColors.bark,
+    TendraStatus.interrupted ||
+    TendraStatus.moved ||
+    TendraStatus.missed => TendraColors.bark,
     TendraStatus.planned ||
     TendraStatus.needsConfirmation => TendraColors.forest,
     TendraStatus.done || TendraStatus.partlyDone => TendraColors.forestLight,

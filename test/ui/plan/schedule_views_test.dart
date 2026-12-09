@@ -26,8 +26,18 @@ void main() {
   );
 
   final topics = [
-    Topic(id: 'cells', examId: biologyExam.id, name: 'Cells', estimatedMinutes: 90),
-    Topic(id: 'gen', examId: biologyExam.id, name: 'Genetics', estimatedMinutes: 60),
+    Topic(
+      id: 'cells',
+      examId: biologyExam.id,
+      name: 'Cells',
+      estimatedMinutes: 90,
+    ),
+    Topic(
+      id: 'gen',
+      examId: biologyExam.id,
+      name: 'Genetics',
+      estimatedMinutes: 60,
+    ),
   ];
 
   final weekdays = WeeklyAvailability({
@@ -77,9 +87,7 @@ void main() {
   testWidgets('with nothing today, Home shows the next day\'s session', (
     tester,
   ) async {
-    await pumpWith(tester, [
-      session('s3', 'cells', DateTime(2026, 12, 7, 16)),
-    ]);
+    await pumpWith(tester, [session('s3', 'cells', DateTime(2026, 12, 7, 16))]);
 
     expect(find.text('UP NEXT'), findsOneWidget);
     expect(find.text('Nothing planned today'), findsOneWidget);
@@ -140,15 +148,10 @@ void main() {
     await tapVisible(tester, find.text('3'));
 
     expect(find.text('Thursday, 3 December'), findsOneWidget);
-    expect(
-      find.text('Time passed. Confirm what happened.'),
-      findsOneWidget,
-    );
+    expect(find.text('Time passed. Confirm what happened.'), findsOneWidget);
   });
 
-  testWidgets('a home week day opens that day on the Plan tab', (
-    tester,
-  ) async {
+  testWidgets('a home week day opens that day on the Plan tab', (tester) async {
     await pumpWith(tester, todaysPlan);
 
     expect(

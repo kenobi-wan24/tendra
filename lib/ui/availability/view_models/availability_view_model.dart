@@ -113,7 +113,11 @@ class AvailabilityViewModel extends AsyncNotifier<AvailabilityDraft> {
 
   /// Replaces one weekday's study times, and copies them to [alsoOn] days.
   /// The sheet has already checked them with [AvailabilityRules.checkDay].
-  void setDay(int weekday, List<TimeWindow> windows, {Set<int> alsoOn = const {}}) {
+  void setDay(
+    int weekday,
+    List<TimeWindow> windows, {
+    Set<int> alsoOn = const {},
+  }) {
     final draft = _draft;
     if (draft == null) return;
     var weekly = draft.weekly.withDay(weekday, windows);

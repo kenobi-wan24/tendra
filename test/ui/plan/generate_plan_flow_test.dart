@@ -180,10 +180,7 @@ void main() {
     await tapVisible(tester, find.text('Save this plan'));
 
     expect(sessions.savedScopes, [biologyExam.id]);
-    expect(
-      sessions.sessions.every((s) => s.examId == biologyExam.id),
-      isTrue,
-    );
+    expect(sessions.sessions.every((s) => s.examId == biologyExam.id), isTrue);
   });
 
   testWidgets('"Change exams" goes back without saving', (tester) async {

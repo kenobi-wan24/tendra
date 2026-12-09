@@ -127,7 +127,7 @@ void main() {
     expect(saved.focusedMinutes, 30);
     expect(find.text('SESSION DONE'), findsOneWidget);
     expect(
-      find.text('Biology Unit Test now has 1 leaf, 1 grown today.'),
+      find.text('Your Biology Unit Test tree grew a leaf. It has 1 leaf.'),
       findsOneWidget,
     );
     // 30 of 90 estimated minutes: no "Mark complete" offer yet.
@@ -169,6 +169,11 @@ void main() {
     expect(saved.status, SessionStatus.partial);
     expect(saved.focusedMinutes, 35);
     expect(find.text('SESSION PARTLY DONE'), findsOneWidget);
+    // Ending early grows no leaf (M23), but the minutes count.
+    expect(
+      find.text('Ending early grows no leaf, but these minutes still count.'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('reaching the estimate offers "Mark topic complete", and only '

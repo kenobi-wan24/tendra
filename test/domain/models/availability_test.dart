@@ -129,10 +129,9 @@ void main() {
       expect(dayOff.isDayOff, isTrue);
       expect(windowsOnDate(friday, weekly, [dayOff]), isEmpty);
       // The next Friday is untouched.
-      expect(
-        windowsOnDate(DateTime(2026, 12, 18), weekly, [dayOff]),
-        [afternoon],
-      );
+      expect(windowsOnDate(DateTime(2026, 12, 18), weekly, [dayOff]), [
+        afternoon,
+      ]);
     });
 
     test('different hours replace the usual ones for that date only', () {

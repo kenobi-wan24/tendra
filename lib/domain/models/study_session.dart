@@ -56,6 +56,7 @@ class StudySession {
     this.focusedMinutes,
     this.endedAt,
     this.interruptedAt,
+    this.confirmedAt,
   });
 
   final String id;
@@ -100,6 +101,10 @@ class StudySession {
   /// student confirms the outcome (O-1).
   final DateTime? interruptedAt;
 
+  /// When the student confirmed what happened to a session whose time
+  /// passed without the timer (missed, partly done or done; M16).
+  final DateTime? confirmedAt;
+
   bool get isPaused => pausedAt != null;
 
   /// Focused seconds so far: time since the start, minus every pause.
@@ -119,7 +124,8 @@ class StudySession {
       ? (focusedMinutes ?? 0)
       : 0;
 
-  DateTime get plannedEnd => plannedStart.add(Duration(minutes: plannedMinutes));
+  DateTime get plannedEnd =>
+      plannedStart.add(Duration(minutes: plannedMinutes));
 
   /// A planned session whose end has passed without being started: it
   /// needs the student's confirmation (M16). Worked out here, never stored.
@@ -152,6 +158,7 @@ class StudySession {
       focusedMinutes: (map['focusedMinutes'] as num?)?.toInt(),
       endedAt: (map['endedAt'] as DateTime?)?.toLocal(),
       interruptedAt: (map['interruptedAt'] as DateTime?)?.toLocal(),
+      confirmedAt: (map['confirmedAt'] as DateTime?)?.toLocal(),
     );
   }
 }

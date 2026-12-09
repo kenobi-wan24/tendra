@@ -37,11 +37,10 @@ Prepared 2026-12-08. Put this file in the repo root (or `docs/`), then paste the
 | D1 | Quick Create "+" moves from the middle of the nav to a separate square button at the right end | Yes, as drawn |
 | D2 | Week bars are scaled to each day's own available time, or every day to the week's longest day | Each day's own available time |
 | D3 | Pip lines state only facts from the plan (no praise, streaks or invented stats) | Yes. Kenneth approves the copy |
-| D4 | Partly earned leaves | Hidden until the leaf remainder rule is decided |
+| D4 | Partly earned leaves | **Replaced 9 Dec 2026 by DEC-001 M23:** one completed session with 15+ confirmed focused minutes = one leaf, so there are no partly earned leaves |
 
 These earlier product decisions are still open. Flag them; don't invent behavior for them:
 - O-4, O-5, O-6, O-9 and O-10
-- The leaf remainder rule
 - Move-session behavior
 - Auto-archive
 - Notification scope
@@ -171,7 +170,7 @@ The accent changes buttons and progress fills only. Status colors never change, 
 - Never silently remove topics or sessions. Pause or flag them and offer to restore.
 - Theme choice never affects scheduling, data or progress.
 - Plan progress (planned minutes done) is separate from confidence (self-rated). Never invent scores, streaks or stats.
-- Leaves: one leaf per 30 focused minutes confirmed. Planned minutes and completed topics never add leaves.
+- Leaves (DEC-001 M23, 9 Dec 2026; replaces "one leaf per 30 focused minutes"): one completed session with at least 15 confirmed focused minutes grows exactly one leaf. Partly done, missed, moved and unconfirmed sessions grow none. Planned minutes and completed topics never add leaves. Leaves never feed progress or readiness. Wording: "Finish a session, grow a leaf." / "Your Biology tree grew a leaf."
 
 ## 7. Working rules
 

@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 
 import 'package:tendra/data/repositories/preferences_repository.dart';
 import 'package:tendra/domain/models/study_session.dart';
+import 'package:tendra/domain/scheduling/study_progress.dart';
 import 'package:tendra/routing/routes.dart';
 import 'package:tendra/ui/core/themes/tendra_colors.dart';
 import 'package:tendra/ui/core/themes/tendra_theme.dart';
@@ -230,8 +231,7 @@ class _TimerView extends StatelessWidget {
         TendraPageHeader(
           overline: 'FOCUS SESSION',
           title: item.topicName,
-          subtitle:
-              'For ${item.examTitle}. Planned ${sessionTimeRange(item)}.',
+          subtitle: 'For ${item.examTitle}. Planned ${sessionTimeRange(item)}.',
           onBack: onBack,
         ),
         const SizedBox(height: TendraSpace.s32),
@@ -412,6 +412,18 @@ class _TimeUpPanel extends StatelessWidget {
   }
 }
 
+/// What this session did for the exam's tree, in one plain sentence (M23).
+String _leafSentence(SessionSummary summary, String examTitle) {
+  final total = summary.leavesTotal;
+  final now = '$total ${total == 1 ? 'leaf' : 'leaves'}';
+  if (summary.grewLeaf) return 'Your $examTitle tree grew a leaf. It has $now.';
+  if (!summary.completed) {
+    return 'Ending early grows no leaf, but these minutes still count.';
+  }
+  return 'Sessions of ${StudyProgress.minutesForLeaf} focused minutes or more '
+      'grow a leaf. These minutes still count.';
+}
+
 /// After saving: the facts, and the offer to mark the topic complete.
 class _SavedView extends StatelessWidget {
   const _SavedView({
@@ -430,7 +442,6 @@ class _SavedView extends StatelessWidget {
   Widget build(BuildContext context) {
     final summary = state.summary!;
     final minutes = summary.focusedMinutes;
-    final leaves = summary.leavesTotal;
     final error = state.errorMessage;
     final offer = summary.reachedEstimate && !state.topicMarkedComplete;
 
@@ -444,15 +455,7 @@ class _SavedView extends StatelessWidget {
           subtitle: '${item.topicName}, for ${item.examTitle}.',
         ),
         const SizedBox(height: TendraSpace.s24),
-        Text(
-          leaves == 0
-              ? '${item.examTitle} has no leaves yet. Every 30 focused '
-                    'minutes grows one.'
-              : '${item.examTitle} now has $leaves '
-                    '${leaves == 1 ? 'leaf' : 'leaves'}'
-                    '${summary.leavesToday > 0 ? ', ${summary.leavesToday} grown today' : ''}.',
-          style: TendraText.body,
-        ),
+        Text(_leafSentence(summary, item.examTitle), style: TendraText.body),
         if (!summary.completed) ...[
           const SizedBox(height: TendraSpace.s8),
           const Text(

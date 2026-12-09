@@ -38,8 +38,11 @@ void main() {
     for (final session in sessions) {
       final day = DateKey.dateOnly(session.start);
       // Never on or after the exam date.
-      expect(day.isBefore(examDates[session.examId]!), isTrue,
-          reason: 'session on or after its exam date');
+      expect(
+        day.isBefore(examDates[session.examId]!),
+        isTrue,
+        reason: 'session on or after its exam date',
+      );
       // Never in the past.
       expect(session.start.isBefore(now), isFalse, reason: 'in the past');
       // Always inside one of that date's study times.
@@ -54,7 +57,8 @@ void main() {
       // Never overlapping busy time.
       for (final taken in busy) {
         expect(
-          session.start.isBefore(taken.end) && taken.start.isBefore(session.end),
+          session.start.isBefore(taken.end) &&
+              taken.start.isBefore(session.end),
           isFalse,
           reason: 'overlaps kept time',
         );
@@ -64,8 +68,11 @@ void main() {
     }
     // No two sessions overlap.
     for (var i = 1; i < sessions.length; i++) {
-      expect(sessions[i].start.isBefore(sessions[i - 1].end), isFalse,
-          reason: 'sessions overlap');
+      expect(
+        sessions[i].start.isBefore(sessions[i - 1].end),
+        isFalse,
+        reason: 'sessions overlap',
+      );
     }
   }
 
@@ -101,7 +108,10 @@ void main() {
     expect(result.fitsAll, isTrue);
     expect(result.plannedMinutes, 150);
     expect(
-      [for (final s in result.sessions) '${s.topicId} ${s.start.day} ${hhmm(s.start)}'],
+      [
+        for (final s in result.sessions)
+          '${s.topicId} ${s.start.day} ${hhmm(s.start)}',
+      ],
       [
         'cells 4 16:00',
         'gen 4 16:30',
@@ -120,7 +130,9 @@ void main() {
   test('never plans more than two sessions of one topic on a day', () {
     final result = PlanGenerator.generate(
       now: friday9am,
-      exams: [biology(DateTime(2026, 12, 9), [topic('cells', 300)])],
+      exams: [
+        biology(DateTime(2026, 12, 9), [topic('cells', 300)]),
+      ],
       weekly: weekly,
     );
     final perDay = <int, int>{};
@@ -136,7 +148,9 @@ void main() {
     // sessions may go on one day.
     final result = PlanGenerator.generate(
       now: friday9am,
-      exams: [biology(DateTime(2026, 12, 5), [topic('cells', 120)])],
+      exams: [
+        biology(DateTime(2026, 12, 5), [topic('cells', 120)]),
+      ],
       weekly: weekly,
     );
 
@@ -166,14 +180,20 @@ void main() {
     expect(hhmm(result.sessions[1].start), '17:10');
     // 17:40–18:00 is only 20 minutes: the next session waits for Saturday.
     expect(result.sessions[2].start.day, 5);
-    expectRulesKept(result, now: now, examDates: {'bio': DateTime(2026, 12, 9)});
+    expectRulesKept(
+      result,
+      now: now,
+      examDates: {'bio': DateTime(2026, 12, 9)},
+    );
   });
 
   test('a day off (date change) is skipped', () {
     final dayOff = [AvailabilityException(date: DateTime(2026, 12, 4))];
     final result = PlanGenerator.generate(
       now: friday9am,
-      exams: [biology(DateTime(2026, 12, 9), [topic('cells', 30)])],
+      exams: [
+        biology(DateTime(2026, 12, 9), [topic('cells', 30)]),
+      ],
       weekly: weekly,
       exceptions: dayOff,
     );
@@ -193,7 +213,9 @@ void main() {
     ];
     final result = PlanGenerator.generate(
       now: friday9am,
-      exams: [biology(DateTime(2026, 12, 9), [topic('cells', 30)])],
+      exams: [
+        biology(DateTime(2026, 12, 9), [topic('cells', 30)]),
+      ],
       weekly: weekly,
       busy: finished,
     );
@@ -244,7 +266,9 @@ void main() {
   test('exams today or in the past are not planned', () {
     final result = PlanGenerator.generate(
       now: friday9am,
-      exams: [biology(DateTime(2026, 12, 4), [topic('cells', 30)])],
+      exams: [
+        biology(DateTime(2026, 12, 4), [topic('cells', 30)]),
+      ],
       weekly: weekly,
     );
     expect(result.sessions, isEmpty);
@@ -254,7 +278,9 @@ void main() {
   test('with no study times, everything is reported as not fitting', () {
     final result = PlanGenerator.generate(
       now: friday9am,
-      exams: [biology(DateTime(2026, 12, 9), [topic('cells', 60)])],
+      exams: [
+        biology(DateTime(2026, 12, 9), [topic('cells', 60)]),
+      ],
       weekly: WeeklyAvailability.empty,
     );
     expect(result.sessions, isEmpty);
@@ -264,7 +290,9 @@ void main() {
   test('topics with nothing left are not planned', () {
     final result = PlanGenerator.generate(
       now: friday9am,
-      exams: [biology(DateTime(2026, 12, 9), [topic('done', 0)])],
+      exams: [
+        biology(DateTime(2026, 12, 9), [topic('done', 0)]),
+      ],
       weekly: weekly,
     );
     expect(result.sessions, isEmpty);
@@ -300,14 +328,14 @@ void main() {
     expectRulesKept(
       result,
       now: now,
-      examDates: {
-        'chem': DateTime(2026, 12, 8),
-        'bio': DateTime(2026, 12, 10),
-      },
+      examDates: {'chem': DateTime(2026, 12, 8), 'bio': DateTime(2026, 12, 10)},
       busy: busy,
     );
     // Nothing is lost: planned plus not-fitting equals all the work
     // (the 10-minute topic becomes one 15-minute session).
-    expect(result.plannedMinutes + result.unfitMinutes, 100 + 75 + 140 + 47 + 15);
+    expect(
+      result.plannedMinutes + result.unfitMinutes,
+      100 + 75 + 140 + 47 + 15,
+    );
   });
 }

@@ -20,8 +20,12 @@ class TimeWindow implements Comparable<TimeWindow> {
 
   /// Builds a window from hours and minutes, e.g. `TimeWindow.hm(16, 0,
   /// 18, 0)`.
-  const TimeWindow.hm(int startHour, int startMinute, int endHour, int endMinute)
-    : start = startHour * 60 + startMinute,
+  const TimeWindow.hm(
+    int startHour,
+    int startMinute,
+    int endHour,
+    int endMinute,
+  ) : start = startHour * 60 + startMinute,
       end = endHour * 60 + endMinute;
 
   /// Minutes after midnight when the window starts (0–1439).
@@ -44,9 +48,7 @@ class TimeWindow implements Comparable<TimeWindow> {
   /// window, so broken data is skipped instead of crashing the app.
   static TimeWindow? tryParse(Object? text) {
     if (text is! String) return null;
-    final match = RegExp(
-      r'^(\d{2}):(\d{2})-(\d{2}):(\d{2})$',
-    ).firstMatch(text);
+    final match = RegExp(r'^(\d{2}):(\d{2})-(\d{2}):(\d{2})$').firstMatch(text);
     if (match == null) return null;
     final values = [for (var i = 1; i <= 4; i++) int.parse(match.group(i)!)];
     final start = values[0] * 60 + values[1];
@@ -83,7 +85,11 @@ class TimeWindow implements Comparable<TimeWindow> {
 class WeeklyAvailability {
   WeeklyAvailability([Map<int, List<TimeWindow>> days = const {}])
     : days = {
-        for (var weekday = DateTime.monday; weekday <= DateTime.sunday; weekday++)
+        for (
+          var weekday = DateTime.monday;
+          weekday <= DateTime.sunday;
+          weekday++
+        )
           weekday: List.unmodifiable([...?days[weekday]]..sort()),
       };
 
@@ -139,9 +145,7 @@ class WeeklyAvailability {
       for (var i = 0; i < 7; i++) {
         final list = stored[storageKeys[i]];
         if (list is List) {
-          days[i + 1] = [
-            for (final item in list) ?TimeWindow.tryParse(item),
-          ];
+          days[i + 1] = [for (final item in list) ?TimeWindow.tryParse(item)];
         }
       }
     }
@@ -173,9 +177,11 @@ class WeeklyAvailability {
 ///
 /// Stored at `users/{uid}/availability/weekly/exceptions/{yyyy-MM-dd}`.
 class AvailabilityException {
-  AvailabilityException({required DateTime date, List<TimeWindow> windows = const []})
-    : date = DateKey.dateOnly(date),
-      windows = List.unmodifiable([...windows]..sort());
+  AvailabilityException({
+    required DateTime date,
+    List<TimeWindow> windows = const [],
+  }) : date = DateKey.dateOnly(date),
+       windows = List.unmodifiable([...windows]..sort());
 
   /// The calendar date this change applies to (time removed).
   final DateTime date;
@@ -215,9 +221,8 @@ class AvailabilityException {
       other is AvailabilityException &&
       other.date == date &&
       other.windows.length == windows.length &&
-      [
-        for (var i = 0; i < windows.length; i++) other.windows[i] == windows[i],
-      ].every((same) => same);
+      [for (var i = 0; i < windows.length; i++) other.windows[i] == windows[i]]
+          .every((same) => same);
 
   @override
   int get hashCode => Object.hash(date, Object.hashAll(windows));

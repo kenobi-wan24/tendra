@@ -60,10 +60,7 @@ class _WelcomeScreenState extends State<WelcomeScreen>
 
   @override
   Widget build(BuildContext context) {
-    final emblemSize = math.min(
-      168.0,
-      MediaQuery.sizeOf(context).width * 0.44,
-    );
+    final emblemSize = math.min(168.0, MediaQuery.sizeOf(context).width * 0.44);
 
     return Scaffold(
       body: SafeArea(

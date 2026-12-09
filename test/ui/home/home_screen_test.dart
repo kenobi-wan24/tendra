@@ -67,7 +67,7 @@ void main() {
     expect(find.text('3 topics, 4 h 30 min to study.'), findsOneWidget);
     expect(find.text('0% of planned study time done'), findsOneWidget);
     expect(
-      find.text('3 topic branches. Every 30 focused minutes grows a leaf.'),
+      find.text('3 topic branches. Finish a session, grow a leaf.'),
       findsOneWidget,
     );
 

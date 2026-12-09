@@ -43,6 +43,20 @@ abstract class SessionRepository {
     required int focusedMinutes,
     required DateTime at,
   });
+
+  // ---- Passed sessions (M16). Each throws [DataException] on failure. ----
+
+  /// A planned session whose time passed: [status] is missed (0 minutes),
+  /// partial or completed, with the minutes the student confirmed.
+  Future<WriteOutcome> confirmPassed(
+    String id, {
+    required SessionStatus status,
+    required int focusedMinutes,
+    required DateTime at,
+  });
+
+  /// Marks every session in [ids] missed, in one batch.
+  Future<WriteOutcome> markAllMissed(List<String> ids, DateTime at);
 }
 
 class FirestoreSessionRepository implements SessionRepository {
@@ -89,6 +103,7 @@ class FirestoreSessionRepository implements SessionRepository {
       failureMessage: 'Could not save your study plan.',
     );
   }
+
   Future<WriteOutcome> _write(String id, Future<void> write) =>
       awaitFirestoreWrite(
         id,
@@ -145,6 +160,37 @@ class FirestoreSessionRepository implements SessionRepository {
       at: at,
     ),
   );
+
+  @override
+  Future<WriteOutcome> confirmPassed(
+    String id, {
+    required SessionStatus status,
+    required int focusedMinutes,
+    required DateTime at,
+  }) => _write(
+    id,
+    _service.confirmPassed(
+      _uid,
+      id,
+      status: status,
+      focusedMinutes: focusedMinutes,
+      at: at,
+    ),
+  );
+
+  @override
+  Future<WriteOutcome> markAllMissed(List<String> ids, DateTime at) {
+    if (ids.length > SessionFirestoreService.maxBatchWrites) {
+      throw const DataException(
+        'Too many sessions to mark at once. Confirm them one by one.',
+      );
+    }
+    return awaitFirestoreWrite(
+      ids.isEmpty ? '' : ids.first,
+      _service.markAllMissed(_uid, ids, at),
+      failureMessage: 'Could not save these sessions.',
+    );
+  }
 }
 
 final sessionRepositoryProvider = Provider<SessionRepository>((ref) {

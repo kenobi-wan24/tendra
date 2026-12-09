@@ -22,7 +22,8 @@ If two sources conflict, stop, record the conflict, and ask the Project Owner. N
 |---|---|---|---|---|
 | TENDRA-GOV-001 | Project Governance and Master Development Plan | `governance/TENDRA-GOV-001_Project_Governance_Master_Development_Plan_v1.1.pdf` | 1.1 | **Approved** baseline (19 Nov 2026) |
 | TENDRA-DEC-001 | Product Decision Log | `governance/TENDRA-DEC-001_Product_Decision_Log_v1.1.pdf` | 1.1 | **Approved** baseline (19 Nov 2026) |
-| TENDRA-DEC-001 | Product Decision Log | `governance/TENDRA-DEC-001_Product_Decision_Log_v1.2.md` | 1.2 | Working Draft — pending Project Owner review (records PD-001–010 and M1–M22; PDF not yet exported) |
+| TENDRA-DEC-001 | Product Decision Log | `governance/TENDRA-DEC-001_Product_Decision_Log_v1.3.md` | 1.3 | Working Draft — pending Project Owner review (records PD-001–010 and M1–M23; PDF not yet exported) |
+| TENDRA-DEC-001 (earlier draft) | Product Decision Log | `governance/TENDRA-DEC-001_Product_Decision_Log_v1.2.md` | 1.2 | Superseded by v1.3 (kept, never approved) |
 | (Annex A to DEC-001 review) | Chapter-to-Decision Reconciliation Register | `governance/TENDRA-DEC-001_Annex-A_Chapter_Reconciliation_Register_v0.3.md` | 0.3 | Working Draft — D1–D9 and O-1 to O-3 recorded; open items O-4 to O-10 |
 | (Annex A, earlier version) | Chapter-to-Decision Reconciliation Register | `governance/TENDRA-DEC-001_Annex-A_Chapter_Reconciliation_Register_v0.2.md` | 0.2 | Superseded by v0.3 (kept) |
 | (Annex A, earlier version) | Chapter-to-Decision Reconciliation Register | `governance/TENDRA-DEC-001_Annex-A_Chapter_Reconciliation_Register_v0.1.md` | 0.1 | Superseded by v0.2 (kept) |
@@ -38,7 +39,8 @@ If two sources conflict, stop, record the conflict, and ask the Project Owner. N
 | TENDRA-TST-001 | Software Test Plan and Test Cases | — | 0.1 | Planned |
 | TENDRA-RTM-001 | Requirements Traceability Matrix | — | 0.1 | Planned |
 | TENDRA-TASK-001 | Development Task Register | — | 0.1 | Planned |
-| TENDRA-CHG-001 | Change and Revision Log | `development/TENDRA-CHG-001_Change_and_Revision_Log_v0.1.md` | 0.1 | Working Draft |
+| TENDRA-CHG-001 | Change and Revision Log | `development/TENDRA-CHG-001_Change_and_Revision_Log_v0.2.md` | 0.2 | Working Draft |
+| TENDRA-CHG-001 (earlier version) | Change and Revision Log | `development/TENDRA-CHG-001_Change_and_Revision_Log_v0.1.md` | 0.1 | Superseded by v0.2 (kept) |
 | TENDRA-UM-001 | Student User Manual | — | — | Outline planned (later) |
 | TENDRA-IMP-001 | Implementation and Technical Documentation | — | — | Outline planned (later) |
 

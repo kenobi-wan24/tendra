@@ -81,7 +81,10 @@ class TimeWindowsEditor extends StatelessWidget {
                         // 12:00 AM as an end time means midnight tonight.
                         _replace(
                           i,
-                          TimeWindow(windows[i].start, end == 0 ? 24 * 60 : end),
+                          TimeWindow(
+                            windows[i].start,
+                            end == 0 ? 24 * 60 : end,
+                          ),
                         );
                       }
                     },

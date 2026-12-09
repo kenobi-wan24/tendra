@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:tendra/ui/core/themes/tendra_colors.dart';
 
 /// The state of one session block inside a day's track.
-enum LoadState { done, partlyDone, planned, moved, needsConfirmation }
+enum LoadState { done, partlyDone, planned, moved, needsConfirmation, missed }
 
 /// One session's block and its length, for a [WeekDayRow] track.
 class LoadSegmentData {
@@ -32,6 +32,8 @@ class LoadSegment extends StatelessWidget {
       LoadState.planned => TendraColors.mint,
       LoadState.moved => TendraColors.bark.withValues(alpha: 0.75),
       LoadState.needsConfirmation => TendraColors.sunlight,
+      // An empty block: the time was there, nothing was studied.
+      LoadState.missed => TendraColors.surface,
     };
 
     return Container(
@@ -40,9 +42,11 @@ class LoadSegment extends StatelessWidget {
         color: color,
         borderRadius: BorderRadius.circular(4),
         // Planned blocks are outlined so they read as "not started yet".
-        border: state == LoadState.planned
-            ? Border.all(color: TendraColors.forestLight)
-            : null,
+        border: switch (state) {
+          LoadState.planned => Border.all(color: TendraColors.forestLight),
+          LoadState.missed => Border.all(color: TendraColors.bark),
+          _ => null,
+        },
       ),
     );
   }

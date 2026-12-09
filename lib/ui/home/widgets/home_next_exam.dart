@@ -19,7 +19,7 @@ import 'package:tendra/ui/home/view_models/home_view_model.dart';
 ///            Saturday, 12 December
 ///            [====][==  ][    ]
 ///            0% of planned study time done
-///   3 topic branches. Every 30 focused minutes grows a leaf.
+///   3 topic branches. Finish a session, grow a leaf.
 class HomeNextExam extends StatelessWidget {
   const HomeNextExam({super.key, required this.state, this.treeGrowth});
 
@@ -95,8 +95,7 @@ class HomeNextExam extends StatelessWidget {
                     topics: [
                       for (final topic in topics)
                         PrepTopic(
-                          studiedMinutes:
-                              state.studiedByTopic[topic.id] ?? 0,
+                          studiedMinutes: state.studiedByTopic[topic.id] ?? 0,
                           estimatedMinutes: topic.estimatedMinutes,
                         ),
                     ],
@@ -132,7 +131,7 @@ class HomeNextExam extends StatelessWidget {
         ? ' The tree shows the first ${ExamTree.maxBranches}.'
         : '';
     if (state.leaves == 0) {
-      return '$branches Every 30 focused minutes grows a leaf.$drawnNote';
+      return '$branches Finish a session, grow a leaf.$drawnNote';
     }
     final today = state.leavesToday > 0
         ? ', ${state.leavesToday} of them today'

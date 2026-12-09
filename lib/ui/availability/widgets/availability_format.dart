@@ -9,7 +9,8 @@ import 'package:tendra/domain/models/availability.dart';
 /// narrow no-break space before AM/PM, which reads the same but makes text
 /// differ between devices and tests.
 String formatClock(int minutes) =>
-    DateFormat('h:mm a').format(DateTime(2024, 1, 1).add(Duration(minutes: minutes)));
+    DateFormat('h:mm a')
+        .format(DateTime(2024, 1, 1).add(Duration(minutes: minutes)));
 
 /// "4:00 PM–6:00 PM".
 String formatWindow(TimeWindow window) =>

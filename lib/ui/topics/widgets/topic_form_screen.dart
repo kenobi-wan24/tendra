@@ -82,6 +82,7 @@ class _TopicFormState extends ConsumerState<_TopicForm> {
   late final TextEditingController _nameController;
   late final TextEditingController _noteController;
   late final TextEditingController _minutesController;
+
   /// Null means "Not rated" (confidence is optional, DEC-001 M12).
   TopicConfidence? _confidence;
 
@@ -279,9 +280,7 @@ class _ConfidencePicker extends StatelessWidget {
             button: true,
             selected: option == value,
             child: Material(
-              color: option == value
-                  ? TendraColors.forest
-                  : TendraColors.mint,
+              color: option == value ? TendraColors.forest : TendraColors.mint,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(14),
                 side: BorderSide(

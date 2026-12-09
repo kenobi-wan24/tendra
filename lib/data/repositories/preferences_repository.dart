@@ -28,9 +28,8 @@ class FirestorePreferencesRepository implements PreferencesRepository {
     if (user == null) {
       throw const DataException('You are signed out. Sign in again.');
     }
-    return FirestorePaths(
-      _override ?? FirebaseFirestore.instance,
-    ).preferences(user.uid);
+    return FirestorePaths(_override ?? FirebaseFirestore.instance)
+        .preferences(user.uid);
   }
 
   @override

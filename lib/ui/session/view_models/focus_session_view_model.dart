@@ -32,8 +32,8 @@ class SessionSummary {
     required this.completed,
     required this.examId,
     required this.topicId,
+    required this.grewLeaf,
     required this.leavesTotal,
-    required this.leavesToday,
     required this.reachedEstimate,
   });
 
@@ -44,9 +44,11 @@ class SessionSummary {
   final String examId;
   final String topicId;
 
-  /// The exam's leaves after this session, and how many grew today.
+  /// This session grew a leaf (M23: completed, 15+ focused minutes).
+  final bool grewLeaf;
+
+  /// The exam's leaves after this session.
   final int leavesTotal;
-  final int leavesToday;
 
   /// The topic's credited minutes now reach its estimate, and the student
   /// has not marked it complete yet: offer to (never automatic, PD-002).
@@ -180,7 +182,9 @@ class FocusSessionViewModel extends Notifier<FocusSessionState> {
   /// minutes, separate from the planned ones (M8).
   Future<void> end({required bool completed}) async {
     final session = _session();
-    if (session == null) return;
+    // Only a running session can be finished, once (M23 rule 10; the
+    // security rules refuse a second save too).
+    if (session == null || session.status != SessionStatus.inProgress) return;
     final now = _now;
     final focused = session.focusedSecondsAt(now) ~/ 60;
     final ok = await _run(
@@ -216,13 +220,13 @@ class FocusSessionViewModel extends Notifier<FocusSessionState> {
       endedAt: now,
     );
     final others = [
-      for (final s in ref.read(sessionsProvider).value ?? const <StudySession>[])
+      for (final s
+          in ref.read(sessionsProvider).value ?? const <StudySession>[])
         if (s.id != session.id) s,
     ];
     final all = [...others, saved];
     final leaves = StudyProgress.leavesForExam(all, session.examId, now);
-    final credited =
-        StudyProgress.creditedByTopic(all)[session.topicId] ?? 0;
+    final credited = StudyProgress.creditedByTopic(all)[session.topicId] ?? 0;
     final topics =
         ref.read(topicsViewModelProvider(session.examId)).value ?? const [];
     final topic = topics.where((t) => t.id == session.topicId).firstOrNull;
@@ -231,8 +235,8 @@ class FocusSessionViewModel extends Notifier<FocusSessionState> {
       completed: completed,
       examId: session.examId,
       topicId: session.topicId,
+      grewLeaf: StudyProgress.growsLeaf(saved),
       leavesTotal: leaves.total,
-      leavesToday: leaves.today,
       reachedEstimate:
           topic != null &&
           !topic.completionConfirmed &&
@@ -276,10 +280,9 @@ class InterruptionCheck extends Notifier<bool> {
       if (session.status == SessionStatus.inProgress &&
           !opened.contains(session.id)) {
         try {
-          await ref.read(sessionRepositoryProvider).markInterrupted(
-            session.id,
-            now,
-          );
+          await ref
+              .read(sessionRepositoryProvider)
+              .markInterrupted(session.id, now);
         } on DataException {
           // Tried again on the next app start.
         }
@@ -328,6 +331,7 @@ class ConfirmInterruptionViewModel extends Notifier<FocusSessionState> {
 }
 
 final confirmInterruptionViewModelProvider =
-    NotifierProvider.autoDispose<ConfirmInterruptionViewModel, FocusSessionState>(
-      ConfirmInterruptionViewModel.new,
-    );
+    NotifierProvider.autoDispose<
+      ConfirmInterruptionViewModel,
+      FocusSessionState
+    >(ConfirmInterruptionViewModel.new);

@@ -33,6 +33,7 @@ abstract final class Routes {
 
   /// Generate a study plan: choose exams, review, save.
   static const generatePlan = '/study-plan/new';
+
   /// The focus timer for one session (M8).
   static String focusSession(String sessionId) => '/session/$sessionId';
 

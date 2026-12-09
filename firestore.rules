@@ -206,13 +206,32 @@ service cloud.firestore {
                                   'updatedAt']);
         }
 
+        // planned -> missed / partial / completed, confirmed by the student
+        // after the planned time passed without the timer (M16, H10).
+        // Missed credits 0 minutes; partial and completed need at least 1
+        // confirmed minute. Only a session whose planned end has passed.
+        function confirmPassed() {
+          return from('planned')
+            && (to('missed') || to('partial') || to('completed'))
+            && resource.data.plannedStart
+                 + duration.value(resource.data.plannedMinutes, 'm')
+                 <= request.time
+            && validFocusedMinutes()
+            && (to('missed')
+                ? request.resource.data.focusedMinutes == 0
+                : request.resource.data.focusedMinutes >= 1)
+            && request.resource.data.confirmedAt is timestamp
+            && changed().hasOnly(['status', 'focusedMinutes', 'confirmedAt',
+                                  'updatedAt']);
+        }
+
         allow read: if isOwner(uid);
         allow create: if isOwner(uid) && validNewSession(request.resource.data);
         // A completed session is never changed again (PD-005).
         allow update: if isOwner(uid)
           && request.resource.data.updatedAt == request.time
           && (supersede() || startTimer() || pauseOrResume() || endTimer()
-              || interrupt() || confirmInterruption());
+              || interrupt() || confirmInterruption() || confirmPassed());
         allow delete: if false;
       }
 

@@ -8,11 +8,10 @@ import 'package:tendra/ui/core/themes/tendra_colors.dart';
 ///
 /// - the trunk is the exam,
 /// - each branch is one topic,
-/// - each leaf is 30 confirmed focused minutes.
+/// - each leaf is one completed session of 15+ confirmed focused minutes
+///   (M23, approved 9 Dec 2026). There are no partly grown leaves.
 ///
 /// Leaves earned today are sunlight yellow; older leaves are sage green.
-/// Partly earned leaves are never drawn (D4: hidden until the leaf
-/// remainder rule is decided).
 ///
 /// The widget only draws the numbers it is given. It never invents growth:
 /// with no study yet, the branches are bare. It is decoration for screen
@@ -120,8 +119,11 @@ class _TreePainter extends CustomPainter {
     );
 
     // Trunk: grows upwards during the first part of the entrance.
-    final trunkT = const Interval(0, 0.35, curve: Curves.easeOutCubic)
-        .transform(g);
+    final trunkT = const Interval(
+      0,
+      0.35,
+      curve: Curves.easeOutCubic,
+    ).transform(g);
     final trunk = Path()
       ..moveTo(_centerX, _groundY)
       ..cubicTo(77, 100, 83, 70, _centerX, _topY);
@@ -137,8 +139,11 @@ class _TreePainter extends CustomPainter {
 
     // Branches, bottom to top, alternating left and right.
     final shapes = [for (var i = 0; i < branches; i++) _branch(i, branches)];
-    final branchT = const Interval(0.2, 0.6, curve: Curves.easeOutCubic)
-        .transform(g);
+    final branchT = const Interval(
+      0.2,
+      0.6,
+      curve: Curves.easeOutCubic,
+    ).transform(g);
     wood.strokeWidth = 3.2;
     for (final branch in shapes) {
       _drawPartial(canvas, branch.path, branchT, wood);

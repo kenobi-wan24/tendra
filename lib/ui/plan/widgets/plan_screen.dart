@@ -335,10 +335,7 @@ class _DayView extends StatelessWidget {
         ),
         const SizedBox(height: TendraSpace.s16),
         for (final item in items)
-          ScheduleSessionRow(
-            item: item,
-            isUpNext: item.session.id == upNextId,
-          ),
+          ScheduleSessionRow(item: item, isUpNext: item.session.id == upNextId),
       ],
     );
   }

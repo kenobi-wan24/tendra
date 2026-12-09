@@ -383,6 +383,7 @@ class FakeSessionRepository implements SessionRepository {
     int? focusedMinutes,
     DateTime? endedAt,
     DateTime? interruptedAt,
+    DateTime? confirmedAt,
   }) {
     final index = sessions.indexWhere((s) => s.id == id);
     final o = sessions[index];
@@ -401,6 +402,7 @@ class FakeSessionRepository implements SessionRepository {
       focusedMinutes: focusedMinutes ?? o.focusedMinutes,
       endedAt: endedAt ?? o.endedAt,
       interruptedAt: interruptedAt ?? o.interruptedAt,
+      confirmedAt: confirmedAt ?? o.confirmedAt,
     );
     _changes.add(null);
   }
@@ -472,6 +474,41 @@ class FakeSessionRepository implements SessionRepository {
     _failIfSet();
     _replace(id, status: status, focusedMinutes: focusedMinutes, endedAt: at);
     return WriteOutcome(id: id);
+  }
+
+  @override
+  Future<WriteOutcome> confirmPassed(
+    String id, {
+    required SessionStatus status,
+    required int focusedMinutes,
+    required DateTime at,
+  }) async {
+    _failIfSet();
+    _replace(
+      id,
+      status: status,
+      focusedMinutes: focusedMinutes,
+      confirmedAt: at,
+    );
+    return WriteOutcome(id: id);
+  }
+
+  /// The ids the last "Mark all as missed" changed, in one batch.
+  List<String>? lastMissedBatch;
+
+  @override
+  Future<WriteOutcome> markAllMissed(List<String> ids, DateTime at) async {
+    _failIfSet();
+    lastMissedBatch = ids;
+    for (final id in ids) {
+      _replace(
+        id,
+        status: SessionStatus.missed,
+        focusedMinutes: 0,
+        confirmedAt: at,
+      );
+    }
+    return WriteOutcome(id: ids.isEmpty ? '' : ids.first);
   }
 
   /// For checks in tests.

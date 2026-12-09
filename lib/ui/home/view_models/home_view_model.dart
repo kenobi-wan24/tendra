@@ -108,8 +108,8 @@ class HomeUiState {
   /// Credited focused minutes for each topic id.
   final Map<String, int> studiedByTopic;
 
-  /// Leaves earned for the next exam (one per 30 confirmed focused
-  /// minutes, leftovers carry over), and how many of them grew today.
+  /// Leaves for the next exam (one per completed session of 15+ confirmed
+  /// focused minutes, M23), and how many of them grew today.
   final int leaves;
   final int leavesToday;
 

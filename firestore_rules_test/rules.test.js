@@ -574,6 +574,56 @@ describe('Focus timer', () => {
   });
 });
 
+describe('Passed sessions (missed sessions, M16)', () => {
+  const now = () => Timestamp.fromDate(new Date('2026-12-08T09:00:00Z'));
+  const confirm = (status, focusedMinutes) => ({
+    status,
+    focusedMinutes,
+    confirmedAt: now(),
+    updatedAt: serverTimestamp(),
+  });
+
+  // seedSession plans 8 Dec 2026, 08:00 UTC: its time has passed.
+  test('a passed session can be confirmed missed, partly done or done', async () => {
+    for (const [status, minutes] of [['missed', 0], ['partial', 10], ['completed', 30]]) {
+      await seedSession({ status: 'planned' });
+      await assertSucceeds(updateDoc(doc(db(MAYA), sessionPath), confirm(status, minutes)));
+    }
+  });
+
+  test('missed credits no minutes; done and partly done need some', async () => {
+    await seedSession({ status: 'planned' });
+    await assertFails(updateDoc(doc(db(MAYA), sessionPath), confirm('missed', 5)));
+    await assertFails(updateDoc(doc(db(MAYA), sessionPath), confirm('completed', 0)));
+    await assertFails(updateDoc(doc(db(MAYA), sessionPath), confirm('partial', 601)));
+  });
+
+  test('a session whose time has not passed cannot be confirmed', async () => {
+    await seedSession({
+      status: 'planned',
+      plannedStart: new Date('2099-01-01T08:00:00Z'),
+    });
+    await assertFails(updateDoc(doc(db(MAYA), sessionPath), confirm('missed', 0)));
+  });
+
+  test('a confirmed session is not confirmed again', async () => {
+    await seedSession({ status: 'missed', focusedMinutes: 0, confirmedAt: new Date() });
+    await assertFails(updateDoc(doc(db(MAYA), sessionPath), confirm('completed', 30)));
+  });
+
+  test('confirming cannot change the plan or other fields', async () => {
+    await seedSession({ status: 'planned' });
+    await assertFails(
+      updateDoc(doc(db(MAYA), sessionPath), { ...confirm('missed', 0), topicId: 't2' }),
+    );
+  });
+
+  test('another student cannot confirm Maya\'s session', async () => {
+    await seedSession({ status: 'planned' });
+    await assertFails(updateDoc(doc(db(OTHER), sessionPath), confirm('missed', 0)));
+  });
+});
+
 describe('Preferences', () => {
   const prefsPath = 'users/maya/settings/preferences';
 

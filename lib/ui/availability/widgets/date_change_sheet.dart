@@ -119,10 +119,7 @@ class _DateChangeSheetState extends State<_DateChangeSheet> {
             const SizedBox(height: TendraSpace.s8),
             Semantics(
               header: true,
-              child: const Text(
-                'A different day',
-                style: TendraText.section,
-              ),
+              child: const Text('A different day', style: TendraText.section),
             ),
             const SizedBox(height: TendraSpace.s4),
             Text(
@@ -133,7 +130,9 @@ class _DateChangeSheetState extends State<_DateChangeSheet> {
             OutlinedButton.icon(
               onPressed: _pickDate,
               icon: const Icon(Icons.calendar_today_outlined, size: 18),
-              label: Text(date == null ? 'Choose a date' : formatLongDate(date)),
+              label: Text(
+                date == null ? 'Choose a date' : formatLongDate(date),
+              ),
               style: OutlinedButton.styleFrom(
                 backgroundColor: TendraColors.surface,
                 foregroundColor: TendraColors.forest,

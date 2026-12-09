@@ -253,9 +253,11 @@ class _Content extends StatelessWidget {
                   style: TendraText.titleS,
                 ),
                 const SizedBox(height: TendraSpace.s8),
-                for (var weekday = DateTime.monday;
-                    weekday <= DateTime.sunday;
-                    weekday++)
+                for (
+                  var weekday = DateTime.monday;
+                  weekday <= DateTime.sunday;
+                  weekday++
+                )
                   _DayRow(
                     weekday: weekday,
                     windows: weekly.windowsOn(weekday),

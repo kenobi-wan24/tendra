@@ -134,9 +134,9 @@ Accent options (buttons and progress fills only; never status, scheduling or dat
 - No gradients, glassmorphism, heavy shadows or decorative leaves or blobs.
 - Do not start another redesign pass. For a screen or state with no design, propose one in this system and get approval first (H13).
 
-**Decisions approved 8 Dec 2026:** D1 Quick Create is a square button in the centre of the nav (owner changed this from the right end on 8 Dec 2026). D2 week tracks are scaled to each day's own available time. D3 Pip states facts only. D4 partly earned leaves stay hidden until the leaf remainder rule is decided.
+**Decisions approved 8 Dec 2026:** D1 Quick Create is a square button in the centre of the nav (owner changed this from the right end on 8 Dec 2026). D2 week tracks are scaled to each day's own available time. D3 Pip states facts only. D4 (partly earned leaves hidden) is **replaced by M23** (9 Dec 2026): one completed session with at least 15 confirmed focused minutes = one leaf, so there are no partly earned leaves.
 
-**Still open (flag, don't invent):** O-4, O-5, O-6, O-9, O-10; the leaf remainder rule; move-session behaviour; auto-archive; notification scope; how `missed` and `superseded` sessions (M20) and interrupted sessions in the week track are shown, since the Figma status set has no mark for them.
+**Still open (flag, don't invent):** O-4, O-5, O-6, O-9, O-10; move-session behaviour; auto-archive; notification scope; how `superseded` sessions (M20) and interrupted sessions in the week track are shown. (Missed has its own mark since 9 Dec 2026.)
 
 **Designs missing from the older Figma exports** (check the "Screens – Academic MVP" page first; many now have a spec frame): login, forgot password, Google Sign-In, archive/restore/delete exam, exam time, availability exceptions, schedule-impact review, plan scope selection, "can't fit" warning, missed/partial/completed confirmation, recovery proposal with original vs. proposed dates and reject, timer paused/interrupted, mark-topic-complete, multi-exam views, and empty/loading/error/offline/sync states.
 
@@ -244,9 +244,21 @@ Working decisions for the schedule views (8 Dec 2026): the Plan tab is the sched
 - 8 Dec 2026 (`feature/09-schedule-views`): roadmap reordered around the daily loop (§8). Module 1 built: Today's focus on Home, the Plan tab as the schedule (day and week views, session details), exams behind "Your exams". Week navigation keeps the week view.
 - 8–9 Dec 2026 (`feature/10-focus-session`): module 2 built (M8). Owner decisions:
   - Timer behaviour is a student setting (`users/{uid}/settings/preferences`, field `timerMode`: `stop` | `continue`, default `stop`). "Stop and ask" pauses at the planned time and offers Finish or Keep going; "Keep going" counts past it. A session is completed only by Finish.
-  - Leaf remainder rule (D4 closed): leaves = an exam's credited minutes ÷ 30, rounded down; leftovers carry over. Credited minutes = focused minutes of completed and partly done sessions only.
+  - Leaf remainder rule (D4 closed): leaves = an exam's credited minutes ÷ 30, rounded down; leftovers carry over. Credited minutes = focused minutes of completed and partly done sessions only. **Replaced on 9 Dec 2026 by M23** (see below).
   - "Mark topic complete?" is offered once a topic's credited minutes reach its estimate; never automatic (PD-002).
   - Interrupted: a session still `in_progress` that was not opened in this app run is marked `interrupted` at app start; the student confirms "I finished it" or "I did part of it" with their focused minutes (5-minute steps, at most 600).
   - Session fields added: `startedAt, pausedAt, pausedSeconds, focusedMinutes, endedAt, interruptedAt`. Security rules allow only the timer transitions; completed sessions never change.
   - To confirm: full `flutter test` run, `npm test` for the rules, and deploying `firestore.rules` (owner's OK).
-- **Next task:** module 3 (missed sessions), after the owner approves its plan.
+- 9 Dec 2026: module 2 committed on `feature/10-focus-session` (189 tests passed). `feature/11-missed-sessions` created from it.
+- 9 Dec 2026 (`feature/11-missed-sessions`): module 3 decisions approved by the owner:
+  - Missed has its own mark: a Bark ring with a small diagonal slash (`assets/status/missed.svg`), never the interrupted mark, always with its words. In week tracks a missed session is an empty block outlined in Bark.
+  - A passed session can be confirmed Done or Partly done without the timer. The planned length is shown only as a suggestion; the student confirms or edits the focused minutes (the number is on the save button). Only confirmed minutes are credited.
+  - "Mark all as missed" is a quiet action shown when 2 or more sessions need confirmation. It asks first, changes only sessions that still need confirmation, in one batch, and keeps their history.
+  - Stored: `status` (missed | partial | completed), `focusedMinutes` (0 for missed, 1–600 otherwise) and `confirmedAt`. Rules allow this only from `planned` after the planned end.
+- 9 Dec 2026: **leaf rule changed (M23, DEC-001 v1.3, CHG-001 C-025), replacing the 30-minute rule and D4.** The owner found the 30-minute rule too hard for students to follow.
+  - A completed session with at least 15 confirmed focused minutes grows exactly one leaf, whatever its planned or actual length. Under 15 minutes: no leaf.
+  - Partly done (ended early) sessions grow no leaf, but their focused minutes still count towards study time and preparation progress. Missed sessions grow no leaf and credit no minutes. Moved (superseded) sessions grow none; their replacement can. Interrupted sessions grow none until confirmed: confirmed completed follows the 15-minute rule, confirmed partly done grows none. Sessions that need confirmation grow none until confirmed. Done without the timer follows the 15-minute rule on the confirmed minutes.
+  - A session never grows more than one leaf, including after retries, reopening, sync or duplicate saves (leaves are counted per session id; only a running session can be finished; completed sessions never change in the rules).
+  - Measures stay separate: leaves = qualifying completed sessions; focused minutes = confirmed study time; preparation progress = credited minutes ÷ estimate; confidence = self-rating. Leaves never feed progress or readiness.
+  - Wording: "Finish a session, grow a leaf.", "Your Biology tree grew a leaf.", "12 sessions completed.", "95 of 240 minutes studied." No "next leaf in X minutes" and no leftover minutes.
+- **Next task:** test module 3 and M23, then module 4 (recovery).

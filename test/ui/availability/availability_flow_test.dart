@@ -145,9 +145,7 @@ void main() {
     expect(availability.saves, 0); // nothing was saved
   });
 
-  testWidgets('a failed save keeps the draft and explains why', (
-    tester,
-  ) async {
+  testWidgets('a failed save keeps the draft and explains why', (tester) async {
     await openStudyTimes(tester);
     await addDefaultTime(tester, 'Monday');
     await tapVisible(tester, find.text('Done'));

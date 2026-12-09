@@ -82,16 +82,12 @@ class GeneratePlanViewModel extends Notifier<GeneratePlanState> {
   @override
   GeneratePlanState build() => const GeneratePlanState();
 
-  void chooseScope(String scope) => state = state.copyWith(
-    scope: scope,
-    errorMessage: () => null,
-  );
+  void chooseScope(String scope) =>
+      state = state.copyWith(scope: scope, errorMessage: () => null);
 
   /// Back from the review to choosing exams. Nothing was saved.
-  void backToChoosing() => state = state.copyWith(
-    proposal: () => null,
-    errorMessage: () => null,
-  );
+  void backToChoosing() =>
+      state = state.copyWith(proposal: () => null, errorMessage: () => null);
 
   Future<void> createPlan() async {
     if (state.isWorking) return;
@@ -99,10 +95,7 @@ class GeneratePlanViewModel extends Notifier<GeneratePlanState> {
     try {
       final proposal = await _propose(state.scope);
       if (!ref.mounted) return;
-      state = state.copyWith(
-        isWorking: false,
-        proposal: () => proposal,
-      );
+      state = state.copyWith(isWorking: false, proposal: () => proposal);
     } on DataException catch (e) {
       if (!ref.mounted) return;
       state = state.copyWith(isWorking: false, errorMessage: () => e.message);
