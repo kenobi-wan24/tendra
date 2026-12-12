@@ -50,7 +50,7 @@ class SessionFirestoreService {
       ..set(plan, {
         'scope': scope,
         'sessionCount': sessions.length,
-        'plannedMinutes': sessions.fold(0, (sum, s) => sum + s.minutes),
+        'plannedMinutes': sessions.fold(0, (total, s) => total + s.minutes),
         'createdAt': FieldValue.serverTimestamp(),
       });
     for (final session in sessions) {
